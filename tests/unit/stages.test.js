@@ -545,12 +545,43 @@ describe('the audience and artist views', () => {
         const lasers = { laser: 1, laserFloor: 0, laserTower: 1 };
         expect(stageCamera(ms, { look: lasers, shot: 'dolly', t: 2, duration: 200 }).pos).toEqual(ms.shots.laserLeft.pos);
         expect(stageCamera(ms, { look: lasers, shot: 'dolly', t: 18, duration: 200 }).pos).toEqual(ms.shots.laserRight.pos);
-        // every laser on (the floor's too): the shot up at the top of the stage, a little high; never on the other stages
-        expect(stageCamera(ms, { look: { ...lasers, laserFloor: 1 }, shot: 'dolly', t: 2, duration: 200 }).pos).toEqual(ms.shots.laserTop.pos);
-        expect(ms.shots.laserTop.pos[1]).toBeGreaterThan(10);
-        expect(ms.shots.laserTop.pos[1]).toBeLessThan(26);   // (not the very top: under the crown)
+        // every laser on (the floor's too): the view from above, only where the shot plan puts it
+        const all = { ...lasers, laserFloor: 1 };
+        expect(stageCamera(ms, { look: all, shot: 'laserTop', t: 2, duration: 200 }).pos).toEqual(ms.shots.laserTop.pos);
+        expect(stageCamera(ms, { look: all, shot: 'dolly', t: 2, duration: 200 }).pos).toEqual(ms.shots.dolly.pos);
+        expect(stageCamera(ms, { look: {}, shot: 'laserTop', t: 2, duration: 200 }).pos).toEqual(ms.shots.dolly.pos);
+        // (above the stage, looking down on it: not level with the screen)
+        const top = ms.shots.laserTop;
+        expect(top.pos[1]).toBeGreaterThan(24);
+        expect(top.pos[1] - top.target[1]).toBeGreaterThan(12);
         expect(STAGES.desert.allLaserShot).toBeUndefined();
         expect(STAGES.desert.laserShots).toBeUndefined();
+    });
+
+    it('take the mainstage top shot only in all-lasers moments, at most 3 times a song', async () => {
+        const { planLaserTopShots } = await import('@/lib/show/stages/mainstageCues');
+        const fs = await import('node:fs');
+        const files = fs.readdirSync('public/shows').filter((f) => f.endsWith('.show.json'));
+        expect(files.length).toBeGreaterThan(0);
+        for (const f of files) {
+            const show = JSON.parse(fs.readFileSync(`public/shows/${f}`, 'utf8'));
+            const cues = show.sheet?.cues ?? show.cues ?? [];
+            const plan = planLaserTopShots(cues);
+            const starts = plan.filter((s, i) => s === 'laserTop' && plan[i - 1] !== 'laserTop').length;
+            expect(starts, f).toBeLessThanOrEqual(3);
+            if (process.env.SHOW_TOP) console.log('laserTop', f, starts);
+        }
+        // more moments than 3: the first, the middle and the last
+        const on = { laser: 1, laserFloor: 1, laserTower: 1 };
+        const off = { laser: 0 };
+        const cues = Array.from({ length: 14 }, (_, i) => ({ t: i * 10, name: 'Groove', look: i % 2 ? off : on }));
+        const plan = planLaserTopShots(cues);
+        const picked = plan.flatMap((s, i) => (s ? [i] : []));
+        expect(picked).toHaveLength(3);
+        expect(picked[0]).toBeLessThan(4);
+        expect(picked[1]).toBeGreaterThan(4);
+        expect(picked[1]).toBeLessThan(10);
+        expect(picked[2]).toBe(12);
     });
 
     it('glide calmly between shots on the mainstage and in the warehouse only (a speed limit), the desert unchanged', async () => {
