@@ -281,7 +281,12 @@ export default function StageLasers({ look, count = 40, projectors, pitch = null
         u.uPhase.value += delta * (0.4 + (target.speed ?? 1) * 0.5);
         u.uChase.value = target.laserChase ?? 0;
         u.uSpread.value += ((target.laserSpread ?? 1) - u.uSpread.value) * ease;
-        u.uTilt.value += ((target.laserTilt ?? 0) - u.uTilt.value) * ease;
+        st.tilt = (st.tilt ?? 0) + ((target.laserTilt ?? 0) - (st.tilt ?? 0)) * ease;
+        // look.laserBounce (0..1): the sheets lift on one beat and drop on the next, locked to the song's beat (a
+        // quick move onto each beat, held through it); eased in and out so the cue starts and ends smoothly
+        st.bounce = (st.bounce ?? 0) + ((target.laserBounce ?? 0) - (st.bounce ?? 0)) * ease;
+        const swing = Math.cos(Math.PI * (target.beatPos ?? now * 2));
+        u.uTilt.value = st.tilt + st.bounce * 0.34 * Math.sign(swing) * Math.pow(Math.abs(swing), 0.35);
         u.uColor.value.lerp(st.color, ease);
         // a little dimmer when every projector is firing, so the full rig never turns harsh
         const wanted = laser * (1 + (target.pulse ?? 0) * 0.5) * (active > 4 ? 0.85 : 1);

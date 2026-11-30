@@ -82,6 +82,7 @@ function familyOf(hex) {
 // The floor beams' limits in every cue, around 'Peak · hook' (fan 0.9, tilt shift -0.3): how far a cue may fan
 // them (never mirrored: a crossing fan threw them outwards), raise or lower them, and swing them side to side
 const FLOOR = { fan: [0.8, 1.0], tiltShift: [-0.4, -0.2], sweep: 0.25 };
+const floorRange = (shift, range) => (range ? Math.max(range[0], Math.min(range[1], shift)) : shift);
 const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
 // The aerial beams' wave (radians): it may swing up and down by up to AERIAL_MAX_WAVE, but the top of the
 // swing never rises more than AERIAL_MAX_LIFT above where the beams rest, so they never go over the truss:
@@ -108,7 +109,8 @@ function driveRole(u, role, target, state, delta) {
     // and down together), each a little behind the last, so the whole rig rolls round like a ring. Spots
     // stay on the performers; the washes circle smaller.
     const circle = (target.circle ?? 0) > 0.5 && !role.onPerformer;
-    const radius = (target.circleSize ?? 0.35) * (role === ROLES.wash ? 0.4 : 1);
+    // (tune.floorCircleScale: a stage's floor row traces a smaller circle, so its top stays out over the crowd)
+    const radius = (target.circleSize ?? 0.35) * (role === ROLES.wash ? 0.4 : role.steady ? state.tune.floorCircleScale ?? 1 : 1);
     const breathing = (target.fanBreathe ?? 0) > 0.5 && (role === ROLES.aerial || role === ROLES.floor);
     // (a cue with floor keys of its own, floorFan / floorTilt / floorSweep, moves the floor beams outside their
     // usual limits, and aerialTilt lifts or lowers the aerial beams freely: the mainstage's own cues)
@@ -186,8 +188,9 @@ function driveRole(u, role, target, state, delta) {
         // (in a circle the floor beams circle round a centre a little up from where they lean, so the whole circle stays
         // in the air over the crowd: from their lean the bottom of the circle came down flat over the heads)
         : role.steady && circle ? (state.tune.floorCircleLift ?? 0)
-        // (tune.floorLower, the mainstage: the floor beams a little lower, out at the audience, in every cue)
-        : role.steady ? (target.floorTilt ?? clamp(target.tiltShift ?? 0, FLOOR.tiltShift)) - (state.tune.floorLower ?? 0)
+        // (tune.floorLower, the mainstage: the floor beams a little lower, out at the audience, in every cue;
+        // tune.floorRange [lowest, highest]: never up into the sky, never down into the front rows)
+        : role.steady ? floorRange((target.floorTilt ?? clamp(target.tiltShift ?? 0, FLOOR.tiltShift)) - (state.tune.floorLower ?? 0), state.tune.floorRange)
         : role === ROLES.aerial && target.aerialTilt !== undefined && !circle ? target.aerialTilt
         : role === ROLES.aerial ? Math.min(0, target.tiltShift ?? 0) - Math.max(0, aerialWave - AERIAL_MAX_LIFT)
             : target.tiltShift ?? 0;

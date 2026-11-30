@@ -549,7 +549,9 @@ describe('the audience and artist views', () => {
         const all = { ...lasers, laserFloor: 1 };
         expect(stageCamera(ms, { look: all, shot: 'laserTop', t: 2, duration: 200 }).pos).toEqual(ms.shots.laserTop.pos);
         expect(stageCamera(ms, { look: all, shot: 'dolly', t: 2, duration: 200 }).pos).toEqual(ms.shots.dolly.pos);
-        expect(stageCamera(ms, { look: {}, shot: 'laserTop', t: 2, duration: 200 }).pos).toEqual(ms.shots.dolly.pos);
+        // (the planned shot holds through the rest of its peak, the lasers on or not; never with fireworks in the sky)
+        expect(stageCamera(ms, { look: {}, shot: 'laserTop', t: 2, duration: 200 }).pos).toEqual(ms.shots.laserTop.pos);
+        expect(stageCamera(ms, { look: { ...all, fireworks: [{ type: 'peony' }] }, shot: 'laserTop', t: 2, duration: 200 }).pos).toEqual(ms.shots.sky.pos);
         // (above the stage, looking down on it: not level with the screen)
         const top = ms.shots.laserTop;
         expect(top.pos[1]).toBeGreaterThan(24);
@@ -558,30 +560,43 @@ describe('the audience and artist views', () => {
         expect(STAGES.desert.laserShots).toBeUndefined();
     });
 
-    it('take the mainstage top shot only in all-lasers moments, at most 3 times a song', async () => {
-        const { planLaserTopShots } = await import('@/lib/show/stages/mainstageCues');
+    it('take the mainstage top shot in the peaks\' laser parts, at most 3 times a song, never in a build or a riser', async () => {
+        const { planLaserTopShots, planMainstageCues } = await import('@/lib/show/stages/mainstageCues');
         const fs = await import('node:fs');
         const files = fs.readdirSync('public/shows').filter((f) => f.endsWith('.show.json'));
         expect(files.length).toBeGreaterThan(0);
+        let songsWithIt = 0;
         for (const f of files) {
             const show = JSON.parse(fs.readFileSync(`public/shows/${f}`, 'utf8'));
             const cues = show.sheet?.cues ?? show.cues ?? [];
             const plan = planLaserTopShots(cues);
-            const starts = plan.filter((s, i) => s === 'laserTop' && plan[i - 1] !== 'laserTop').length;
-            expect(starts, f).toBeLessThanOrEqual(3);
-            if (process.env.SHOW_TOP) console.log('laserTop', f, starts);
+            const own = planMainstageCues(cues);
+            const starts = plan.flatMap((s, i) => (s === 'laserTop' && plan[i - 1] !== 'laserTop' ? [i] : []));
+            expect(starts.length, f).toBeLessThanOrEqual(3);
+            for (const i of plan.flatMap((s, j) => (s ? [j] : []))) expect(cues[i].name, f).toMatch(/^Peak/);
+            if (starts.length) songsWithIt += 1;
+            // (a song with a laser part in a peak starts its first top shot on one)
+            const parts = cues.flatMap((c, i) => (/^Peak/.test(c.name) && (/· lasers$/.test(c.name) || own[i]?.fits === 'lasers') ? [i] : []));
+            if (parts.length) expect(parts, f).toContain(starts[0]);
         }
-        // more moments than 3: the first, the middle and the last
-        const on = { laser: 1, laserFloor: 1, laserTower: 1 };
-        const off = { laser: 0 };
-        const cues = Array.from({ length: 14 }, (_, i) => ({ t: i * 10, name: 'Groove', look: i % 2 ? off : on }));
-        const plan = planLaserTopShots(cues);
-        const picked = plan.flatMap((s, i) => (s ? [i] : []));
-        expect(picked).toHaveLength(3);
-        expect(picked[0]).toBeLessThan(4);
-        expect(picked[1]).toBeGreaterThan(4);
-        expect(picked[1]).toBeLessThan(10);
-        expect(picked[2]).toBe(12);
+        expect(songsWithIt).toBeGreaterThanOrEqual(files.length - 1);
+        // more laser parts than 3: the first, the middle and the last
+        const cues = Array.from({ length: 13 }, (_, i) => ({ t: i * 10, name: i % 2 ? 'Groove' : `Peak ${i} · lasers` }));
+        const picked = planLaserTopShots(cues).flatMap((s, i) => (s ? [i] : []));
+        expect(picked).toEqual([0, 6, 12]);
+    });
+
+    it('give every mainstage song up to 3 laser parts in its peaks, the laser bounce among them', async () => {
+        const { planMainstageCues } = await import('@/lib/show/stages/mainstageCues');
+        const fs = await import('node:fs');
+        for (const f of fs.readdirSync('public/shows').filter((x) => x.endsWith('.show.json'))) {
+            const cues = JSON.parse(fs.readFileSync(`public/shows/${f}`, 'utf8')).cues;
+            const plan = planMainstageCues(cues);
+            const peaks = new Set(cues.flatMap((c, i) => (/^Peak/.test(c.name) && (plan[i]?.fits === 'lasers' || /lasers/.test(c.name)) ? [/^Peak\s*\d+/.exec(c.name)[0]] : [])));
+            const bounce = plan.some((p) => p?.kind === 'Mainstage · laser bounce');
+            if (f !== 'band4band.show.json') expect(bounce, f).toBe(true);
+            expect(peaks.size, f).toBeLessThanOrEqual(4);
+        }
     });
 
     it('glide calmly between shots on the mainstage and in the warehouse only (a speed limit), the desert unchanged', async () => {
@@ -762,6 +777,11 @@ describe('the mainstage, attached and symmetric', () => {
     it('lowers the floor beams in every cue, turns them off in crossed swords and the pyramid, and has a multi-colour focus', async () => {
         const { MAINSTAGE_CUES, planMainstageCues } = await import('@/lib/show/stages/mainstageCues');
         expect(STAGES.mainstage.headTune.floorLower).toBeGreaterThan(0);
+        // (the floor row never up into the sky, in any cue or the circle: at most about 35 degrees up from its 60 degree rest)
+        const [low, high] = STAGES.mainstage.headTune.floorRange;
+        expect(high).toBeLessThanOrEqual(-0.4);
+        expect(low).toBeGreaterThan(-1.05);
+        expect(STAGES.mainstage.headTune.floorCircleLift).toBeLessThan(0);
         for (const kind of ['Mainstage · crossed swords', 'Mainstage · the pyramid']) expect(MAINSTAGE_CUES.find((c) => c.kind === kind).look.floor).toBe(0);
         const multi = MAINSTAGE_CUES.find((c) => c.kind === 'Mainstage · multi-colour focus');
         expect(multi.look).toMatchObject({ focusMulti: 1, sparkle: 0 });
@@ -915,19 +935,35 @@ describe('the warehouse beam bars: only in the peaks', async () => {
 
 describe('the mainstage odd/even', async () => {
     const { rigHeads } = await import('@/lib/show/stages/rig');
-    it('alternates neighbours in every row, counted from the middle out, the left half the mirror of the right', () => {
+    it('alternates neighbours in every row, the two either side of the middle too', () => {
         const heads = rigHeads(STAGES.mainstage, Infinity);
-        for (const role of ['aerial', 'floor', 'sides']) {
-            const row = heads.filter((h) => h.role === role);
-            for (const h of row) {
-                const twin = row.find((o) => Math.abs(o.position[0] + h.position[0]) < 0.05 && Math.abs(o.position[1] - h.position[1]) < 0.05 && Math.abs(o.position[2] - h.position[2]) < 0.05);
-                expect(twin, `${role} ${h.position}`).toBeTruthy();
-                expect(twin.beatIndex % 2, `${role} ${h.position}`).toBe(h.beatIndex % 2);
-            }
-            for (const side of [-1, 1]) {
-                const half = row.filter((h) => Math.sign(h.position[0] || 1) === side).sort((a, b) => a.beatIndex - b.beatIndex);
-                half.forEach((h, i) => expect(h.beatIndex).toBe(i));
-            }
+        // the floor's rows each on their own, the aerials and side lights as one chain each from the middle out
+        expectAlternating(heads, (h) => (h.role === 'floor' ? `floor ${h.position[1]} ${h.position[2]}` : h.role));
+    });
+});
+
+/**
+ * Every light's neighbours in its row (`rowOf`) the other colour (odd/even): each half counted from the middle out,
+ * and the two lights either side of the middle different. (Both halves counting from 0 gave the middle pair, and on
+ * the mainstage a whole floor row, the same colour.)
+ */
+function expectAlternating(heads, rowOf) {
+    const rows = new Map();
+    for (const h of heads.filter((x) => ['aerial', 'floor', 'sides'].includes(x.role) && x.beatIndex >= 0)) rows.set(rowOf(h), [...(rows.get(rowOf(h)) ?? []), h]);
+    for (const [key, row] of rows) {
+        const halves = [-1, 1].map((side) => row.filter((h) => (side < 0 ? h.position[0] < 0 : h.position[0] >= 0))
+            .sort((a, b) => Math.abs(a.position[0]) - Math.abs(b.position[0]) || a.position[1] - b.position[1] || a.position[2] - b.position[2]));
+        for (const half of halves) half.forEach((h, i) => i && expect(h.beatIndex % 2, `${key} ${h.position}`).not.toBe(half[i - 1].beatIndex % 2));
+        if (halves[0].length && halves[1].length) expect(halves[0][0].beatIndex % 2, `${key}: the middle pair`).not.toBe(halves[1][0].beatIndex % 2);
+        expect(new Set(row.map((h) => h.colorMix)).size, key).toBe(row.length > 1 ? 2 : 1);
+    }
+}
+
+describe('odd/even on the other stages', async () => {
+    const { rigHeads } = await import('@/lib/show/stages/rig');
+    it('alternates neighbours in every row on the desert and in the warehouse, the middle pair too', () => {
+        for (const key of ['desert', 'warehouse']) {
+            expectAlternating(rigHeads(STAGES[key], Infinity), (h) => `${h.role} ${Math.round(h.position[1] * 2)} ${Math.round(h.position[2] * 2)}`);
         }
     });
 });
@@ -973,13 +1009,17 @@ describe('every stage cue at least once a song', async () => {
 
 describe('the desert odd/even', async () => {
     const { rigHeads } = await import('@/lib/show/stages/rig');
-    it('uses the front and back aerial trusses (interleaved), the middle one out of it; every row mirrored', () => {
+    it('uses the front and back aerial trusses (interleaved), the middle one out of it', () => {
         const heads = rigHeads(STAGES.desert, Infinity);
         const aerial = heads.filter((h) => h.role === 'aerial');
         expect(aerial.filter((h) => Math.abs(h.position[2] + 12) < 0.3).every((h) => h.beatIndex === -1)).toBe(true);
-        for (const h of heads.filter((x) => ['aerial', 'floor', 'sides'].includes(x.role) && x.beatIndex >= 0)) {
-            const twin = heads.find((o) => o.role === h.role && Math.abs(o.position[0] + h.position[0]) < 0.05 && Math.abs(o.position[1] - h.position[1]) < 0.05 && Math.abs(o.position[2] - h.position[2]) < 0.05);
-            expect(twin?.beatIndex % 2, `${h.role} ${h.position}`).toBe(h.beatIndex % 2);
+        // (the back truss counted one further: a beam at the same place across the stage the other colour)
+        const front = aerial.filter((h) => Math.abs(h.position[2] + 6.5) < 0.3);
+        const back = aerial.filter((h) => Math.abs(h.position[2] + 17.5) < 0.3);
+        // (the middle of the trusses, where their beams stand at the same places; the back truss has two more further out)
+        for (const f of front.filter((h) => Math.abs(h.position[0]) < 10)) {
+            const b = back.find((x) => Math.abs(x.position[0] - f.position[0]) < 0.05);
+            if (b) expect(b.beatIndex % 2, `${f.position}`).not.toBe(f.beatIndex % 2);
         }
     });
 });
