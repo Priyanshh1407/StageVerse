@@ -255,8 +255,19 @@ function ShowExperience({ events = [], isPhone = false }) {
         const showDot = (index) => {
             const at = STOPS[index].at;
             setPhase(phaseAt(at));
-            // (leaving the playground, the camera walks back to the live stage: so does the stage picker)
+            // (leaving the playground, the camera walks back to the live stage: so does the stage picker; arriving in it,
+            // the camera stays at the stage it is at, e.g. the mainstage after the Artist, so the picker names that one)
             if (phaseAt(at) !== 'play') setPlayStage('home');
+            else {
+                const tour = control.current.tourState;
+                const here = tour ? CHAIN[tour.leg ? tour.leg.to : tour.at] : null;
+                if (here && !control.current.playWanted) {
+                    if (tour.leg) control.current.playWanted = tour.leg.to;
+                    setPlayStage(here);
+                    const preferred = PLAY_STAGES.find((st) => st.key === here)?.genres[0];
+                    if (preferred) setGenre(preferred);
+                }
+            }
             setStopKey(STOPS[index].key);
             setRole(roleAt(at)?.key ?? null);
             setScreen((prev) => {
@@ -911,16 +922,12 @@ function ShowExperience({ events = [], isPhone = false }) {
                                 <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-white/90">Find shows, vote on the setlist and run the production: one place for fans, artists, organizers and crew.</p>
                             </div>
                             <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-3">
-                                <button type="button" onClick={() => control.current.step?.(1)}
-                                    className="min-h-12 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-6 font-bold text-black shadow-lg shadow-[#ff6a00]/25 hover:brightness-110">
-                                    Watch the show
-                                </button>
                                 <button type="button" onClick={skipToEvents}
                                     className="min-h-12 rounded-full border border-white/30 bg-black/50 px-6 font-bold text-white hover:bg-white/15">
                                     Find events
                                 </button>
                             </div>
-                            <p className="mt-3 flex items-center gap-1 text-xs tracking-[0.2em] text-white/70"><ChevronDown className="w-4 h-4 animate-bounce" aria-hidden /> OR SCROLL</p>
+                            <p className="mt-3 flex items-center gap-1 text-xs tracking-[0.2em] text-white/70"><ChevronDown className="w-4 h-4 animate-bounce" aria-hidden /> SCROLL TO START</p>
                         </Fade>
 
                         <Fade show={phase === 'cues'} className="items-end justify-start p-6 sm:p-12 pb-24">
@@ -952,7 +959,8 @@ function ShowExperience({ events = [], isPhone = false }) {
 
                         {/* The playground, in three steps: pick a genre, play one of its songs (or your own), run the lights */}
                         <Fade show={phase === 'play'} className="flex-col items-start justify-end px-4 sm:px-12 pb-24 sm:pb-12">
-                            <div className="pointer-events-auto w-full max-w-md rounded-2xl bg-black/80 border border-white/10 p-5 sm:p-6">
+                            {/* (never taller than the screen: on a short one the card scrolls inside itself) */}
+                            <div className="pointer-events-auto w-full max-w-md max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-2xl bg-black/80 border border-white/10 p-4 sm:p-6">
                                 <div className="flex items-center justify-between font-mono text-xs tracking-[0.3em] mb-2">
                                     <span className="text-amber-300">YOUR TURN</span>
                                     {!isPhone && <span className="text-gray-400">STEP {playStep === 'genre' ? 1 : playStep === 'songs' ? 2 : 3} OF 3</span>}
@@ -998,12 +1006,12 @@ function ShowExperience({ events = [], isPhone = false }) {
                                             <Headphones className="w-3.5 h-3.5" aria-hidden /><SunMedium className="w-3.5 h-3.5" aria-hidden /> For the best experience, use headphones and turn your screen brightness and volume up.
                                         </p>
                                         {genreDemos.length > 0 && (
-                                            <div className="flex flex-col gap-2 mb-3">
+                                            <div className={`grid gap-2 mb-3 ${genreDemos.length > 1 ? 'grid-cols-1 min-[380px]:grid-cols-2' : 'grid-cols-1'}`}>
                                                 {genreDemos.map((demo) => (
                                                     <button key={demo.slug} onClick={bigScreenOnly(() => playDemo(demo))} title={demo.artist ? `${demo.title} by ${demo.artist}` : demo.title}
-                                                        className="flex w-full items-center gap-3 rounded-xl bg-white px-4 py-3 text-left font-bold text-black hover:bg-amber-300 transition-colors">
-                                                        <Play className="w-5 h-5 shrink-0" aria-hidden />
-                                                        <span className="min-w-0">{demo.title}{demo.artist && <span className="block text-xs font-medium text-black/60">{demo.artist}</span>}</span>
+                                                        className="flex w-full min-w-0 items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-left text-sm font-bold text-black hover:bg-amber-300 transition-colors">
+                                                        <Play className="w-4 h-4 shrink-0" aria-hidden />
+                                                        <span className="min-w-0 break-words leading-tight">{demo.title}{demo.artist && <span className="block text-xs font-medium text-black/60">{demo.artist}</span>}</span>
                                                     </button>
                                                 ))}
                                             </div>

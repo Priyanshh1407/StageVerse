@@ -24,8 +24,9 @@ export async function expectRendered(page) {
 
 export async function login(page, role) {
     await page.goto('/login');
-    await page.getByPlaceholder('Email Address').fill(ROLES[role].email);
-    await page.getByPlaceholder('Password').fill(PASSWORD);
+    // (the login form's fields by their labels: the placeholders changed in the UX pass)
+    await page.getByLabel('Email', { exact: true }).fill(ROLES[role].email);
+    await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
     await page.locator('button[type="submit"]').click();
     await page.waitForURL(`**${ROLES[role].home}`, { timeout: 30000 });
 }
