@@ -12,6 +12,8 @@ import { BARRIER_Z } from './PaSystem';
 const HEIGHT = 1.0;
 const SECTIONS = 32;      // 32 m wide, a little wider than the 30 m deck
 const SECTION = 1;
+/** The barrier's span ({ width, z }): the Walk view stays behind it (lib/show/walk.js walkBounds). */
+export const BARRIER = { width: SECTIONS * SECTION, z: BARRIER_Z };
 
 function createBarrierGeometry() {
     const parts = [];

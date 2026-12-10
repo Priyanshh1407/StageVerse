@@ -37,6 +37,23 @@ describe('walking in the crowd', () => {
         expect(w.z).toBeLessThanOrEqual(b.z1);
     });
 
+    it('never goes past the crowd barrier, nor round its ends', () => {
+        const desert = { x: 30, z0: 4.4, z1: 26 };
+        const warehouse = { x: 26, z0: -1, z1: 26 };
+        const home = { x: 17, z0: 7, z1: 15.5 };
+        for (const [area, barrier] of [[desert, { width: 58, z: 3.2 }], [warehouse, { width: 52, z: -1.2 }], [home, { width: 32, z: 6 }]]) {
+            const b = walkBounds(area, barrier);
+            const w = startWalk(area);
+            for (const side of [-1, 1]) {
+                for (let i = 0; i < 400; i++) stepWalk(w, { forward: 1, side }, 0.1, b);
+                expect(w.z).toBeGreaterThan(barrier.z + 0.5);
+                expect(Math.abs(w.x)).toBeLessThan(barrier.width / 2);
+            }
+        }
+        // (the mainstage's barrier is wider and further forward than its crowd: no change there)
+        expect(walkBounds({ x: 40, z0: 4.4, z1: 26 }, { width: 92, z: 3.2 })).toEqual(walkBounds({ x: 40, z0: 4.4, z1: 26 }));
+    });
+
     it('turns with a drag and never looks past straight up or down', () => {
         const w = startWalk(AREA);
         stepWalk(w, { lookX: 100 }, 0.016, walkBounds(AREA));

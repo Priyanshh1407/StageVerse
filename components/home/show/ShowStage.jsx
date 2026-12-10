@@ -22,6 +22,7 @@ import { limitStreamers } from '@/lib/show/stages/rig';
 import { FEATURES } from '@/lib/features';
 import { getReady, markReady } from './stageReady';
 import { CROWD_AREA } from '@/components/home/stage/Crowd';
+import { BARRIER } from '@/components/home/stage/CrowdBarrier';
 import { startWalk, stepWalk, walkBounds, walkFlight, walkSound, walkView } from '@/lib/show/walk';
 import hero from '@/public/images/hero.jpg';
 
@@ -106,6 +107,8 @@ function walkInput(input) {
 function walkFrame(control, camera, aim, delta, where) {
     const site = where !== 'home' ? SITE[where] : null;
     const area = site ? STAGES[site.stage].crowd : CROWD_AREA;
+    // (never past the crowd barrier, this stage's or the one on the grounds: lib/show/walk.js walkBounds)
+    const bounds = walkBounds(area, site ? STAGES[site.stage].barrier ?? null : BARRIER);
     let w = control.walk;
     if (!w || w.where !== where) {
         w = { where, ...startWalk(area), t: 0, heard: -1, from: { pos: camera.position.toArray(), target: aim.target.toArray() } };
@@ -114,7 +117,7 @@ function walkFrame(control, camera, aim, delta, where) {
     const input = (control.walkInput ??= {});
     w.t += Math.min(delta, 0.1);
     const flight = walkFlight(w.t, w.from, w, area, site);
-    if (!flight) stepWalk(w, walkInput(input), delta, walkBounds(area));
+    if (!flight) stepWalk(w, walkInput(input), delta, bounds);
     input.lookX = 0;
     input.lookY = 0;
     const view = flight ?? walkView(w, site);
