@@ -20,7 +20,9 @@ import { STAGES } from '@/lib/show/stages';
 import { festivalColours } from '@/lib/show/stages/palettes';
 import { limitStreamers } from '@/lib/show/stages/rig';
 import { FEATURES } from '@/lib/features';
-import { markReady } from './stageReady';
+import { getReady, markReady } from './stageReady';
+import { CROWD_AREA } from '@/components/home/stage/Crowd';
+import { startWalk, stepWalk, walkBounds, walkFlight, walkSound, walkView } from '@/lib/show/walk';
 import hero from '@/public/images/hero.jpg';
 
 // Fireworks going up into the sky (shells, roman candles, roof comets, the comet chase): the camera
@@ -52,6 +54,79 @@ function siteLookFor(control, key, state, shown) {
     }
     // (laid over the song's look, its movement kept to the song's tempo)
     return withOwn(shown, control.song.plan?.[state.index]);
+}
+
+// The opening shot (once, when the homepage first shows): the camera starts high over the festival grounds behind
+// the gate, looking across them at the venue, and sweeps down over them into the first shot. It waits there while the loading
+// screen is up, and is skipped with "reduce motion", a shared link to a song, or a page already scrolled.
+// (from out over the grounds to one side, high enough to see them, low enough to keep the sky and the horizon in view)
+const INTRO = { seconds: 6.5, from: [-130, 80, 430], fromTarget: [0, 10, 0], over: [-50, 40, 170] };
+const smootherIntro = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * k * (k * (k * 6 - 15) + 10); };
+const lerp3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+
+function skipIntro() {
+    if (typeof window === 'undefined') return true;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return true;
+    return new URLSearchParams(window.location.search).has('song');
+}
+
+/** The opening shot's camera this frame ({ pos, target }), or null once it is over (or skipped). */
+function introFrame(control, shot, delta) {
+    const intro = (control.intro ??= { t: 0, done: skipIntro() });
+    if (intro.done) return null;
+    // (the visitor got there first: scrolled, or started a song)
+    if (control.mode !== 'scroll' || (control.progress ?? 0) > 0.01) { intro.done = true; return null; }
+    // (held at the start while the loading screen is up)
+    if (getReady().ready) intro.t += Math.min(delta, 0.05);
+    const k = smootherIntro(intro.t / INTRO.seconds);
+    if (k >= 1) { intro.done = true; return null; }
+    // (a curve through the point over the grounds; the eyes come from the grounds down onto the stage)
+    const pos = lerp3(lerp3(INTRO.from, INTRO.over, k), lerp3(INTRO.over, shot.pos, k), k);
+    const target = lerp3(INTRO.fromTarget, shot.target, smootherIntro(k * 1.3));
+    return { pos, target };
+}
+
+/** The walk's keys and joystick as { forward, side } (-1..1), and the drag since the last frame. */
+function walkInput(input) {
+    const k = input.keys ?? {};
+    const joy = input.joy ?? { x: 0, y: 0 };
+    return {
+        forward: (k.forward ? 1 : 0) - (k.back ? 1 : 0) + joy.y,
+        side: (k.right ? 1 : 0) - (k.left ? 1 : 0) + joy.x,
+        lookX: input.lookX ?? 0,
+        lookY: input.lookY ?? 0,
+    };
+}
+
+/**
+ * The Walk view during a song (lib/show/walk.js): the camera flies up over the crowd of the stage playing (`where`:
+ * 'home' or one of the stages on the grounds) and down into it, then goes where the visitor walks and looks (keys,
+ * joystick, dragging: control.walkInput, from the page). The music follows: how it sounds from there.
+ */
+function walkFrame(control, camera, aim, delta, where) {
+    const site = where !== 'home' ? SITE[where] : null;
+    const area = site ? STAGES[site.stage].crowd : CROWD_AREA;
+    let w = control.walk;
+    if (!w || w.where !== where) {
+        w = { where, ...startWalk(area), t: 0, heard: -1, from: { pos: camera.position.toArray(), target: aim.target.toArray() } };
+        control.walk = w;
+    }
+    const input = (control.walkInput ??= {});
+    w.t += Math.min(delta, 0.1);
+    const flight = walkFlight(w.t, w.from, w, area, site);
+    if (!flight) stepWalk(w, walkInput(input), delta, walkBounds(area));
+    input.lookX = 0;
+    input.lookY = 0;
+    const view = flight ?? walkView(w, site);
+    camera.position.set(...view.pos);
+    aim.target.set(...view.target);
+    aim.placed = true;
+    camera.lookAt(aim.target);
+    // (the sound from here, ten times a second: the audio glides between)
+    if (control.spatial && w.t - w.heard > 0.1) {
+        w.heard = w.t;
+        control.spatial.set(walkSound(w, area.z0 - 6));
+    }
 }
 
 /** One frame of the show: put the current look on the rig and fly the camera toward its shot. */
@@ -102,6 +177,9 @@ function directFrame(control, look, camera, aim, delta) {
     control.siteLook = siteKey ? siteLookFor(control, siteKey, state, shown) : null;
     const home = control.levels.home;
     look.current = home >= 1 ? shown : { ...shown, master: (shown.master ?? 1) * Math.max(0.05, home) };
+    // the Walk view: in the crowd of the stage playing (this one, or the one on the grounds the playground is at)
+    const walking = control.mode === 'song' && control.view === 'walk';
+    if (walking && (siteKey || !tour || tour.where === 'home')) { walkFrame(control, camera, aim, delta, siteKey ?? 'home'); return; }
     if (tour && tour.where !== 'home') {
         // a song at that stage: its own camera shots (the warehouse's circling camera); otherwise its view or the walk
         const song = siteKey && control.mode === 'song' && control.audio;
@@ -159,6 +237,14 @@ function directFrame(control, look, camera, aim, delta) {
             aim.pos[1] += (dy / len) * back;
             aim.pos[2] += (dz / len) * back;
         }
+    }
+    // the opening shot, the first time the page shows
+    const intro = introFrame(control, { pos: aim.pos, target: aim.look }, delta);
+    if (intro) {
+        camera.position.set(...intro.pos);
+        aim.target.set(...intro.target);
+        camera.lookAt(aim.target);
+        return;
     }
     // fireworks: a quick move to the sky shot (a shell bursts 1.3 s after it fires), the usual glide back
     const glide = sky ? 0.6 : 1.8;

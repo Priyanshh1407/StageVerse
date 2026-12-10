@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { roomFlash } from '../flash';
+import { effectsFull } from '@/lib/show/effectsSetting';
 
 // Puddles on the festival ground (the outdoor stages): irregular wet patches that reflect the show, as streaks of
 // its colours stretched towards the stage (how a wet ground smears bright lights) and the white of every flash.
@@ -72,6 +73,8 @@ export default function StagePuddles({ look, area, blinders = 8 }) {
     useEffect(() => () => material.dispose(), [material]);
     useFrame(({ clock }, delta) => {
         if (!mesh.current) return;
+        // (off in the Light effects setting)
+        mesh.current.visible = effectsFull();
         const target = look.current;
         const u = mesh.current.material.uniforms;
         u.uColorA.value.set(target.colorA ?? '#000000');

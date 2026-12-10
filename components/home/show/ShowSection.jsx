@@ -1,5 +1,8 @@
 'use client';
 
+import EffectsToggle from './EffectsToggle';
+import WalkControls from './WalkControls';
+import { spatialFor } from './spatialAudio';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { track } from '@vercel/analytics';
 import dynamic from 'next/dynamic';
@@ -43,7 +46,9 @@ const DESK_EFFECTS = {
 // Live during a song's light show (the show carries on): the space bar fires the CO2 (floor and
 // truss), shift the confetti; each fires while held, at least a short burst
 // the camera views during a song, in key order: 1, 2, 3
-const VIEWS = [['show', 'Show'], ['audience', 'Audience'], ['artist', 'Artist']];
+const VIEWS = [['show', 'Show'], ['audience', 'Audience'], ['artist', 'Artist'], ['walk', 'Walk']];
+// the keys that walk in the Walk view (WASD and the arrows)
+const WALK_KEYS = { KeyW: 'forward', ArrowUp: 'forward', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
 
 const LIVE_FX = {
     co2: { kinds: ['co2', 'co2Truss'], label: 'CO2', key: 'Space' },
@@ -200,7 +205,17 @@ function ShowExperience({ events = [], isPhone = false }) {
     const [walkingTo, setWalkingTo] = useState(null);
     // during a song: the show's own camera, or the audience's or the artist's view held (control.view)
     const [view, setView] = useState('show');
-    const pickView = useCallback((v) => { setView(v); control.current.view = v; }, []);
+    const pickView = useCallback((v) => {
+        setView(v);
+        const c = control.current;
+        c.view = v;
+        if (v === 'walk') {
+            // a new walk each time (the camera flies in again), and the music from where the visitor stands
+            c.walk = null;
+            c.walkInput = {};
+            c.spatial = spatialFor(c.audio);
+        } else c.spatial?.neutral();
+    }, []);
     // a panel that holds the show still while it is open (the genre help): only the panel scrolls
     const holdScroll = useCallback((on) => { control.current.scrollHeld = on; }, []);
     const [explain, setExplain] = useState(false); // the "how it works" overlay during a song
@@ -698,21 +713,28 @@ function ShowExperience({ events = [], isPhone = false }) {
             return t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
         };
         const down = (e) => {
-            // 1, 2, 3: the show's camera, the audience's view, the artist's view
-            const n = ['1', '2', '3'].indexOf(e.key);
+            // 1, 2, 3, 4: the show's camera, the audience's view, the artist's view, walking in the crowd
+            const n = ['1', '2', '3', '4'].indexOf(e.key);
             if (n >= 0 && !typing(e) && !e.altKey && !e.ctrlKey && !e.metaKey) { pickView(VIEWS[n][0]); return; }
+            // walking: WASD and the arrows move (S walks back here, the strobe stays on its button)
+            if (walkKey(e)) { e.preventDefault(); (control.current.walkInput.keys ??= {})[WALK_KEYS[e.code]] = true; return; }
             const w = which(e);
             if (!w || typing(e)) return;
             e.preventDefault(); // the space bar mustn't scroll the page or press a focused button
             if (!e.repeat) liveHold(w, true);
         };
         const up = (e) => {
+            if (walkKey(e)) { e.preventDefault(); (control.current.walkInput.keys ??= {})[WALK_KEYS[e.code]] = false; return; }
             const w = which(e);
             if (!w) return;
             if (!typing(e)) e.preventDefault();
             liveHold(w, false);
         };
-        const release = () => { liveHold('co2', false); liveHold('confetti', false); liveHold('strobe', false); };
+        const walkKey = (e) => control.current.view === 'walk' && WALK_KEYS[e.code] && !typing(e) && !e.altKey && !e.ctrlKey && !e.metaKey && Boolean(control.current.walkInput);
+        const release = () => {
+            liveHold('co2', false); liveHold('confetti', false); liveHold('strobe', false);
+            if (control.current.walkInput) control.current.walkInput.keys = {};
+        };
         window.addEventListener('keydown', down);
         window.addEventListener('keyup', up);
         window.addEventListener('blur', release); // switching window mid-hold: let go
@@ -1083,6 +1105,8 @@ function ShowExperience({ events = [], isPhone = false }) {
                     </div>
                 )}
 
+                {/* walking in the crowd: drag to look, the joystick on a touch screen, a hint */}
+                {mode === 'song' && song.playing && view === 'walk' && <WalkControls control={control} surface={stage} />}
                 {FEATURES.howItWorks && explain && mode !== 'scroll' && song.playing && now && <HowItWorks show={now} control={control} onClose={() => setExplain(false)} />}
                 {/* Opened from a shared link: one click starts that song at that moment */}
                 {linkedDemo && !song.playing && (
@@ -1123,9 +1147,9 @@ function ShowExperience({ events = [], isPhone = false }) {
                             )}
                             <div className="absolute top-0 bottom-0 w-0.5 bg-white" style={{ left: `${(song.time / now.duration) * 100}%` }} />
                         </div>
-                        {/* the camera: the show's own, or the audience's or the artist's view held (keys 1, 2, 3) */}
+                        {/* the camera: the show's own, the audience's or the artist's view held, or walking in the crowd (keys 1-4) */}
                         {mode === 'song' && (
-                            <div role="group" aria-label="Camera view" className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg bg-white/5 p-0.5">
+                            <div role="group" aria-label="Camera view" className="mt-1.5 grid grid-cols-4 gap-1 rounded-lg bg-white/5 p-0.5">
                                 {VIEWS.map(([v, label], i) => (
                                     <button key={v} type="button" onClick={() => pickView(v)} aria-pressed={view === v} aria-keyshortcuts={String(i + 1)}
                                         className={`flex items-center justify-center gap-1.5 rounded-md py-1 text-xs font-semibold ${view === v ? 'bg-amber-300 text-black' : 'text-gray-300 hover:bg-white/10'}`}>
@@ -1136,6 +1160,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                         )}
                         {/* one row: share, how it works, and the live effects (never wrapped; a narrow window scrolls it) */}
                         <div className="mt-1.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+                        <EffectsToggle />
                         {(FEATURES.share || FEATURES.howItWorks) && (
                             <>
                                 {FEATURES.share && <ShareButtons show={now} time={song.time} stage={stage} />}

@@ -6,6 +6,7 @@ import { EffectComposer, Bloom, BrightnessContrast, ChromaticAberration, HueSatu
 import { BlendFunction, Effect } from 'postprocessing';
 import * as THREE from 'three';
 import { sceneFlash } from './flash';
+import { effectsFull, useFullEffects } from '@/lib/show/effectsSetting';
 
 // The picture's finish, on the homepage and the stages' test pages (one composer; its effects run as one pass):
 // - the glow round every light: a little wider and softer than it was, so lights bloom into the haze
@@ -53,6 +54,8 @@ export default function ShowPost({ film = true, look = null, blinders = 8, contr
     const grade = useRef();
     const wash = useRef();
     const fringe = useRef();
+    // (the Light effects setting: the glow, the flash and the anti-aliasing only)
+    const full = useFullEffects();
     useFrame(({ clock }) => {
         if (!look?.current || !grade.current || !wash.current) return;
         const flash = Math.min(1.5, sceneFlash(look.current, control, clock.elapsedTime, blinders).total);
@@ -70,11 +73,11 @@ export default function ShowPost({ film = true, look = null, blinders = 8, contr
             <Bloom mipmapBlur luminanceThreshold={0.3} luminanceSmoothing={0.25} intensity={1.1} radius={0.85} resolutionScale={0.5} />
             <BrightnessContrast ref={grade} contrast={CONTRAST} />
             <HueSaturation ref={wash} saturation={0} />
-            {tone && <Tone shadows={tone.shadows} highlights={tone.highlights} />}
+            {full && tone && <Tone shadows={tone.shadows} highlights={tone.highlights} />}
             {/* (only at the edges: the middle of the picture stays sharp) */}
-            <ChromaticAberration ref={fringe} offset={NO_FRINGE} radialModulation modulationOffset={0.35} />
-            {film && <Vignette offset={0.32} darkness={0.62} />}
-            {film && <Noise premultiply opacity={0.4} />}
+            {full && <ChromaticAberration ref={fringe} offset={NO_FRINGE} radialModulation modulationOffset={0.35} />}
+            {full && film && <Vignette offset={0.32} darkness={0.62} />}
+            {full && film && <Noise premultiply opacity={0.4} />}
             <SMAA />
         </EffectComposer>
     );
@@ -102,7 +105,7 @@ export function CameraShake({ look, control = null }) {
         if (st.scene !== scene) hookScene(st, scene);
         const own = shakeOf(look?.current);
         const site = control?.current?.siteLook ? shakeOf(control.current.siteLook) : 0;
-        const want = Math.max(own, site);
+        const want = effectsFull() ? Math.max(own, site) : 0;
         // (it hits at once and settles over about half a second)
         st.amount = want > st.amount ? want : st.amount + (want - st.amount) * Math.min(1, delta * 4);
         st.time = clock.elapsedTime;

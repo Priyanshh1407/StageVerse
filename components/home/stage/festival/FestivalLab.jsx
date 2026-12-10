@@ -18,6 +18,7 @@ import { fitShot } from '@/lib/show/stages';
 import { STAGES } from '@/lib/show/stages';
 import { HITS, collectCues } from '@/lib/show/stages/cues';
 import { useQualityTier, TIER_SETTINGS } from '../useQualityTier';
+import EffectsToggle from '@/components/home/show/EffectsToggle';
 import FestivalScene from './FestivalScene';
 import { EXTRAS, extrasAllowed, fireExtra, readExtras, writeExtras } from '@/lib/show/stages/extras';
 import { GENRES, GENRE_KEYS } from '@/lib/show/genres';
@@ -278,7 +279,10 @@ export default function FestivalLab({ stageKey }) {
             <div className="absolute left-3 top-3 max-h-[calc(100vh-1.5rem)] w-[18rem] overflow-y-auto rounded-xl border border-white/10 bg-black/75 p-3 text-white backdrop-blur">
                 <div className="flex items-start justify-between gap-2">
                     <h1 className="text-sm font-bold">{stage.title} <span className="font-normal text-white/60">· built</span></h1>
-                    <button type="button" className={button(false)} onClick={() => setPanel((o) => !o)}>{panel ? 'Hide' : 'Show'}</button>
+                    <div className="flex shrink-0 gap-1.5">
+                        <EffectsToggle />
+                        <button type="button" className={button(false)} onClick={() => setPanel((o) => !o)}>{panel ? 'Hide' : 'Show'}</button>
+                    </div>
                 </div>
                 {panel && (
                     <>

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { effectsFull } from '@/lib/show/effectsSetting';
 
 // The sky over the stages (the homepage's festival grounds and each stage's test page): an original, procedural
 // night sky drawn in one shader on a sphere round the scene, no pictures to load. Instead of a plain gradient into a
@@ -26,6 +27,7 @@ const FRAGMENT = /* glsl */ `
     uniform vec3 uGlow;         // the show's colours, by how bright it is
     uniform vec3 uFlash;        // a firework's light
     uniform vec3 uToStage;      // the direction to the stage
+    uniform float uLite;        // 1: the Light effects setting
     varying vec3 vDir;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -69,49 +71,53 @@ const FRAGMENT = /* glsl */ `
         float comesOut = fract(s * 91.7) * 0.85;
         star *= (0.55 + 0.45 * sin(uTime * (1.5 + s * 3.0) + s * 60.0)) * smoothstep(0.04, 0.3, h) * smoothstep(comesOut, comesOut + 0.12, 1.0 - uDusk);
 
-        // the clouds: on a layer overhead (closer together towards the horizon), drifting slowly
-        vec2 uv = d.xz / (h + 0.12) * 0.55 + vec2(uTime * 0.006, uTime * 0.0025);
-        float c = fbm(uv);
-        float cover = smoothstep(0.42, 0.78, c) * smoothstep(0.0, 0.1, h);
-        // (dark, lit from below: by the horizon's glow or the sunset, and by the show, most of all low in the sky)
-        vec3 under = mix(vec3(0.012, 0.014, 0.024), horizon * 1.25, 0.35 + 0.4 * uDusk);
-        vec3 cloud = under + uGlow * (0.4 * exp(-h * 2.2) + 0.07) * (0.6 + 0.9 * smoothstep(0.5, 0.9, c));
-        // (over the stage the beams hit the clouds: bright patches there, moving as the beams sweep)
-        vec2 flatDir = normalize(d.xz + vec2(1e-5));
-        float over = pow(max(0.0, dot(flatDir, normalize(uToStage.xz))), 10.0) * smoothstep(0.03, 0.25, h) * smoothstep(0.85, 0.35, h);
-        float hits = 0.55 + 0.45 * sin(az * 38.0 + uTime * 0.9) * sin(h * 21.0 - uTime * 0.6);
-        cloud += uGlow * over * hits * 0.9;
-        // (a firework lights the whole sky for a moment, the clouds most)
-        cloud += uFlash * 0.9;
-        col += uFlash * 0.12 * smoothstep(-0.02, 0.4, h);
-        col = mix(col + star * 1.3, cloud, cover * 0.92);
+        // (the Light effects setting: no clouds and no festival on the horizon, the stars stay)
+        if (uLite > 0.5) col += star;
+        else {
+            // the clouds: on a layer overhead (closer together towards the horizon), drifting slowly
+            vec2 uv = d.xz / (h + 0.12) * 0.55 + vec2(uTime * 0.006, uTime * 0.0025);
+            float c = fbm(uv);
+            float cover = smoothstep(0.42, 0.78, c) * smoothstep(0.0, 0.1, h);
+            // (dark, lit from below: by the horizon's glow or the sunset, and by the show, most of all low in the sky)
+            vec3 under = mix(vec3(0.012, 0.014, 0.024), horizon * 1.25, 0.35 + 0.4 * uDusk);
+            vec3 cloud = under + uGlow * (0.4 * exp(-h * 2.2) + 0.07) * (0.6 + 0.9 * smoothstep(0.5, 0.9, c));
+            // (over the stage the beams hit the clouds: bright patches there, moving as the beams sweep)
+            vec2 flatDir = normalize(d.xz + vec2(1e-5));
+            float over = pow(max(0.0, dot(flatDir, normalize(uToStage.xz))), 10.0) * smoothstep(0.03, 0.25, h) * smoothstep(0.85, 0.35, h);
+            float hits = 0.55 + 0.45 * sin(az * 38.0 + uTime * 0.9) * sin(h * 21.0 - uTime * 0.6);
+            cloud += uGlow * over * hits * 0.9;
+            // (a firework lights the whole sky for a moment, the clouds most)
+            cloud += uFlash * 0.9;
+            col += uFlash * 0.12 * smoothstep(-0.02, 0.4, h);
+            col = mix(col + star * 1.3, cloud, cover * 0.92);
 
-        // the rest of the festival on the horizon: two more stages glowing, searchlights sweeping, a lit ferris wheel
-        float pulse = 0.75 + 0.25 * sin(uTime * 2.4);
-        for (int i = 0; i < 2; i++) {
-            float at = i == 0 ? 2.25 : -2.55;
-            float da = mod(az - at + 3.14159, 6.28318) - 3.14159;
-            vec3 hue = i == 0 ? vec3(0.9, 0.2, 0.8) : vec3(0.15, 0.6, 1.0);
-            hue = mix(hue, hue.zxy, 0.5 + 0.5 * sin(uTime * 0.3 + float(i) * 2.0));
-            col += hue * exp(-da * da / 0.006 - h * h / 0.003) * 0.3 * (i == 0 ? pulse : 1.0 - pulse * 0.4);
-        }
-        for (int i = 0; i < 2; i++) {
-            float at = i == 0 ? 2.05 : -1.95;
-            float lean = sin(uTime * (0.35 + 0.1 * float(i)) + float(i) * 2.5) * 0.45;
-            float da = mod(az - at + 3.14159, 6.28318) - 3.14159 - h * tan(lean) * 1.6;
-            float w = 0.004 + h * 0.03;
-            col += vec3(0.55, 0.65, 0.9) * exp(-da * da / (w * w)) * smoothstep(0.8, 0.0, h) * 0.22;
-        }
-        {
-            float at = -2.2;
-            float da = mod(az - at + 3.14159, 6.28318) - 3.14159;
-            vec2 wp = vec2(da * 0.8, up - 0.075);
-            float r = length(wp);
-            float ang = atan(wp.y, wp.x) - uTime * 0.15;
-            float lamp = smoothstep(0.003, 0.0, abs(r - 0.055)) * smoothstep(0.5, 0.9, 0.5 + 0.5 * cos(ang * 16.0));
-            float spoke = smoothstep(0.0012, 0.0, abs(r * sin(fract(ang / 0.785) * 0.785 - 0.39))) * step(r, 0.055) * 0.25;
-            vec3 wc = 0.5 + 0.5 * cos(vec3(0.0, 2.1, 4.2) + ang * 2.0 + uTime);
-            col += wc * (lamp * 0.9 + spoke * 0.4) * (1.0 - uDesert);
+            // the rest of the festival on the horizon: two more stages glowing, searchlights sweeping, a lit ferris wheel
+            float pulse = 0.75 + 0.25 * sin(uTime * 2.4);
+            for (int i = 0; i < 2; i++) {
+                float at = i == 0 ? 2.25 : -2.55;
+                float da = mod(az - at + 3.14159, 6.28318) - 3.14159;
+                vec3 hue = i == 0 ? vec3(0.9, 0.2, 0.8) : vec3(0.15, 0.6, 1.0);
+                hue = mix(hue, hue.zxy, 0.5 + 0.5 * sin(uTime * 0.3 + float(i) * 2.0));
+                col += hue * exp(-da * da / 0.006 - h * h / 0.003) * 0.3 * (i == 0 ? pulse : 1.0 - pulse * 0.4);
+            }
+            for (int i = 0; i < 2; i++) {
+                float at = i == 0 ? 2.05 : -1.95;
+                float lean = sin(uTime * (0.35 + 0.1 * float(i)) + float(i) * 2.5) * 0.45;
+                float da = mod(az - at + 3.14159, 6.28318) - 3.14159 - h * tan(lean) * 1.6;
+                float w = 0.004 + h * 0.03;
+                col += vec3(0.55, 0.65, 0.9) * exp(-da * da / (w * w)) * smoothstep(0.8, 0.0, h) * 0.22;
+            }
+            {
+                float at = -2.2;
+                float da = mod(az - at + 3.14159, 6.28318) - 3.14159;
+                vec2 wp = vec2(da * 0.8, up - 0.075);
+                float r = length(wp);
+                float ang = atan(wp.y, wp.x) - uTime * 0.15;
+                float lamp = smoothstep(0.003, 0.0, abs(r - 0.055)) * smoothstep(0.5, 0.9, 0.5 + 0.5 * cos(ang * 16.0));
+                float spoke = smoothstep(0.0012, 0.0, abs(r * sin(fract(ang / 0.785) * 0.785 - 0.39))) * step(r, 0.055) * 0.25;
+                vec3 wc = 0.5 + 0.5 * cos(vec3(0.0, 2.1, 4.2) + ang * 2.0 + uTime);
+                col += wc * (lamp * 0.9 + spoke * 0.4) * (1.0 - uDesert);
+            }
         }
 
         // the horizon: hills and a tree line (the desert: low dunes), dark against the sky
@@ -147,6 +153,7 @@ export function createSkyMaterial({ desert = false } = {}) {
             uGlow: { value: new THREE.Color(0, 0, 0) },
             uFlash: { value: new THREE.Color(0, 0, 0) },
             uToStage: { value: new THREE.Vector3(0, 0, -1) },
+            uLite: { value: 0 },
         },
     });
 }
@@ -161,6 +168,7 @@ export function updateSky(material, { time, dusk = 0, look, delta = 0.016, firew
     const u = material.uniforms;
     u.uTime.value = time;
     u.uDusk.value = dusk;
+    u.uLite.value = effectsFull() ? 0 : 1;
     // (a firework's light: straight on, no easing, it is a flash)
     if (firework && firework.level > 0) u.uFlash.value.copy(firework.color).multiplyScalar(firework.level * 0.5);
     else u.uFlash.value.multiplyScalar(Math.max(0, 1 - delta * 6));

@@ -20,6 +20,8 @@ import { roomFlash } from './flash';
 
 const PEOPLE = { high: 2000, low: 1100 };
 const AREA = { x: 17, z0: BARRIER_Z + 1.0, z1: 15.5 };   // ends before the cameras, which stand further back
+/** Where the homepage's audience stands (the Walk view walks in it: lib/show/walk.js). */
+export const CROWD_AREA = AREA;
 
 function personGeometry() {
     const parts = [];

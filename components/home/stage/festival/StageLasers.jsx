@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { effectsFull } from '@/lib/show/effectsSetting';
 
 // Laser projectors, each throwing a flat fan of beams out over the audience that scans up and down,
 // like a real laser sheet:
@@ -314,7 +315,8 @@ export default function StageLasers({ look, count = 40, projectors, pitch = null
         if (apertures.current.instanceColor) apertures.current.instanceColor.needsUpdate = true;
         // Skip the beams' draw call entirely while every projector is off
         mesh.current.visible = u.uLevel.value > 0.01 && st.level.some((l) => l > 0.01);
-        if (glowMesh.current) glowMesh.current.visible = mesh.current.visible;
+        // (the glow is one of the heavier extras: off in the Light effects setting)
+        if (glowMesh.current) glowMesh.current.visible = mesh.current.visible && effectsFull();
     });
 
     return (
