@@ -451,8 +451,13 @@ export function createGlowMaterial(uniforms) {
                 float d = length(gl_PointCoord - 0.5) * 2.0;
                 float halo = pow(max(0.0, 1.0 - d), 4.0) * 0.6;
                 float hot = smoothstep(0.18, 0.0, d);
-                vec3 col = mix(tintOf(vColorMix), vec3(1.0), hot);
-                gl_FragColor = vec4(col, (halo + hot) * min(uIntensity, 1.2) * vFlare * 0.8 * vGate);
+                // a starburst when the lens looks straight at the camera: six thin rays, as a camera lens sees a
+                // bright light (only on the brightest, nearly head-on: vFlare is high only then)
+                vec2 pc = gl_PointCoord - 0.5;
+                float ang = atan(pc.y, pc.x) + 0.3;
+                float rays = pow(abs(cos(ang * 3.0)), 60.0) * pow(max(0.0, 1.0 - d), 1.6) * smoothstep(0.35, 0.8, vFlare);
+                vec3 col = mix(tintOf(vColorMix), vec3(1.0), max(hot, rays * 0.7));
+                gl_FragColor = vec4(col, (halo + hot + rays * 0.9) * min(uIntensity, 1.2) * vFlare * 0.8 * vGate);
             }
         `,
         transparent: true,

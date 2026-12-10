@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 // A copy of ../Lasers.jsx for the festival stages (the homepage keeps using the original, unchanged):
 // the only difference is that the projectors stand where the stage definition puts them (`projectors`).
@@ -31,6 +31,9 @@ const TOTAL_CAP = 110;
 // back up to (nearly) the full fan, down again...
 const LOW = [0.15, 0.3];   // share of the full fan for a 'down' target (12 beams: 2-4)
 const HIGH = [0.75, 1];    // ...and for an 'up' target (12 beams: 9-12)
+
+// the glow's box, as a multiple of the core's width (kept narrow: every pixel of it is drawn once per beam over it)
+const HALO_SCALE = 5;
 
 // `halo`: the soft glow drawn round every beam (it shares the core's uniforms, so they always match)
 function createLaserMaterial(sources, halo = false, shared = null) {
@@ -126,9 +129,12 @@ function createLaserMaterial(sources, halo = false, shared = null) {
                 float sparkle = 0.75 + 0.5 * hash(grain + floor(uTime * 24.0) * 7.13);
             #if HALO
                 // the glow round the beam: brightest at its centre line, soft to its edges
-                vec2 a = abs(vAcross) / ${(0.5 / 2).toFixed(3)};
+                // (r: 0 on the centre line, 1 at the glow box's edge, 0.125 m out: the box is 5 times the core's width)
+                vec2 a = abs(vAcross) / ${(0.05 * HALO_SCALE / 2).toFixed(3)};
                 float r = min(a.x, a.y);
-                float glow = exp(-r * r * 4.0) * 0.22 / sqrt(max(1.0, uBeams / 4.0));
+                float glow = exp(-r * r * 4.0) * (1.0 - r) * 0.22 / sqrt(max(1.0, uBeams / 4.0));
+                // (thicker and thinner haze drifting along the beam: the glow swells and thins as it goes)
+                glow *= 0.5 + 0.9 * (0.5 + 0.5 * sin(vAlong * 14.0 - uTime * 0.7) * sin(vAlong * 5.3 + uTime * 0.4));
                 // (it fades in over the first metres, so the glows of a whole fan never pile up at the projector)
                 float away = smoothstep(0.05, 0.25, vAlong);
                 gl_FragColor = vec4(uColor * 2.0, glow * away * vSideOn * fade * uLevel * vOn * sparkle);
@@ -176,10 +182,14 @@ export default function StageLasers({ look, count = 40, projectors, pitch = null
         for (const [name, values] of Object.entries(attr)) g.setAttribute(name, new THREE.InstancedBufferAttribute(values, 1));
         return g;
     }, [n, projectors]);
+    // the soft glow round every beam, in the haze: a wider box round each core, drawn with the core's own uniforms
+    const halo = useMemo(() => ({ geometry: geometry.clone().scale(HALO_SCALE, HALO_SCALE, 1), material: createLaserMaterial(n, true, material.uniforms) }), [geometry, material, n]);
     useEffect(() => () => {
         geometry.dispose();
         material.dispose();
-    }, [geometry, material]);
+        halo.geometry.dispose();
+        halo.material.dispose();
+    }, [geometry, material, halo]);
 
     // The projectors themselves: housings, glowing apertures, and the rods clamping the tower ones on
     const parts = useMemo(() => {
@@ -194,6 +204,7 @@ export default function StageLasers({ look, count = 40, projectors, pitch = null
     useEffect(() => () => Object.values(parts).forEach((p) => p.dispose()), [parts]);
 
     const mesh = useRef();
+    const glowMesh = useRef();
     const housings = useRef();
     const apertures = useRef();
     const rods = useRef();
@@ -201,7 +212,10 @@ export default function StageLasers({ look, count = 40, projectors, pitch = null
     useEffect(() => {
         const m = new THREE.Matrix4();
         projectors.forEach((p, s) => {
-            for (let k = 0; k < PER; k++) mesh.current.setMatrixAt(s * PER + k, m.makeTranslation(...p.pos));
+            for (let k = 0; k < PER; k++) {
+                mesh.current.setMatrixAt(s * PER + k, m.makeTranslation(...p.pos));
+                glowMesh.current.setMatrixAt(s * PER + k, m);
+            }
             // the housing sits behind its aperture (and on the deck for the floor ones)
             housings.current.setMatrixAt(s, m.makeTranslation(p.pos[0], p.tower ? p.pos[1] : p.pos[1] - 0.3 + HOUSING[1] / 2, p.pos[2] - HOUSING[2] / 2));
             apertures.current.setMatrixAt(s, m.makeTranslation(p.pos[0], p.pos[1], p.pos[2] + 0.005));
@@ -209,8 +223,8 @@ export default function StageLasers({ look, count = 40, projectors, pitch = null
         });
         // each tower projector hangs off the column on a rod
         towers.forEach((p, i) => rods.current.setMatrixAt(i, m.makeTranslation(p.pos[0] + p.side * (HOUSING[0] / 2 + 0.2), p.pos[1], p.pos[2] - HOUSING[2] / 2)));
-        for (const r of [mesh, housings, apertures, rods]) r.current.instanceMatrix.needsUpdate = true;
-    }, [projectors, towers]);
+        for (const r of [mesh, glowMesh, housings, apertures, rods]) r.current.instanceMatrix.needsUpdate = true;
+    }, [projectors, towers, halo]);
 
     // Live state: each projector's on/off (with the one-by-one queue), and the beam count
     const state = useRef({ on: new Array(n).fill(false), at: new Array(n).fill(null), level: new Array(n).fill(0), beams: PER, goal: PER, lastPulse: 0, sinceBeat: 0, beatLength: 0.5, sinceStep: 0, hex: null, color: new THREE.Color() });
@@ -300,11 +314,13 @@ export default function StageLasers({ look, count = 40, projectors, pitch = null
         if (apertures.current.instanceColor) apertures.current.instanceColor.needsUpdate = true;
         // Skip the beams' draw call entirely while every projector is off
         mesh.current.visible = u.uLevel.value > 0.01 && st.level.some((l) => l > 0.01);
+        if (glowMesh.current) glowMesh.current.visible = mesh.current.visible;
     });
 
     return (
         <group>
             <instancedMesh ref={mesh} args={[geometry, material, n * PER]} frustumCulled={false} />
+            <instancedMesh ref={glowMesh} args={[halo.geometry, halo.material, n * PER]} frustumCulled={false} />
             <instancedMesh ref={housings} args={[parts.housing, parts.housingMat, n]} frustumCulled={false} />
             <instancedMesh ref={apertures} args={[parts.aperture, parts.apertureMat, n]} frustumCulled={false} />
             <instancedMesh ref={rods} args={[parts.rod, parts.rodMat, towers.length]} frustumCulled={false} />

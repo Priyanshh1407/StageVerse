@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import ShowPost from './ShowPost';
+import ShowPost, { CameraShake } from './ShowPost';
 import Fixtures from './Fixtures';
 import Strobes from './Strobes';
 import LedWall from './LedWall';
@@ -297,7 +297,8 @@ export default function StageScene({ beams, bloom, look, events = [], lasers = 4
             <CameraFlash look={look} blinders={blinders} control={control} />
 
             {/* the glow, grade, vignette, grain and anti-aliasing (ShowPost) */}
-            {bloom && <ShowPost />}
+            <CameraShake look={look} control={control} />
+            {bloom && <ShowPost look={look} blinders={blinders} control={control} />}
         </>
     );
 }

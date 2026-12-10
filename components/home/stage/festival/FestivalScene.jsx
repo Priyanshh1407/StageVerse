@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import ShowPost from '../ShowPost';
+import ShowPost, { CameraShake } from '../ShowPost';
 import { Orbitron } from 'next/font/google';
 import * as THREE from 'three';
 import Haze from '../Haze';
@@ -29,6 +29,7 @@ import StagePa from './StagePa';
 import StageBarrier from './StageBarrier';
 import StageLedWall from './StageLedWall';
 import StageLogo from './StageLogo';
+import WarehouseRoom from './WarehouseRoom';
 import { CO2_JETS } from '@/lib/show/co2';
 import { clubLook, onlyGroup } from '@/lib/show/stages/club';
 
@@ -330,6 +331,7 @@ export default function FestivalScene({ stage, look, count = 96, bloom = true, q
             )}
 
             <StageStructure stage={stage} />
+            {stage.room && <WarehouseRoom room={stage.room} look={look} blinders={blinding} />}
             <StageScreens stage={stage} look={look} />
             {stage.extras && <StageExtras stage={stage} look={look} solo={extrasSolo} />}
             {walls.length > 0 && <StageLedWall screens={walls} look={look} font={orbitron.style.fontFamily} logoFonts={LOGO_FONTS} visuals={stage.visuals ?? null} {...(screen ? { screen } : {})} />}
@@ -375,7 +377,8 @@ export default function FestivalScene({ stage, look, count = 96, bloom = true, q
             {stage.fireworks && stage.finaleEcho && <StageFireworks look={echo} spots={mounts.mines} place={place} quality={quality} silent burst={stage.fireworkPlace?.burst ?? null} />}
 
             {!embedded && <CameraFlash look={look} blinders={blinding} />}
-            {bloom && !embedded && <ShowPost />}
+            {!embedded && <CameraShake look={look} />}
+            {bloom && !embedded && <ShowPost look={look} blinders={blinding} />}
         </>
     );
 }

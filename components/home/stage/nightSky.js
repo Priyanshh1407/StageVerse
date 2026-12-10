@@ -65,7 +65,9 @@ const FRAGMENT = /* glsl */ `
         vec2 cell = floor(g);
         float s = hash(cell);
         float star = step(0.9965, s) * smoothstep(0.32, 0.05, length(fract(g) - 0.5));
-        star *= (0.55 + 0.45 * sin(uTime * (1.5 + s * 3.0) + s * 60.0)) * smoothstep(0.04, 0.3, h) * (1.0 - uDusk);
+        // (at sunset they come out one by one: each star at its own moment as the sky darkens)
+        float comesOut = fract(s * 91.7) * 0.85;
+        star *= (0.55 + 0.45 * sin(uTime * (1.5 + s * 3.0) + s * 60.0)) * smoothstep(0.04, 0.3, h) * smoothstep(comesOut, comesOut + 0.12, 1.0 - uDusk);
 
         // the clouds: on a layer overhead (closer together towards the horizon), drifting slowly
         vec2 uv = d.xz / (h + 0.12) * 0.55 + vec2(uTime * 0.006, uTime * 0.0025);
