@@ -301,8 +301,15 @@ export function createPartMaterial(uniforms, part) {
                 float edge = pow(clamp(1.0 - dot(n, vViewDir), 0.0, 1.0), 3.0);                // rim from the rig
                 float under = max(0.0, -n.y);                                                  // bounce from below
                 vec3 body = albedo * fill * 0.55 + tint * (edge * 0.35 + under * 0.12) * level;
+                // (more shape: a sharp highlight from the rig's light on the curved metal)
+                vec3 hl = reflect(-vViewDir, n);
+                float spec = pow(max(0.0, dot(hl, normalize(vec3(-0.3, 0.8, 0.5)))), 28.0);
+                body += mix(vec3(0.5), tint, 0.6) * spec * (0.12 + 0.3 * level);
                 float flare = pow(clamp(vFacing, 0.0, 1.0), 10.0);
-                vec3 lens = mix(tint * 0.18 + albedo * 0.15, mix(tint, vec3(1.0), 0.6) * 1.5, flare) * level;
+                // the lens: glowing in the beam's colour whenever the fixture is on (from any side, as a real lens
+                // glows), white-hot when it looks straight at the camera
+                float on = level * vGate;
+                vec3 lens = mix(tint * (0.18 + 0.85 * on) + albedo * 0.12, mix(tint, vec3(1.0), 0.6) * 1.5, flare) * level;
                 gl_FragColor = vec4(mix(body, lens * vGate, vLens), 1.0);
             }
         `,

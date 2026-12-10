@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { EffectComposer, Bloom, BrightnessContrast, HueSaturation, Noise, SMAA, Vignette } from '@react-three/postprocessing';
+import { EffectComposer, Bloom, BrightnessContrast, ChromaticAberration, HueSaturation, Noise, SMAA, Vignette, wrapEffect } from '@react-three/postprocessing';
+import { BlendFunction, Effect } from 'postprocessing';
 import * as THREE from 'three';
 import { sceneFlash } from './flash';
 
@@ -13,25 +14,65 @@ import { sceneFlash } from './flash';
 // - a faint film grain, which also hides the banding of dark gradients (the sky, the haze)
 // - edge anti-aliasing: without it thin truss bracing and fixture details sparkle
 // - strobes and blinders burn the whole picture white-hot for their flash: brighter, its colours washed out
+// - on a full-on peak and a drop, colour fringing at the edges of the picture (as a camera lens does), on the beat
+// - each stage's own tone (stage.tone): its shadows and highlights tinted, e.g. a warm desert, a cold warehouse
 // `film`: the vignette and grain (cheap; off for a plain picture). `look`, `blinders`, `control`: for the flash
-// (control: the homepage's festival grounds, whose stages flash the room too).
+// (control: the homepage's festival grounds, whose stages flash the room too). `tone`: { shadows, highlights }
+// (multipliers, near [1, 1, 1]) and its strength.
 const CONTRAST = 0.1;
+// (the fringing's starting offset: none; the effect keeps its own vector, set each frame)
+const NO_FRINGE = [0, 0];
 
-export default function ShowPost({ film = true, look = null, blinders = 8, control = null }) {
+const TONE_FRAGMENT = /* glsl */ `
+    uniform vec3 uShadows;
+    uniform vec3 uHighlights;
+    void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+        float l = dot(inputColor.rgb, vec3(0.299, 0.587, 0.114));
+        outputColor = vec4(inputColor.rgb * mix(uShadows, uHighlights, smoothstep(0.0, 0.6, l)), inputColor.a);
+    }
+`;
+/** A split tone: the shadows tinted one way, the highlights another. */
+class ToneEffect extends Effect {
+    constructor({ shadows = [1, 1, 1], highlights = [1, 1, 1] } = {}) {
+        super('ToneEffect', TONE_FRAGMENT, {
+            blendFunction: BlendFunction.NORMAL,
+            uniforms: new Map([['uShadows', new THREE.Uniform(new THREE.Vector3(...shadows))], ['uHighlights', new THREE.Uniform(new THREE.Vector3(...highlights))]]),
+        });
+    }
+}
+const Tone = wrapEffect(ToneEffect);
+
+/** How strong the fringing is: on a full-on peak, kicked by each beat, and on a drop. */
+function fringeOf(look) {
+    if (!look || look.beatPos === undefined) return 0;
+    const beat = Math.min(1, (look.pulse ?? 0) / Math.max(0.15, look.pulseAmount ?? 0.4));
+    return Math.min(1, ((look.crowd ?? 0) >= 1 ? 0.35 + 0.65 * beat : 0) + (look.dropFx ?? 0)) * (look.master ?? 1);
+}
+
+export default function ShowPost({ film = true, look = null, blinders = 8, control = null, tone = null }) {
     const grade = useRef();
     const wash = useRef();
+    const fringe = useRef();
     useFrame(({ clock }) => {
         if (!look?.current || !grade.current || !wash.current) return;
         const flash = Math.min(1.5, sceneFlash(look.current, control, clock.elapsedTime, blinders).total);
         grade.current.brightness = Math.min(0.16, flash * 0.07);
         grade.current.contrast = CONTRAST - Math.min(0.08, flash * 0.04);
         wash.current.saturation = -Math.min(0.6, flash * 0.35);
+        if (fringe.current) {
+            const site = control?.current?.siteLook;
+            const f = Math.max(fringeOf(look.current), site ? fringeOf(site) : 0);
+            fringe.current.offset.set(f * 0.0022, f * 0.0012);
+        }
     });
     return (
         <EffectComposer multisampling={0}>
             <Bloom mipmapBlur luminanceThreshold={0.3} luminanceSmoothing={0.25} intensity={1.1} radius={0.85} resolutionScale={0.5} />
             <BrightnessContrast ref={grade} contrast={CONTRAST} />
             <HueSaturation ref={wash} saturation={0} />
+            {tone && <Tone shadows={tone.shadows} highlights={tone.highlights} />}
+            {/* (only at the edges: the middle of the picture stays sharp) */}
+            <ChromaticAberration ref={fringe} offset={NO_FRINGE} radialModulation modulationOffset={0.35} />
             {film && <Vignette offset={0.32} darkness={0.62} />}
             {film && <Noise premultiply opacity={0.4} />}
             <SMAA />

@@ -249,10 +249,12 @@ const BAR_VERTEX = /* glsl */ `
     varying float vAlong;
     varying float vBar;
     varying vec3 vWorld;
+    varying vec3 vLocal;
     void main() {
         vBar = aBar;
         vec4 world = modelMatrix * instanceMatrix * vec4(position, 1.0);
         vWorld = world.xyz;
+        vLocal = (instanceMatrix * vec4(position, 1.0)).xyz;   // (on the stage itself, however it is turned)
         // metres along the line (the bars are stretched to meet their neighbours: one continuous line of pixels)
         vAlong = dot(world.xyz, normalize((modelMatrix * instanceMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
         gl_Position = projectionMatrix * viewMatrix * world;
@@ -273,7 +275,61 @@ const BAR_FRAGMENT = /* glsl */ `
     varying float vAlong;
     varying float vBar;
     varying vec3 vWorld;
+    varying vec3 vLocal;
+    uniform vec4 uRects[3];    // the rectangles the bars draw: centre x, y, half width, half height (stage.pixelRects)
+    uniform float uRectN;
     float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+    // Where this pixel is round its rectangle: 0..1 clockwise from the bottom-left corner (up the left side, along the
+    // top, down the right, back along the bottom); -1 when it is on none. which: the rectangle (0, 1, 2), mirrored:
+    // the one on the right runs the other way, so the left and right screens are mirror images.
+    float rectPos(vec2 p, out float which) {
+        which = -1.0;
+        float pos = -1.0;
+        float best = 0.9;
+        for (int i = 0; i < 3; i++) {
+            if (float(i) >= uRectN) break;
+            vec4 r = uRects[i];
+            vec2 d = p - r.xy;
+            vec2 q = abs(d) - r.zw;
+            float dist = abs(max(q.x, q.y));
+            if (dist < best) {
+                best = dist;
+                which = float(i);
+                float s;
+                if (q.x > q.y) s = d.x < 0.0 ? d.y + r.w : 2.0 * r.w + 2.0 * r.z + (r.w - d.y);
+                else s = d.y > 0.0 ? 2.0 * r.w + (d.x + r.z) : 4.0 * r.w + 2.0 * r.z + (r.z - d.x);
+                pos = s / (4.0 * (r.z + r.w));
+                if (r.x > 0.5) pos = 1.0 - pos;
+            }
+        }
+        return pos;
+    }
+
+    // The rectangle moves (uMove 5, 6): 5, two lights chasing round every whole rectangle, a lap every 4 beats, with
+    // tails; 6, every 8 beats the next of three effects: the rectangles flashing in turn on the beat, each one
+    // filling up from the bottom over a bar, and light spreading out from all four corners on each beat.
+    // Bars on no rectangle glow softly, breathing on the beat.
+    float rectShow(vec3 p, float beat) {
+        float which;
+        float pos = rectPos(p.xy, which);
+        float f = fract(beat);
+        if (which < 0.0) return 0.25 + 0.35 * exp(-f * 4.0);
+        if (uMove < 5.5) {
+            float t = fract(pos * 2.0 - beat * 0.5 * uDir);
+            return 0.12 + 2.4 * pow(t, 8.0);
+        }
+        float effect = mod(floor(beat / 8.0), 3.0);
+        if (effect < 0.5) return 0.1 + 2.2 * exp(-f * 3.0) * step(abs(mod(floor(beat), uRectN) - which), 0.5);
+        if (effect < 1.5) {
+            vec4 r = which < 0.5 ? uRects[0] : which < 1.5 ? uRects[1] : uRects[2];
+            float filled = (p.y - (r.y - r.w)) / (2.0 * r.w);
+            return 0.1 + 1.8 * step(filled, fract(beat / 4.0) * 1.15);
+        }
+        float corner = min(min(fract(pos * 4.0), 1.0 - fract(pos * 4.0)), 0.5);
+        return 0.1 + 2.3 * smoothstep(0.03 + 0.35 * f, 0.0, corner) * exp(-f * 1.5);
+    }
+
     void main() {
         float pixel = floor(vAlong / 0.16);
         float led = smoothstep(0.5, 0.15, abs(fract(vAlong / 0.16) - 0.5));
@@ -283,7 +339,8 @@ const BAR_FRAGMENT = /* glsl */ `
         which = mix(which, mod(vBar, 2.0), uAlt);
         vec3 c = mix(uColorA, uColorB, which);
         // what the line plays: the show's chase, sparkle and move (lib: ./ledShow.js), the side chasers
-        float level = uLevel * ledShow(vWorld, vAlong, vBar, uChase, uSparkle, uBeat) * (0.35 + 0.65 * led);
+        float show = uMove > 4.5 ? rectShow(vLocal, uBeat) : ledShow(vWorld, vAlong, vBar, uChase, uSparkle, uBeat);
+        float level = uLevel * show * (0.35 + 0.65 * led);
         gl_FragColor = vec4(c * level * 2.0, 1.0);
     }
 `;
@@ -304,9 +361,12 @@ export function StagePixelBars({ stage, look }) {
         uniforms: {
             uColorA: { value: new THREE.Color() }, uColorB: { value: new THREE.Color() }, uLevel: { value: 0 }, uColorMix: { value: 0.5 },
             uChase: { value: 1 }, uSparkle: { value: 0 }, uAlt: { value: 0 }, uBeat: { value: 0 }, uTime: { value: 0 },
+            // (up to three rectangles: stage.pixelRects)
+            uRects: { value: [0, 1, 2].map((i) => new THREE.Vector4(...(stage.pixelRects?.[i] ?? [0, 0, 0, 0]))) },
+            uRectN: { value: Math.min(3, stage.pixelRects?.length ?? 0) },
             ...ledShowUniforms(),
         },
-    }), []);
+    }), [stage.pixelRects]);
     const mesh = useRef();
     const placed = useRef(null);
     const clock = useRef(0);
@@ -333,7 +393,7 @@ export function StagePixelBars({ stage, look }) {
         u.uChase.value = target.pixelChase ?? 1;
         u.uSparkle.value = target.pixelSparkle ?? 0;
         u.uAlt.value = target.pixelAlt ?? 0;
-        driveLedShow(u, target, u.uBeat.value);
+        driveLedShow(u, target, u.uBeat.value, u.uRectN.value > 0);
         if (u.uSideX.value === 1e6) {
             // the side chasers' bars: those along the sides (beyond 85% of the widest), from the front to the back
             const far = Math.max(...bars.map((b) => Math.abs(b.pos[0])));

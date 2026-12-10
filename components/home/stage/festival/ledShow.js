@@ -37,11 +37,18 @@ export const LED_SHOW = /* glsl */ `
         return level;
     }`;
 
-/** Per frame: the move for this stretch of the song (every 8 bars), its direction, and the side chasers. */
-export function driveLedShow(u, look, beat) {
+// (a stage whose bars draw rectangles, the desert: half the moves are rectangle moves, 5 a light running round each
+// whole rectangle, 6 the rectangle effects; StageBuild's pixel bar shader plays them)
+const MOVES = [0, 1, 3, 4];
+const RECT_MOVES = [5, 0, 6, 1, 5, 3, 6, 4];
+
+/** Per frame: the move for this stretch of the song (every 8 bars), its direction, and the side chasers. `rects`:
+ *  the stage's bars draw rectangles (the rectangle moves join in). */
+export function driveLedShow(u, look, beat, rects = false) {
     const quiet = (look.crowd ?? 0.4) < 0.2;
     const turn = Math.floor(beat / 32);
-    u.uMove.value = quiet ? 2 : [0, 1, 3, 4][turn % 4];
+    const moves = rects ? RECT_MOVES : MOVES;
+    u.uMove.value = quiet ? 2 : moves[turn % moves.length];
     u.uDir.value = turn % 2 ? -1 : 1;
     u.uSweep.value += ((look.pixelSweep ?? 0) - u.uSweep.value) * 0.15;
 }

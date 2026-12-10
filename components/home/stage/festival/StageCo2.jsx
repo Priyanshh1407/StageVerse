@@ -107,6 +107,7 @@ const vertexFor = (n) => /* glsl */ `
 const FRAGMENT = /* glsl */ `
     uniform sampler2D uNoise;
     uniform vec3 uColor;
+    uniform vec3 uColor2;     // the show's other colour, swirling through the gas
     uniform float uTime;
     varying vec2 vUv;
     varying float vAlpha;
@@ -123,7 +124,9 @@ const FRAGMENT = /* glsl */ `
         if (alpha < 0.004) discard;
         // premultiplied and partly additive (see the material): lit gas brightens whatever is behind
         // it, so it still reads in front of the bright LED wall
-        gl_FragColor = vec4(uColor * alpha, alpha * 0.75);
+        // (the beams light the gas in the show's colours: one colour in some swirls, the other in the rest)
+        vec3 col = mix(uColor, uColor2, smoothstep(0.35, 0.75, n2));
+        gl_FragColor = vec4(col * alpha, alpha * 0.75);
     }
 `;
 
@@ -176,13 +179,16 @@ function driveCo2(geometry, material, target, time, blinders, key, count, instan
         else u.uState.value[j].set(state[src * 2], state[src * 2 + 1]);
     }
     u.uTime.value = time;
-    // White gas, lit by the rig: it takes a little of the show's colour, brightens with the stage
+    // White gas, lit by the rig: it takes the show's colours, brightens with the stage
     // light and flares with the strobes and blinders; still visible on a dark stage
     const flash = roomFlash(target, time, blinders).total;
     // (capped: under the drop's strobes and blinders, plus bloom, more blew the plumes out into a white wall)
     const level = Math.min(1.05, 0.62 + 0.3 * Math.min(1, (target.master ?? 1) * Math.min(target.intensity ?? 1, 1.4)) + 0.25 * Math.min(1, flash));
-    tintA.set(target.colorA ?? '#ffffff').lerp(tintB.set(target.colorB ?? '#ffffff'), 0.5);
-    u.uColor.value.setRGB(1, 1, 1).lerp(tintA, 0.18).multiplyScalar(level);
+    // (more of the show's colour in the gas than before, each colour in its own swirls; the level as before, capped)
+    tintA.set(target.colorA ?? '#ffffff');
+    tintB.set(target.colorB ?? '#ffffff');
+    u.uColor.value.setRGB(1, 1, 1).lerp(tintA, 0.4).multiplyScalar(level);
+    u.uColor2.value.setRGB(1, 1, 1).lerp(tintB, 0.4).multiplyScalar(level);
 }
 
 /** Puts the nozzles' positions and directions into the shader. */
@@ -232,6 +238,7 @@ export default function StageCo2({ look, jets, quality = 'low', blinders = 8, mo
             uSag: { value: m.sag },
             uNoise: { value: noise },
             uColor: { value: new THREE.Color(1, 1, 1) },
+            uColor2: { value: new THREE.Color(1, 1, 1) },
         },
         vertexShader: vertexFor(n),
         fragmentShader: FRAGMENT,

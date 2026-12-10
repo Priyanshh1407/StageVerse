@@ -23,6 +23,7 @@ import { roomFlash } from '../flash';
 // quads, no blending), each piece's flight, flutter and tumble worked out in the vertex shader from
 // its cannon's state; nothing drawn while idle; fewer pieces on integrated GPUs.
 
+const lightB = new THREE.Color();
 const PIECES = { high: 2000, low: 1100 }; // per cannon, the whole load (four cannons)
 const DRAG = 1.4;                         // paper: the air stops it within a few seconds, ~15 m up
 
@@ -108,6 +109,7 @@ const VERTEX = /* glsl */ `
 const FRAGMENT = /* glsl */ `
     uniform vec3 uPalette[4];
     uniform float uLevel;
+    uniform vec3 uLight;      // the rig's light on it (the show's colours)
     varying float vColor;
     varying float vGlint;
     varying float vFade;
@@ -119,7 +121,10 @@ const FRAGMENT = /* glsl */ `
         if (i == 1) c = uPalette[1];
         else if (i == 2) c = uPalette[2];
         else if (i == 3) c = uPalette[3];
-        gl_FragColor = vec4(c * (uLevel + 2.2 * vGlint) * vFade, 1.0);
+        // (lit by the rig: the paper takes on the light's colour, and its glints flash in it, not plain white)
+        c = mix(c, c * 0.45 + uLight * 0.7, 0.3);
+        vec3 glint = mix(c, uLight * 1.3 + 0.15, 0.6);
+        gl_FragColor = vec4((c * uLevel + glint * 2.2 * vGlint) * vFade, 1.0);
     }
 `;
 
@@ -156,6 +161,8 @@ function driveConfetti(geometry, material, target, time, blinders, instances) {
     u.uTime.value = time;
     u.uPalette.value[0].set(target.colorA ?? '#19d9ff');
     u.uPalette.value[1].set(target.colorB ?? '#ff3df2');
+    // (the light on the paper: the show's colours, alternating between them across the shower over time)
+    u.uLight.value.set(target.colorA ?? '#19d9ff').lerp(lightB.set(target.colorB ?? '#ff3df2'), 0.5 + 0.5 * Math.sin(time * 1.3));
     // paper is lit by the rig; still visible on a dark stage; strobes flash it
     const flash = Math.min(1, roomFlash(target, time, blinders).total);
     u.uLevel.value = 0.5 + 0.35 * Math.min(1, (target.master ?? 1) * Math.min(target.intensity ?? 1, 1.4)) + 0.6 * flash;
@@ -203,6 +210,7 @@ export default function StageConfetti({ look, cannons, quality = 'low', blinders
             uState: { value: Array.from({ length: CONFETTI_UNITS }, () => new THREE.Vector2(-1, 0)) },
             uTime: { value: 0 },
             uLevel: { value: 0.5 },
+            uLight: { value: new THREE.Color(0.5, 0.5, 0.5) },
             // the show's two colours (set each frame), white and gold
             uPalette: { value: [new THREE.Color('#19d9ff'), new THREE.Color('#ff3df2'), white.clone(), new THREE.Color('#ffc845')] },
         },

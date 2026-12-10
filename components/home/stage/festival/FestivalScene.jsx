@@ -30,6 +30,7 @@ import StageBarrier from './StageBarrier';
 import StageLedWall from './StageLedWall';
 import StageLogo from './StageLogo';
 import WarehouseRoom from './WarehouseRoom';
+import StagePuddles from './StagePuddles';
 import { CO2_JETS } from '@/lib/show/co2';
 import { clubLook, onlyGroup } from '@/lib/show/stages/club';
 
@@ -331,6 +332,7 @@ export default function FestivalScene({ stage, look, count = 96, bloom = true, q
             )}
 
             <StageStructure stage={stage} />
+            {!stage.indoor && !embedded && <StagePuddles look={look} area={stage.crowd} blinders={blinding} />}
             {stage.room && <WarehouseRoom room={stage.room} look={look} blinders={blinding} />}
             <StageScreens stage={stage} look={look} />
             {stage.extras && <StageExtras stage={stage} look={look} solo={extrasSolo} />}
@@ -378,7 +380,7 @@ export default function FestivalScene({ stage, look, count = 96, bloom = true, q
 
             {!embedded && <CameraFlash look={look} blinders={blinding} />}
             {!embedded && <CameraShake look={look} />}
-            {bloom && !embedded && <ShowPost look={look} blinders={blinding} />}
+            {bloom && !embedded && <ShowPost look={look} blinders={blinding} tone={stage.tone ?? null} />}
         </>
     );
 }
