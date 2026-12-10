@@ -23,7 +23,7 @@ import { FEATURES } from '@/lib/features';
 import { getReady, markReady } from './stageReady';
 import { CROWD_AREA } from '@/components/home/stage/Crowd';
 import { BARRIER } from '@/components/home/stage/CrowdBarrier';
-import { startWalk, stepWalk, walkBounds, walkFlight, walkSound, walkView } from '@/lib/show/walk';
+import { startWalk, stepWalk, subGlow, walkBounds, walkFlight, walkNear, walkSound, walkView } from '@/lib/show/walk';
 import hero from '@/public/images/hero.jpg';
 
 // Fireworks going up into the sky (shells, roman candles, roof comets, the comet chase): the camera
@@ -125,6 +125,8 @@ function walkFrame(control, camera, aim, delta, where) {
     aim.target.set(...view.target);
     aim.placed = true;
     camera.lookAt(aim.target);
+    // (the subwoofers' fronts showing a little when close to the stage, fading walking back; dark while flying in)
+    subGlow.value = flight ? 0 : walkNear(w, area.z0 - 6);
     // (the sound from here, ten times a second: the audio glides between)
     if (control.spatial && w.t - w.heard > 0.1) {
         w.heard = w.t;
@@ -183,6 +185,7 @@ function directFrame(control, look, camera, aim, delta) {
     // the Walk view: in the crowd of the stage playing (this one, or the one on the grounds the playground is at)
     const walking = control.mode === 'song' && control.view === 'walk';
     if (walking && (siteKey || !tour || tour.where === 'home')) { walkFrame(control, camera, aim, delta, siteKey ?? 'home'); return; }
+    subGlow.value = 0;
     if (tour && tour.where !== 'home') {
         // a song at that stage: its own camera shots (the warehouse's circling camera); otherwise its view or the walk
         const song = siteKey && control.mode === 'song' && control.audio;

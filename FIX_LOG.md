@@ -592,3 +592,34 @@ of the aerials'.
 - Desert visuals and title, eight more mainstage visuals, chosen by genre (commit 01e6743).
 
 `npm test`: **498 passing** (45 files) · lint: **0 errors**.
+
+## The festival-film look, walking in the crowd and the effects switch (2026-12-10)
+
+### BUG-58 — A white blob where the beams met in a focus on the desert and the warehouse
+Situation: in the two-colour focus the mainstage's beams met cleanly, but on the desert and the warehouse a solid
+white mass covered the middle of the stage.
+Investigation: screenshots of the same cue on all three stages. On the mainstage the beams meet at the back wall,
+behind the DJ; on the desert they meet low on the deck in plain view, and the beams are wide cones, so they overlap
+across about 10 m, not at a point. Each beam's white-hot core stacked on the others (additive blending).
+First try: fading each beam within 4.5 m of its meeting point changed nothing visible: the overlap starts much
+further out. Fix: each beam fades over the last half of its own way to the meeting point, as a share of its length,
+and loses its white core there (`uMeetSoft`, `headTune.meetSoft`, desert and warehouse only; the mainstage is
+unchanged).
+
+### BUG-59 — The Walk view could get past the crowd barrier
+The walk was clamped to the crowd's area, a little wider than it: on the desert (barrier ±29 m, walk ±33 m) and the
+live stage (barrier ±16 m, walk ±20 m) the visitor could walk round the barrier's ends, and in the warehouse the
+crowd starts 0.2 m behind the barrier, so the camera reached through it. Now `walkBounds` takes the stage's barrier:
+0.9 m behind it and no wider than it. Tested on every stage.
+
+### Features (commits 00e0ba5, dbd47d4, e8eff3e, 925c076, 80f45c5 and this one)
+- A procedural night sky lit by the show and the fireworks, a horizon festival, haze building through a song, light
+  pools and edge light on the crowd, lens starbursts, laser glow, white-hot strobe flashes, camera shake on drops,
+  fringing on peaks, a tone per stage, coloured confetti and CO2, puddles, glowing lenses; desert dunes and the
+  warehouse's brick room; desert side-screen beams and rectangle moves.
+- Walk (the 4th camera view) with sound from where you stand (bass up close, duller and quieter at the back) and the
+  subwoofers picked out up close; an opening shot from the sky; an Effects: Full / Light switch.
+- Frame rate measured back to back against the previous commit after each step (no measurable cost; 60 FPS on all
+  three stages in the last run on the Iris Xe).
+
+`npm test`: **544 passing** (46 files) · lint: **0 errors**.

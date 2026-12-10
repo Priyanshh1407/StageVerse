@@ -48,6 +48,7 @@ export function createRoleUniforms({ scale = 2.3, spread = 1, opacity = 1 } = {}
         uMap: { value: null },          // the model's texture
         uMirrorSweep: { value: 0 },     // 1 = the right side sweeps the opposite way to the left (scissors)
         uSplit: { value: 0 },           // metres: the two colours' beams meet this far either side of the target
+        uMeetSoft: { value: 0 },        // 0..1: in a focus, each beam fades out just before where it meets the others (headTune.meetSoft)
         uLength: { value: 1 },          // beam length (and width) multiplier
         uWipe: { value: 0 },            // 0..1: the beam wipe (beams on only in a band sweeping across the stage)
         uWipeMode: { value: 1 },        // 1 left to right, 2 right to left, 3 from both sides to the centre
@@ -117,6 +118,14 @@ const RIG_GLSL = /* glsl */ `
     // The stage's own turn: the rig's group may be turned to face another way (the homepage's festival stages);
     // pan and tilt are in the stage's own frame, so a turned stage's beams turn with it (a lab stage: no turn)
     mat3 stageTurn() { return mat3(modelMatrix); }
+    // where this beam meets the others in a focus: the target, or (two colours) its colour's point beside it
+    vec3 meetPoint() {
+        mat3 R = stageTurn();
+        vec3 focusAt = uTarget + R * vec3((aColorMix - 0.5) * 2.0 * uSplit, 0.0, 0.0);
+        // (the multi-colour focus: the beams of each colour meet on their own point, the points in a line across the stage)
+        float slot = mod(aIndex, max(1.0, uMultiN));
+        return focusAt + R * vec3((slot - (uMultiN - 1.0) * 0.5) * uMultiGap * uMulti, 0.0, 0.0);
+    }
     vec3 aimDirection(vec3 from, vec2 base, float phase) {
         mat3 R = stageTurn();
         vec3 fromL = transpose(R) * (from - modelMatrix[3].xyz);
@@ -125,10 +134,7 @@ const RIG_GLSL = /* glsl */ `
         float pan = base.x * uFan + sin(t) * uSweep * mix(1.0, sideOf, uMirrorSweep);
         float tilt = base.y + uTiltShift + sin(t * 2.0) * uSweep * 0.12 + cos(t) * uTiltWave;
         vec3 sweepDir = R * normalize(vec3(sin(tilt) * sin(pan), -cos(tilt), sin(tilt) * cos(pan)));
-        vec3 focusAt = uTarget + R * vec3((aColorMix - 0.5) * 2.0 * uSplit, 0.0, 0.0);
-        // (the multi-colour focus: the beams of each colour meet on their own point, the points in a line across the stage)
-        float slot = mod(aIndex, max(1.0, uMultiN));
-        focusAt += R * vec3((slot - (uMultiN - 1.0) * 0.5) * uMultiGap * uMulti, 0.0, 0.0);
+        vec3 focusAt = meetPoint();
         vec3 dir = normalize(mix(sweepDir, normalize(focusAt - from), uConverge));
         // The drop: thrown up and out over the audience, splayed to this fixture's side
         float side = fromL.x >= 0.0 ? 1.0 : -1.0;
@@ -332,6 +338,8 @@ export function createBeamMaterial(uniforms) {
             varying vec3 vWorld;
             varying float vGate;
             varying float vWhite;
+            varying vec3 vMeet;
+            varying float vMeetDist;
 
             void main() {
                 Rig r = solveRig();
@@ -348,6 +356,8 @@ export function createBeamMaterial(uniforms) {
                 vNormalV = normalize(mat3(viewMatrix) * n);
                 vViewDir = normalize(-mv.xyz);
                 vWorld = world;
+                vMeet = meetPoint();
+                vMeetDist = max(1.0, length(vMeet - r.lensW));
             }
         `,
         fragmentShader: /* glsl */ `
@@ -369,6 +379,8 @@ export function createBeamMaterial(uniforms) {
             uniform float uHaze;
             uniform float uTime;
             uniform float uOpacity;
+            uniform float uMeetSoft;
+            uniform float uConverge;
             varying float vAlong;
             varying float vColorMix;
             varying vec3 vNormalV;
@@ -376,6 +388,8 @@ export function createBeamMaterial(uniforms) {
             varying vec3 vWorld;
             varying float vGate;
             varying float vWhite;
+            varying vec3 vMeet;
+            varying float vMeetDist;
 
             float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
             float noise(vec3 p) {
@@ -399,9 +413,14 @@ export function createBeamMaterial(uniforms) {
                 float pocket = noise(vWorld * 0.045 + drift * 0.35);
                 float haze = mix(1.0, (0.2 + smoke * 1.6) * (0.4 + pocket * 1.2), uHaze);
                 float near = smoothstep(3.0, 16.0, length(cameraPosition - vWorld));
-                float a = core * fade * haze * uIntensity * 0.75 * uOpacity * mix(0.25, 1.0, near);
+                // (uMeetSoft, a focus on the desert and the warehouse: each beam fades out over the last few metres before
+                // the point where it meets the others, and loses its white core there, so the beams still meet but don't
+                // stack up into one white blob where they cross)
+                // (over the last half of the way there, as a share of the beam's own way: the wide beams overlap far from the point)
+                float meet = 1.0 - uMeetSoft * uConverge * (1.0 - smoothstep(0.08, 0.55, length(vWorld - vMeet) / vMeetDist));
+                float a = core * fade * haze * uIntensity * 0.75 * uOpacity * mix(0.25, 1.0, near) * mix(0.04, 1.0, meet);
                 // (a white-hot centre line when the beam is bright, its colour kept at the edges)
-                float hot = pow(facing, 7.0) * 0.42 * clamp(uIntensity - 0.4, 0.0, 1.0);
+                float hot = pow(facing, 7.0) * 0.42 * clamp(uIntensity - 0.4, 0.0, 1.0) * meet;
                 vec3 color = mix(tintOf(vColorMix), vec3(1.0), max(max(pow(clamp(vAlong, 0.0, 1.0), 8.0) * 0.55 * core, hot), vWhite));
                 gl_FragColor = vec4(color, a * vGate);
             }

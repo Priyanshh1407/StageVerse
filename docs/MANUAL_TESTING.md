@@ -402,12 +402,29 @@ least one EDM, one rap and one Bollywood demo song through, and once press the s
 | 10f.26 | New rap songs | Play Ashke and Love Dose (rap, the warehouse) | Titles and artists right; the lights pulse on every beat (Love Dose on every kick: 140 BPM); Love Dose's verses lit as grooves, not breakdowns |
 | 10f.19 | Frame rate | Each stage, a peak, FPS on | Note the number on the Iris Xe (target 56-60); turn fixtures off one by one to see what each costs |
 
+## 10g. The look, the walk and the effects switch (Dec 2026)
+
+Production build (`npm run build`, `npm start`). Headphones for the sound checks.
+
+| # | Check | Steps | Expected |
+|---|---|---|---|
+| 10g.1 | Opening shot | Open the homepage in a fresh tab, wait for the loading screen to go | The camera starts high over the grounds and sweeps down to the gate (about 6 s); scrolling during it stops it; with `?song=` or "reduce motion" it doesn't play |
+| 10g.2 | Walk in | Play a song, press 4 (or Walk) | The camera flies up over the crowd and lands in it at head height; a hint says how to walk |
+| 10g.3 | Walking | WASD / arrows, drag; on a phone the joystick | It walks and turns; S walks back (no strobe) |
+| 10g.4 | The barrier | Walk to the front, and to the front corners, on every stage (the live stage, warehouse, desert, mainstage) | It stops just behind the barrier, never past it or round its ends |
+| 10g.5 | Sound by position | Walk from the barrier to the back, then to each side; turn away from the stage | Strong bass at the barrier, as mixed in the middle, thinner and quieter at the back; panned towards the stage; a little duller facing away; back to normal on leaving Walk |
+| 10g.6 | Subwoofers | Walk to the barrier, look down, then walk back | The subs' fronts show a little at the barrier, fading as you walk back |
+| 10g.7 | Effects switch | Effects: Full / Light in the song panel and on `/lab/<stage>`; reload | Light: no laser glow, puddles, clouds or horizon festival, fringing, grain or shake; the choice is remembered |
+| 10g.8 | Focus | `/lab/desert` and `/lab/warehouse` → Every cue in the shows → Focus · two colours | The beams meet without a white blob; the mainstage looks as before |
+| 10g.9 | Desert side screens | `/lab/desert?look=Peak` | Three beams on each side screen's top (one at the outer corner) firing out at the audience |
+| 10g.10 | Frame rate | Each stage, a peak, FPS on, Full and Light | Note both numbers |
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.
 
 ```bash
-# Everything: 495 tests in 45 files, a few minutes
+# Everything: 544 tests in 46 files, a few minutes
 npm test
 
 # Watch mode while editing (re-runs affected tests on save)

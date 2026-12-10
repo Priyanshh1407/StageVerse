@@ -786,6 +786,64 @@ original design, no festival's name or logo): 56 m wide, 68 m long, 16 m high.
 brings everything back), on/off switches (saved in the browser, `sv:extras:v2`, used by the homepage too), a "Fire" button
 for the cryo. `NEXT_PUBLIC_FEATURE_EXTRAS=off` removes them all.
 
+## The look, walking in the crowd and the effects switch (Dec 2026)
+
+A comparison with festival films (aftermovies and phone reels) gave a 26-item list; 22 are built. All of it is cheap
+enough for an 8 GB Iris Xe laptop (each step measured back to back against the commit before it).
+
+### The picture
+- **Sky** (`components/home/stage/nightSky.js`, one shader on a big sphere): stars, slow clouds lit from below by
+  the show's colours and over the stage by the beams, the whole sky flashing with each firework, a faraway festival on
+  the horizon (two stages glowing, two searchlights, a lit ferris wheel; not on the desert), hills and trees or dunes.
+  The desert's sky goes from sunset to night, its stars coming out one by one.
+- **Light and haze:** beams with slow pockets of haze along them and a white-hot core when bright; the haze thickens
+  through a song (`hazeBuild` in `lib/show/look.js`); pools of light drift over the crowd and the beams light its
+  edges; six-ray starbursts on lenses facing the camera; a soft glow round every laser; strobes and blinders wash the
+  picture white-hot.
+- **Stage detail:** desert dunes and rocks; the warehouse's brick walls, steel ceiling, purlins and lit exit signs
+  (`festival/WarehouseRoom.jsx`); confetti and CO2 in the light's colours; puddles beside the crowd on the outdoor
+  stages (`festival/StagePuddles.jsx`); lenses glowing in the beam's colour, a highlight on the fixtures' metal.
+- **Desert:** a beam between each pair of strobes on the side screens' tops and one at the outer corner, all firing
+  out at the audience; rectangle moves on its pixel-bar frames (a light chasing round each whole rectangle, flashing in
+  turn, filling from the bottom, light from the corners: `stage.pixelRects`, moves 5 and 6 in `ledShow.js`).
+- **The finish** (`components/home/stage/ShowPost.jsx`, test pages, and the homepage when bloom is on): a softer glow,
+  a little contrast, a split tone per stage (`stage.tone`), colour fringing at the edges on peaks, a vignette and
+  film grain. `CameraShake` (homepage too) shakes the render a little on drops and peak beats.
+- **Focus without a white blob** (desert, warehouse: `headTune.meetSoft`): in a focus each beam fades out over the
+  last half of its way to the point where it meets the others, so the cores don't stack into one white mass. The
+  mainstage's beams meet at its back wall and keep their full length.
+
+### The opening shot
+The first time the homepage shows (after the loading screen) the camera starts high over the festival grounds and
+sweeps down over them to the gate in 6.5 s (`INTRO` in `components/home/show/ShowStage.jsx`). Skipped with "reduce
+motion", a shared song link (`?song=`), or as soon as the visitor scrolls.
+
+### Walk (the 4th camera view)
+- Picking Walk (key 4) during a song flies the camera up over the crowd of the stage playing and down into it at head
+  height (1.7 m). WASD or the arrow keys walk (S walks back in this view; the strobe stays on its button), dragging
+  turns and tilts the view, a touch screen gets a joystick. `lib/show/walk.js` (pure, tested), `WalkControls.jsx`,
+  `walkFrame` in `ShowStage.jsx`.
+- It stays inside the audience's area and **never past the crowd barrier**: 0.9 m behind it and no wider than it,
+  so not round its ends either, on every stage (`walkBounds` with the stage's `barrier`).
+- **Sound from where you stand** (`components/home/show/spatialAudio.js`): the song goes through a low shelf (bass),
+  a low-pass, a stereo panner and a gain. Right in front of the subwoofers the bass is up 8 dB, easing to the song as
+  mixed by 20 m (the middle of the crowd) and down 3 dB at the very back; further back it is quieter and duller, it
+  is panned towards the side the stage is on, and a little duller facing away (`walkSound`, `walkBass`). Attached the
+  first time Walk is picked (a click or a key: the browser lets audio start then), only for the site's own songs and
+  uploads (another site's audio without CORS headers would go silent). Out of Walk it sounds as it always did.
+- **The subwoofers** show a little up close (their grilles and dust caps about 20% brighter at the barrier), fading
+  out by 26 m back (`walkNear`, `subGlow`, `components/home/stage/SubFronts.jsx`, on every stage's PA).
+
+### Effects: Full / Light
+A switch in the song panel's button row and on the test pages (`EffectsToggle.jsx`, `lib/show/effectsSetting.js`,
+remembered in `localStorage` as `sv-effects`). Light turns off the laser glow, the puddles, the clouds and horizon
+festival, the fringing, tone, vignette and grain, and the camera shake.
+
+### Where each part shows
+Bloom is off on the homepage (`FEATURES.bloom`), so the finish (glow, white-hot flash, fringing, tone, vignette,
+grain) shows on the test pages only. The puddles and the desert's own sunset sky are on the test pages only (the
+homepage has one sky and one ground for the whole festival). Everything else is on the homepage too.
+
 ## The rest of the site (Nov 19, 2026)
 
 A UX pass so a first-time visitor (often coming from a social media link) gets through with the least work:

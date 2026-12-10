@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EYE, FLIGHT, SPEED, startWalk, stepWalk, walkBounds, walkFlight, walkSound, walkView } from '@/lib/show/walk';
+import { EYE, FLIGHT, SPEED, startWalk, stepWalk, walkBass, walkBounds, walkFlight, walkNear, walkSound, walkView } from '@/lib/show/walk';
 
 const AREA = { x: 30, z0: 4.4, z1: 26 };
 
@@ -94,5 +94,27 @@ describe('walking in the crowd', () => {
         expect(walkSound({ x: 0, z: 20, yaw: Math.PI, pitch: 0 }).cutoff).toBeLessThan(walkSound({ x: 0, z: 20, yaw: 0, pitch: 0 }).cutoff);
         // facing right, the stage (ahead of where it was) is now on the left
         expect(walkSound({ x: 0, z: 20, yaw: -Math.PI / 2, pitch: 0 }).pan).toBeLessThan(-0.5);
+    });
+
+    it('thumps right in front of the subwoofers, as mixed in the middle, a little thinner at the back', () => {
+        expect(walkBass(5)).toBe(8);
+        expect(walkBass(14)).toBeGreaterThan(0);
+        expect(walkBass(14)).toBeLessThan(8);
+        expect(walkBass(20)).toBeCloseTo(0);
+        expect(walkBass(60)).toBe(-3);
+        expect(walkBass(90)).toBe(-3);
+        const front = walkSound({ x: 0, z: 6, yaw: 0, pitch: 0 }, 0);
+        const middle = walkSound({ x: 0, z: 20, yaw: 0, pitch: 0 }, 0);
+        const back = walkSound({ x: 0, z: 70, yaw: 0, pitch: 0 }, 0);
+        expect(front.bass).toBeGreaterThan(middle.bass);
+        expect(middle.bass).toBeGreaterThan(back.bass);
+    });
+
+    it('shows the subwoofers a little up close, fading walking back', () => {
+        expect(walkNear({ x: 0, z: 6 }, 0)).toBe(1);
+        const mid = walkNear({ x: 0, z: 17 }, 0);
+        expect(mid).toBeGreaterThan(0);
+        expect(mid).toBeLessThan(1);
+        expect(walkNear({ x: 0, z: 30 }, 0)).toBe(0);
     });
 });

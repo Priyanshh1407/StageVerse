@@ -164,3 +164,10 @@ The show plays its dot, not the raw scroll position: each section dot is a fixed
 - in each group the cue played least so far in the song is next, so every cue that fits the song plays before any repeats
 - a cue's movement speed is a multiple of the song's own (which follows its tempo); its flickers and alternations follow the song's beat
 - sky spears, sunrise and the pyramid hold the floor beams up in the sky, swaying slowly and flickering on the beat
+
+## The picture, the walk and the effects switch (Dec 2026)
+- **Sky:** `components/home/stage/nightSky.js` (`createSkyMaterial({ desert })`, `updateSky`): the cloud cover, the horizon festival's places (azimuths), the stars' timing at sunset.
+- **Per stage** (`lib/show/stages/index.js`): `tone: { shadows, highlights }` (the split tone), `glossFloor: false` (no glossy floor), `room` (the warehouse's walls and ceiling), `pixelRects` (the desert's rectangles for the pixel-bar moves), `headTune.meetSoft: 1` (the beams fade out before they meet in a focus: no white blob; off on the mainstage).
+- **Walk** (`lib/show/walk.js`): `EYE` (1.7 m), `SPEED` (4.2 m/s), `TURN` (drag speed), `FLIGHT` (the fly-in, 2.6 s), `BARRIER_GAP` (0.9 m behind the barrier); `walkBass(dist)` (+8 dB within 8 m, 0 dB from 20 m, -3 dB by 60 m), `walkSound` (gain, pan, cutoff), `walkNear` (the subs' glow: 1 within 8 m, 0 from 26 m). The subs' brightness: `LIT` in `components/home/stage/SubFronts.jsx`.
+- **Opening shot:** `INTRO` at the top of `components/home/show/ShowStage.jsx` (`seconds`, `from`, `over`, `fromTarget`).
+- **Effects switch:** what Light turns off is decided where each effect is drawn, with `effectsFull()` / `useFullEffects()` from `lib/show/effectsSetting.js`.

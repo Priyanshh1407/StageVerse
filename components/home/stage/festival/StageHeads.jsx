@@ -123,6 +123,8 @@ function driveRole(u, role, target, state, delta) {
     glide(u.uMirrorSweep, circle ? 0 : target.mirrorSweep ?? 0, dt);
     // a focus in two colours (look.focusSplit, metres): the two colours meet side by side, not on one white point
     glide(u.uSplit, target.focusSplit ?? 0, dt);
+    // (the stage's own: beams fading out just before they meet in a focus, so no white blob where they cross)
+    u.uMeetSoft.value = state.tune.meetSoft ?? 0;
     // a focus in many colours (look.focusMulti): every beam one of the palette's colours (look.focusColors), each colour
     // meeting on its own point along a line across the stage, so every colour shows and none piles into a white blob
     const multi = (target.focusMulti ?? 0) > 0.5 && !role.onPerformer && role !== ROLES.wash;

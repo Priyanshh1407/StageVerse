@@ -28,19 +28,25 @@ export function spatialFor(audio) {
         const filter = context.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.value = 20000;
+        // (the bass: a low shelf, up right in front of the subwoofers, flat in the middle, down a little at the back)
+        const bass = context.createBiquadFilter();
+        bass.type = 'lowshelf';
+        bass.frequency.value = 120;
+        bass.gain.value = 0;
         const panner = context.createStereoPanner();
         const gain = context.createGain();
-        source.connect(filter).connect(panner).connect(gain).connect(context.destination);
+        source.connect(bass).connect(filter).connect(panner).connect(gain).connect(context.destination);
         const handle = {
-            /** Glide to how it sounds from here: { gain, pan, cutoff }. */
-            set({ gain: g = 1, pan: p = 0, cutoff = 20000 }) {
+            /** Glide to how it sounds from here: { gain, pan, cutoff, bass (dB) }. */
+            set({ gain: g = 1, pan: p = 0, cutoff = 20000, bass: lows = 0 }) {
                 const t = context.currentTime;
                 gain.gain.setTargetAtTime(g, t, 0.15);
                 panner.pan.setTargetAtTime(p, t, 0.15);
                 filter.frequency.setTargetAtTime(cutoff, t, 0.2);
+                bass.gain.setTargetAtTime(lows, t, 0.25);
             },
             /** As it always sounds (out of the Walk view). */
-            neutral() { this.set({ gain: 1, pan: 0, cutoff: 20000 }); },
+            neutral() { this.set({ gain: 1, pan: 0, cutoff: 20000, bass: 0 }); },
         };
         attached.set(audio, handle);
         return handle;

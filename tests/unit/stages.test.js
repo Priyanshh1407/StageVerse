@@ -278,8 +278,11 @@ describe('the mainstage changes', async () => {
 
     it('changes nothing on the other stages (the desert has more confetti and CO2 of its own, below)', () => {
         expect(STAGES.warehouse.frame).toBeUndefined();
-        // (the warehouse's own realism pass: the beams as before, stronger lasers)
-        expect(STAGES.warehouse.headTune).toEqual({ aerial: { aimDown: true } });
+        // (the warehouse's own realism pass: the beams as before, stronger lasers; in a focus its beams fade out
+        // before they meet, no white blob, as on the desert; never on the mainstage)
+        expect(STAGES.warehouse.headTune).toEqual({ aerial: { aimDown: true }, meetSoft: 1 });
+        expect(STAGES.desert.headTune.meetSoft).toBe(1);
+        expect(STAGES.mainstage.headTune.meetSoft).toBeUndefined();
         expect(STAGES.warehouse.laserStrength.boost).toBeGreaterThan(1);
         expect(STAGES.desert.frame).toBeUndefined();
         expect(STAGES.warehouse.moreEffects).toBeUndefined();
