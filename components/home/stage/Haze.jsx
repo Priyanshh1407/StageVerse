@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { roomFlash } from './flash';
+import { hazeBuild } from '@/lib/show/look';
 
 // Stage smoke: a few large planes at different depths with slowly drifting noise, tinted by the
 // show's colours and lit more where the rig is brightest (low, centre-stage). Real haze is what
@@ -85,7 +86,8 @@ export default function Haze({ look, blinders }) {
         const target = look.current;
         // Haze shows up where there's light in it: thicker smoke and a brighter rig both raise it
         // (40% thicker than it started: a festival stage runs heavy haze so the beams carry)
-        const level = 1.4 * (target.master ?? 1) * (0.05 + 0.13 * (target.haze ?? 0.5)) * (0.4 + 0.6 * Math.min(target.intensity, 1.4) * (target.beams ?? 1));
+        // (and through a song it thickens: clear-ish at the start, thick by the peaks: hazeBuild)
+        const level = 1.4 * (target.master ?? 1) * (0.05 + 0.13 * (target.haze ?? 0.5)) * (0.4 + 0.6 * Math.min(target.intensity, 1.4) * (target.beams ?? 1)) * hazeBuild(target);
         group.current.children.forEach((mesh, i) => {
             const u = mesh.material.uniforms;
             u.uTime.value += delta;

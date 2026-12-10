@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { EffectComposer, Bloom, SMAA } from '@react-three/postprocessing';
+import ShowPost from './ShowPost';
 import Fixtures from './Fixtures';
 import Strobes from './Strobes';
 import LedWall from './LedWall';
@@ -26,6 +26,7 @@ import HomeFestival from './festival/HomeFestival';
 import { FEATURES } from '@/lib/features';
 import { createTrussGeometry, DECK_DEPTH, DECK_HEIGHT, SCREEN_Z } from './trussGeometry';
 import { createBackdropMaterial, createFloorMaterial } from './stageMaterials';
+import { createSkyMaterial, updateSky } from './nightSky';
 import { markReady } from '@/components/home/show/stageReady';
 import { roomFlash, sceneFlash } from './flash';
 
@@ -74,19 +75,13 @@ function StageLights({ look, blinders, control }) {
     );
 }
 
-const SKY_VERTEX = /* glsl */ `
-    varying vec3 vDir;
-    void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-`;
-const SKY_FRAGMENT = /* glsl */ `
-    varying vec3 vDir;
-    void main() {
-        float up = clamp(vDir.y, 0.0, 1.0);
-        vec3 horizon = vec3(0.045, 0.06, 0.13);
-        vec3 zenith = vec3(0.008, 0.01, 0.025);
-        gl_FragColor = vec4(mix(horizon, zenith, pow(up, 0.45)), 1.0);
-    }
-`;
+/** The night sky over the homepage's stage and its festival grounds, its clouds lit by the show. */
+function NightSky({ look, radius }) {
+    const material = useMemo(() => createSkyMaterial(), []);
+    useEffect(() => () => material.dispose(), [material]);
+    useFrame(({ clock }, delta) => updateSky(material, { time: clock.elapsedTime, look, delta, firework: fireworkLight }));
+    return <mesh material={material}><sphereGeometry args={[radius, 32, 16]} /></mesh>;
+}
 
 /** Arena floor: glossy black reflecting the stage, fading to dark near the camera, warm when the house lights are up. */
 function Floor({ look, blinders }) {
@@ -243,12 +238,10 @@ export default function StageScene({ beams, bloom, look, events = [], lasers = 4
     return (
         <>
             <color attach="background" args={['#010208']} />
-            {/* Night sky: deep navy at the horizon, near-black overhead */}
-            <mesh>
-                {/* (big enough to hold the festival grounds outside the gate: the mainstage stands 560 m out) */}
-                <sphereGeometry args={[1200, 24, 12]} />
-                <shaderMaterial side={THREE.BackSide} depthWrite={false} vertexShader={SKY_VERTEX} fragmentShader={SKY_FRAGMENT} />
-            </mesh>
+            {/* Night sky: clouds lit by the show, stars and a horizon (components/home/stage/nightSky.js) */}
+            {/* (big enough to hold the festival grounds outside the gate: the mainstage stands 560 m out) */}
+            <NightSky look={look} radius={1200} />
+
             <StageLights look={look} blinders={blinders} control={control} />
             {/* the festival grounds' field outside the gate, under the road (the gate scene keeps its own ground) */}
             {control && FEATURES.festival && (
@@ -303,13 +296,8 @@ export default function StageScene({ beams, bloom, look, events = [], lasers = 4
             )}
             <CameraFlash look={look} blinders={blinders} control={control} />
 
-            {bloom && (
-                <EffectComposer multisampling={0}>
-                    <Bloom mipmapBlur luminanceThreshold={0.3} luminanceSmoothing={0.2} intensity={0.9} radius={0.75} resolutionScale={0.5} />
-                    {/* Edge anti-aliasing: without it thin truss bracing and fixture details sparkle */}
-                    <SMAA />
-                </EffectComposer>
-            )}
+            {/* the glow, grade, vignette, grain and anti-aliasing (ShowPost) */}
+            {bloom && <ShowPost />}
         </>
     );
 }

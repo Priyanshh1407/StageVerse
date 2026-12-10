@@ -56,6 +56,8 @@ const VERTEX = /* glsl */ `
     varying vec3 vNormal;
     varying float vX;
     varying float vLit;       // 1 on a raised phone
+    varying vec3 vWorld;
+    varying vec3 vNormalW;
 
     void main() {
         vPart = aPart;
@@ -87,7 +89,10 @@ const VERTEX = /* glsl */ `
         p.x += aSpot.x;
         p.z += aSpot.z;
         vNormal = n;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        vec4 w = modelMatrix * vec4(p, 1.0);
+        vWorld = w.xyz;
+        vNormalW = normalize(mat3(modelMatrix) * n);
+        gl_Position = projectionMatrix * viewMatrix * w;
     }
 `;
 
@@ -101,11 +106,16 @@ const FRAGMENT = /* glsl */ `
     uniform float uHouse;
     uniform float uFlash;
     uniform float uTorch;
+    uniform float uTime;
+    uniform float uPools;    // how bright the pools of light on the crowd are
+    uniform vec3 uToStage;   // the direction to the stage (world)
     varying float vPart;
     varying vec2 vSeed;
     varying vec3 vNormal;
     varying float vX;
     varying float vLit;
+    varying vec3 vWorld;
+    varying vec3 vNormalW;
 
     void main() {
         vec3 n = normalize(vNormal);
@@ -115,6 +125,17 @@ const FRAGMENT = /* glsl */ `
         c += show * uStage * (0.05 + 0.3 * max(0.0, -n.z));
         c += vec3(1.0, 0.72, 0.42) * uHouse * (0.035 + 0.11 * max(0.0, n.y));
         c += vec3(1.0, 0.97, 0.9) * uFlash * (0.2 + 0.5 * max(0.0, -n.z));
+        // the beams catching the edges of the crowd: an outline in the show's colours, brightest from the stage side
+        vec3 nw = normalize(vNormalW);
+        vec3 v = normalize(cameraPosition - vWorld);
+        float rim = pow(1.0 - abs(dot(nw, v)), 3.0) * (0.35 + 0.65 * max(0.0, dot(nw, uToStage)));
+        c += mix(uColorA, uColorB, step(0.5, vSeed.y)) * uStage * rim * 0.55;
+        // pools of light where the beams land: soft patches drifting over heads and shoulders, one colour each
+        vec2 q = vWorld.xz * vec2(0.16, 0.22);
+        float a1 = 0.5 + 0.5 * sin(q.x * 2.1 + uTime * 0.7) * sin(q.y * 2.6 - uTime * 0.45);
+        float a2 = 0.5 + 0.5 * sin(q.x * 1.3 - uTime * 0.5 + 1.7) * sin(q.y * 1.7 + uTime * 0.6);
+        float top = 0.35 + 0.65 * max(0.0, nw.y);
+        c += (uColorA * smoothstep(0.72, 0.95, a1) + uColorB * smoothstep(0.72, 0.95, a2)) * uPools * top * 0.5;
         if (vPart > 1.5) {
             // the wristband: one of the show's two colours, in the pattern of the moment
             float pattern = mod(floor(uBeat / 16.0), 3.0);
@@ -171,6 +192,7 @@ export default function StageCrowd({ look, area, quality = 'low', blinders = 8, 
             uBeat: { value: 0 }, uPulse: { value: 0 }, uEnergy: { value: 0 }, uHands: { value: 0 }, uTorch: { value: 0 },
             uBands: { value: 0 }, uStage: { value: 0 }, uHouse: { value: 0 }, uFlash: { value: 0 },
             uColorA: { value: new THREE.Color() }, uColorB: { value: new THREE.Color() },
+            uTime: { value: 0 }, uPools: { value: 0 }, uToStage: { value: new THREE.Vector3(0, 0.2, -1).normalize() },
         },
     }), []);
 
@@ -203,6 +225,11 @@ export default function StageCrowd({ look, area, quality = 'low', blinders = 8, 
         u.uBands.value = st.bands;
         u.uStage.value = level * (0.4 + 0.6 * Math.max(target.beams ?? 0, target.wash ?? 0));
         u.uHouse.value = house;
+        u.uTime.value = clock.elapsedTime;
+        // (the pools: where beams are on and pointing down at the crowd; none in the house light)
+        u.uPools.value += ((1 - Math.min(1, house * 2)) * level * Math.max(target.floor ?? 0, (target.beams ?? 0) * 0.6) - u.uPools.value) * k;
+        // (the stage is at -z in the crowd's own space: turned with it on the homepage's grounds)
+        u.uToStage.value.set(0, 0.2, -1).transformDirection(mesh.current.matrixWorld);
         u.uFlash.value = roomFlash(target, clock.elapsedTime, blinders).total;
         u.uColorA.value.set(target.colorA);
         u.uColorB.value.set(target.colorB);

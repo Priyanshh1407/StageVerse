@@ -8,6 +8,7 @@ import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { easing } from 'maath';
+import { hazeBuild } from '@/lib/show/look';
 import { createBeamGeometry, createBeamMaterial, createGlowMaterial, createPartMaterial, createRoleUniforms } from './fixtureShader';
 
 export const MOVING_HEAD_URL = '/fixtures/moving-head.glb';
@@ -203,7 +204,8 @@ function driveRole(u, role, target, state, delta) {
         : role.ownAim || role.noWave || role.onPerformer ? 0 : role === ROLES.aerial ? aerialWave : (target.tiltWave ?? 0) * (role === ROLES.wash ? 0.3 : 1);
     glide(u.uTiltWave, tiltWave, dt);
     glide(u.uPhaseSpread, circle ? 1 : target.phaseSpread ?? 0.25, dt);
-    u.uHaze.value += (Math.min(1, target.haze + (role.haze ?? 0)) - u.uHaze.value) * ease;
+    // (the smoke in the beams thickens through a song, as the haze does: hazeBuild)
+    u.uHaze.value += (Math.min(1, (target.haze + (role.haze ?? 0)) * hazeBuild(target)) - u.uHaze.value) * ease;
     u.uColorA.value.lerp(ta, ease);
     u.uColorB.value.lerp(tb, ease);
 

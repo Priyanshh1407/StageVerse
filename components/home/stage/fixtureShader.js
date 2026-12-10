@@ -299,10 +299,14 @@ export function createBeamMaterial(uniforms) {
                 float fade = pow(clamp(vAlong, 0.0, 1.0), 1.5);
                 vec3 drift = vec3(0.0, uTime * 0.25, uTime * 0.12);
                 float smoke = noise(vWorld * 0.22 + drift) * 0.65 + noise(vWorld * 0.9 + drift * 1.7) * 0.35;
-                float haze = mix(1.0, 0.2 + smoke * 1.6, uHaze);
+                // (big, slow-rolling pockets of haze along the beam, as in the festival stages' beams)
+                float pocket = noise(vWorld * 0.045 + drift * 0.35);
+                float haze = mix(1.0, (0.2 + smoke * 1.6) * (0.4 + pocket * 1.2), uHaze);
                 float near = smoothstep(3.0, 16.0, length(cameraPosition - vWorld));
                 float a = core * fade * haze * uIntensity * 0.75 * uOpacity * mix(0.25, 1.0, near);
-                vec3 color = mix(mix(uColorA, uColorB, vColorMix), vec3(1.0), max(pow(clamp(vAlong, 0.0, 1.0), 8.0) * 0.55 * core, vWhite));
+                // (a white-hot centre line when the beam is bright, its colour kept at the edges)
+                float hot = pow(facing, 7.0) * 0.42 * clamp(uIntensity - 0.4, 0.0, 1.0);
+                vec3 color = mix(mix(uColorA, uColorB, vColorMix), vec3(1.0), max(max(pow(clamp(vAlong, 0.0, 1.0), 8.0) * 0.55 * core, hot), vWhite));
                 gl_FragColor = vec4(color, a * vGate);
             }
         `,

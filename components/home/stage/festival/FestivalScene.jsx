@@ -2,13 +2,14 @@
 
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { EffectComposer, Bloom, SMAA } from '@react-three/postprocessing';
+import ShowPost from '../ShowPost';
 import { Orbitron } from 'next/font/google';
 import * as THREE from 'three';
 import Haze from '../Haze';
 import Performer from '../Performer';
 import LowFog from '../LowFog';
 import { createFloorMaterial } from '../stageMaterials';
+import { createSkyMaterial, updateSky } from '../nightSky';
 import { logoTag, logoScript } from '@/components/brand/Logo';
 import { roomFlash } from '../flash';
 import { placeFirework, rigHeads, stageMounts } from '@/lib/show/stages/rig';
@@ -22,7 +23,7 @@ import { barsPlay } from '@/lib/show/stages/extras';
 import StageCo2 from './StageCo2';
 import StageConfetti from './StageConfetti';
 import StageStreamers from './StageStreamers';
-import StageFireworks from './StageFireworks';
+import StageFireworks, { fireworkLight } from './StageFireworks';
 import StageCrowd from './StageCrowd';
 import StagePa from './StagePa';
 import StageBarrier from './StageBarrier';
@@ -53,35 +54,17 @@ function ledWalls(stage) {
     }));
 }
 
-const NIGHT = [new THREE.Color('#0b0f21'), new THREE.Color('#020309')];
-const DUSK = [new THREE.Color('#ff8a4a'), new THREE.Color('#3d1a5c')];
-
-const SKY_VERTEX = /* glsl */ `
-    varying vec3 vDir;
-    void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-`;
-const SKY_FRAGMENT = /* glsl */ `
-    uniform vec3 uHorizon;
-    uniform vec3 uZenith;
-    varying vec3 vDir;
-    void main() {
-        float up = clamp(vDir.y, 0.0, 1.0);
-        gl_FragColor = vec4(mix(uHorizon, uZenith, pow(up, 0.45)), 1.0);
-    }
-`;
-
 /**
- * The sky: night, or (the desert stage) a sunset that darkens to night as a song builds: sunset at
- * the start, night by the first peak, and it stays night for the rest of the song.
+ * The sky (components/home/stage/nightSky.js: clouds lit by the show, stars, a horizon): night, or (the desert
+ * stage) a sunset that darkens to night as a song builds: sunset at the start, night by the first peak, and it
+ * stays night for the rest of the song.
  */
 function Sky({ kind, look }) {
-    const material = useMemo(() => new THREE.ShaderMaterial({
-        side: THREE.BackSide, depthWrite: false, vertexShader: SKY_VERTEX, fragmentShader: SKY_FRAGMENT,
-        uniforms: { uHorizon: { value: NIGHT[0].clone() }, uZenith: { value: NIGHT[1].clone() } },
-    }), []);
+    const material = useMemo(() => createSkyMaterial({ desert: kind === 'dusk' }), [kind]);
+    useEffect(() => () => material.dispose(), [material]);
     const mesh = useRef();
     const dusk = useRef(1);
-    useFrame((_, delta) => {
+    useFrame(({ clock }, delta) => {
         if (!mesh.current) return;
         const target = look.current;
         let want = 0;
@@ -92,9 +75,7 @@ function Sky({ kind, look }) {
             if (!playing && dusk.current < 0.75) want = 0.75;
         }
         dusk.current += (want - dusk.current) * Math.min(1, delta * 0.5);
-        const u = mesh.current.material.uniforms;
-        u.uHorizon.value.copy(NIGHT[0]).lerp(DUSK[0], dusk.current);
-        u.uZenith.value.copy(NIGHT[1]).lerp(DUSK[1], dusk.current * 0.7);
+        updateSky(mesh.current.material, { time: clock.elapsedTime, dusk: dusk.current, look, delta, firework: fireworkLight });
     });
     return <mesh ref={mesh} material={material}><sphereGeometry args={[400, 24, 12]} /></mesh>;
 }
@@ -394,12 +375,7 @@ export default function FestivalScene({ stage, look, count = 96, bloom = true, q
             {stage.fireworks && stage.finaleEcho && <StageFireworks look={echo} spots={mounts.mines} place={place} quality={quality} silent burst={stage.fireworkPlace?.burst ?? null} />}
 
             {!embedded && <CameraFlash look={look} blinders={blinding} />}
-            {bloom && !embedded && (
-                <EffectComposer multisampling={0}>
-                    <Bloom mipmapBlur luminanceThreshold={0.3} luminanceSmoothing={0.2} intensity={0.9} radius={0.75} resolutionScale={0.5} />
-                    <SMAA />
-                </EffectComposer>
-            )}
+            {bloom && !embedded && <ShowPost />}
         </>
     );
 }
