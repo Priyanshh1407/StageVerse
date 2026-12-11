@@ -524,7 +524,7 @@ export default function EventDetailsForm({
         <button
           onClick={handleSubmit}
           disabled={isSubmitting || isGenerating}
-          className={`flex-1 h-12 rounded-lg font-bold text-white hover:shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${editId ? 'bg-emerald-500' : 'bg-[#ffb000]'
+          className={`flex-1 h-12 rounded-lg font-bold text-white hover:shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${editId ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-gradient-to-r from-[#ffb000] to-[#ff3d7a]'
             }`}
         >
           {isSubmitting ? (editId ? 'Updating...' : 'Publishing...') : (

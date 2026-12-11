@@ -133,17 +133,10 @@ function exitTexture() {
     return t;
 }
 
-// the walls (stage.room.walls): 'brick', 'panels-strips' (black panels with light-tile strips), 'panels', 'tiles';
-// on the test page ?walls=a|b|c tries the three options
+// the walls (stage.room.walls): 'brick', 'panels-strips' (black panels with light-tile strips: the warehouse's),
+// 'panels', 'tiles'
 const WALLS = { brick: 0, 'panels-strips': 1, panels: 2, tiles: 3 };
-const TRY = { a: 1, b: 2, c: 3 };
-function wallStyle(room) {
-    if (typeof window !== 'undefined') {
-        const asked = new URLSearchParams(window.location.search).get('walls');
-        if (asked && TRY[asked] !== undefined) return TRY[asked];
-    }
-    return WALLS[room.walls ?? 'brick'] ?? 0;
-}
+const wallStyle = (room) => WALLS[room.walls ?? 'brick'] ?? 0;
 
 export default function WarehouseRoom({ room, look, blinders = 8 }) {
     const { width, back, front, height } = room;

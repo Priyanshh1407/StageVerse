@@ -31,7 +31,7 @@ export default function LeaderboardModal({
             <div className="relative w-full max-w-lg bg-[#101b23] rounded-lg border border-[#315168] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
 
                 {}
-                <div className="bg-amber-500 p-6 text-center relative overflow-hidden">
+                <div className="bg-gradient-to-r from-amber-500 to-orange-600 p-6 text-center relative overflow-hidden">
                     <div className="relative z-10">
                         <h2 className="text-white text-2xl font-black flex items-center justify-center gap-2">
                             <Trophy className="w-6 h-6 text-white" />
@@ -84,7 +84,7 @@ export default function LeaderboardModal({
                                 <button
                                     onClick={onConfirmGuestlist}
                                     disabled={guestlistLoading}
-                                    className="flex-1 py-3 px-4 rounded-lg bg-[#ffb000] hover:brightness-110 text-black font-bold transition-colors disabled:opacity-50"
+                                    className="flex-1 py-3 px-4 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold transition-colors disabled:opacity-50"
                                 >
                                     {guestlistLoading ? "Adding..." : "Confirm Add"}
                                 </button>
@@ -124,7 +124,7 @@ export default function LeaderboardModal({
                                         {}
                                         <button
                                             onClick={() => onAddToGuestlist && onAddToGuestlist(winner.userId)}
-                                            className="ml-2 p-2 bg-[#ff6a00]/10 text-[#ff6a00] hover:text-white rounded-lg transition-colors"
+                                            className="ml-2 p-2 bg-[#ff6a00]/10 text-[#ff6a00] hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] hover:text-white rounded-lg transition-colors"
                                             title="Add to Guestlist"
                                         >
                                             <Medal className="w-5 h-5" />

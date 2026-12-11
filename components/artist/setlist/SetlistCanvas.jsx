@@ -146,7 +146,7 @@ export default function SetlistCanvas({ items, setItems }) {
               className={`relative overflow-hidden group flex items-center gap-3 px-6 py-3.5 rounded-xl text-white font-bold shadow-lg transition-all border border-white/10
                 ${isOptimizing
                   ? 'bg-[#223949] cursor-not-allowed opacity-80'
-                  : 'bg-indigo-600'
+                  : 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]'
                 }
                min-h-11 min-w-11`}
              aria-label="Ask the AI" title="Ask the AI">
@@ -190,7 +190,7 @@ export default function SetlistCanvas({ items, setItems }) {
                           `}
                           style={{ ...provided.draggableProps.style }}
                         >
-                          {index === 0 && !snapshot.isDragging && (<div className="absolute left-0 top-0 bottom-0 w-1 bg-[#ffb000] rounded-l-xl"></div>)}
+                          {index === 0 && !snapshot.isDragging && (<div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] rounded-l-xl"></div>)}
                           <div className="flex items-start gap-5">
                             <div {...provided.dragHandleProps} className="text-[#90b2cb]/30 group-hover:text-[#90b2cb] flex items-center justify-center shrink-0 w-6 pt-1.5 cursor-grab active:cursor-grabbing hover:bg-white/5 rounded">
                               <GripVertical className="w-6 h-6" />

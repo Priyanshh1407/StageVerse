@@ -69,7 +69,7 @@ export default function DaySheetListPage() {
                 className="group relative flex flex-col bg-[#131d24] rounded-lg border border-[#223949] overflow-hidden hover:border-[#ffb000] transition-all duration-300"
               >
                 {}
-                <div className="h-1.5 w-full bg-[#223949] group- group- transition-all duration-500"></div>
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#223949] to-[#101b22] group- group- transition-all duration-500"></div>
 
                 <div className="p-6 flex flex-col h-full relative">
                   {}
@@ -78,7 +78,7 @@ export default function DaySheetListPage() {
                   </span>
 
                   <div className="relative z-10">
-                    <span className={`inline-block px-2.5 py-1 rounded text-xs font-bold mb-4 ${index === 0 ? 'bg-[#ffb000] text-black shadow-lg' : 'bg-[#223949] text-slate-400'}`}>
+                    <span className={`inline-block px-2.5 py-1 rounded text-xs font-bold mb-4 ${index === 0 ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow-lg' : 'bg-[#223949] text-slate-400'}`}>
                       {index === 0 ? 'Next Up' : 'Scheduled'}
                     </span>
 

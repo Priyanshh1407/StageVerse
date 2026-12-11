@@ -264,7 +264,7 @@ export default function DiscoverPage() {
             )}
 
             { }
-            <section className="mt-4 rounded-lg bg-[#ffb000] p-8 md:p-12 relative overflow-hidden">
+            <section className="mt-4 rounded-lg bg-gradient-to-r from-[#ffb000] to-pink-600 p-8 md:p-12 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
               <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="max-w-xl">
@@ -306,7 +306,7 @@ function FilterDropdown({ icon: Icon, label, options, value, onChange }) {
 
 function VibeTag({ label, active, onClick }) {
   return (
-    <button onClick={onClick} className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${active ? 'bg-[#ffb000] text-black border-[#ffb000] shadow-md' : 'bg-white dark:bg-[#1a2632] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#ffb000] hover:text-[#ff6a00]'}`}>{label}</button>
+    <button onClick={onClick} className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${active ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-[#ffb000] shadow-md' : 'bg-white dark:bg-[#1a2632] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#ffb000] hover:text-[#ff6a00]'}`}>{label}</button>
   );
 }
 
@@ -398,7 +398,7 @@ function FriendEventCard({ event }) {
           <p className="text-sm text-slate-400 mb-4">{event.venue}</p>
         </div>
         <div className="flex items-center justify-between mt-2">
-          <div className="flex -space-x-3">{event.attendees.map((person, i) => <div key={i} className={`size-8 rounded-full ring-2 ring-white dark:ring-[#1a2632] flex items-center justify-center overflow-hidden ${person.color || 'bg-slate-300 dark:bg-slate-700'}`}>{person.img ? <Image src={person.img} alt="User" width={32} height={32} className="object-cover h-full w-full" /> : <span className={`text-xs font-bold ${person.count ? 'text-black bg-[#ffb000] w-full h-full flex items-center justify-center' : 'text-slate-600 dark:text-slate-300'}`}>{person.initials || `+${person.count}`}</span>}</div>)}</div>
+          <div className="flex -space-x-3">{event.attendees.map((person, i) => <div key={i} className={`size-8 rounded-full ring-2 ring-white dark:ring-[#1a2632] flex items-center justify-center overflow-hidden ${person.color || 'bg-slate-300 dark:bg-slate-700'}`}>{person.img ? <Image src={person.img} alt="User" width={32} height={32} className="object-cover h-full w-full" /> : <span className={`text-xs font-bold ${person.count ? 'text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] w-full h-full flex items-center justify-center' : 'text-slate-600 dark:text-slate-300'}`}>{person.initials || `+${person.count}`}</span>}</div>)}</div>
           <span className="text-sm font-bold text-[#ff6a00] hover:text-[#ff6a00]/80 transition-colors">Join Them</span>
         </div>
       </div>

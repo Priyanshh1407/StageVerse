@@ -66,7 +66,7 @@ export default function LiveStageCard({ eventId, eventTitle }) {
     return (
         <>
             <button type="button" onClick={() => setOpen(true)}
-                className="relative z-10 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#ffb000] px-4 py-2.5 text-sm font-bold text-black shadow-lg hover:brightness-110">
+                className="relative z-10 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-4 py-2.5 text-sm font-bold text-black shadow-lg hover:brightness-110">
                 <Radio className="h-4 w-4" aria-hidden /> Watch the stage live
             </button>
             <StageView open={open} onClose={close} title={eventTitle ? `${eventTitle}: the stage, live` : 'The stage, live'} subtitle="The lights follow the show's console and the encore vote" lookAt={lookAt}>

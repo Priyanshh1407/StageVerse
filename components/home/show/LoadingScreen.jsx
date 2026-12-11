@@ -86,7 +86,7 @@ export default function LoadingScreen() {
                 <div className="w-64 max-w-[70vw]">
                     <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                         <div
-                            className="h-full rounded-full bg-[#ffb000] transition-[width] duration-500 ease-out"
+                            className="h-full rounded-full bg-gradient-to-r from-[#ffb000] to-[#ff3df2] transition-[width] duration-500 ease-out"
                             style={{ width: `${Math.max(6, share * 100)}%` }}
                         />
                     </div>

@@ -429,8 +429,9 @@ Production build (`npm run build`, `npm start`). Headphones for the sound checks
 3. **Song panel**: play any song. The panel at the bottom is two slim rows (title, view chips, time, More, stop; a
    thin timeline). Leave the mouse still for 4 s: it fades to half. Move the mouse: back to full. "More" opens
    Effects, Link, Poster, How it works and the CO2/Confetti/Strobe hold buttons above it.
-4. **Style**: open each page (`/about`, `/explore`, an event, the dashboards of every role). Buttons are solid amber
-   (only the logo and the "Start the show" / "Play ... from" buttons keep the gradient); panels are solid, not
+4. **Style**: open each page (`/about`, `/explore`, an event, the dashboards of every role). Buttons keep the
+   amber-to-pink gradient; headings are in Big Shoulders (crew pages: Anton, text in IBM Plex Sans); the warehouse
+   walls are black panels with light-tile strips; the About numbers are 4 / 12 / 173 / 4; panels are solid, not
    frosted; no glow around buttons or text; nothing zooms on hover; labels are in sentence case (the lighting desk
    and mono console labels keep capitals); no purple accents (category tags keep their colours).
 5. **Text**: `/about` has the new copy (no "Rhythm of Life", "heartbeat", "meta-layer"); the homepage promo says

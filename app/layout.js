@@ -1,21 +1,7 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { headFont, bodyFont, monoFont } from "./fonts";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
 
 // where the site lives (links in the social card and the sitemap are built from it)
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stage-verse.vercel.app";
@@ -41,9 +27,9 @@ import EscapeToClose from "@/components/EscapeToClose";
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`dark ${inter.variable}`}>
+    <html lang="en" className={`dark ${headFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
         <SocketProvider>
           {children}

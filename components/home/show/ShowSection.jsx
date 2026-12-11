@@ -974,7 +974,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                         {/* Welcome banner, framed in the gate's doorway like a lit sign inside */}
                         <Fade show={phase === 'outside' && introDone} className="flex-col items-center justify-end text-center px-4 pb-[18vh]">
                             <div className="relative px-6 sm:px-10 py-4 sm:py-5 bg-[#071226]/90 border-y border-purple-300/50">
-                                <h1 className={`${orbitron.className} text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wide text-amber-100`}>
+                                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-wide text-amber-100">
                                     WELCOME TO STAGEVERSE
                                 </h1>
                                 <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-white/90">Find shows, vote on the setlist and run the production: one place for fans, artists, organizers and crew.</p>
@@ -1075,7 +1075,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                                             </div>
                                         )}
                                         <button onClick={bigScreenOnly(() => fileInput.current?.click())} disabled={Boolean(song.status)}
-                                            className="flex items-center gap-2 px-4 py-2 rounded-md border border-white/25 bg-white/5 text-white text-sm font-bold hover:bg-white/10 disabled:opacity-60">
+                                            className="flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-sm font-bold hover:brightness-110 disabled:opacity-60">
                                             {song.status ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} Light up your own {GENRES[genre].label} song
                                         </button>
                                         <p className="mt-2 text-xs text-slate-400">We find its beats and sections and program a show for it in your browser. Your file never leaves your device.</p>
@@ -1104,7 +1104,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                                                     {...(hold
                                                         ? { onPointerDown: () => momentary({ strobe: 1 }, true), onPointerUp: () => momentary({ strobe: 0 }, false), onPointerLeave: () => momentary({ strobe: 0 }, false) }
                                                         : { onClick: tap })}
-                                                    className={`flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-sm font-bold transition-colors select-none ${active ? 'bg-amber-300 text-black border-purple-300' : key === 'drop' ? 'bg-fuchsia-500 text-black border-transparent' : 'bg-white/5 border-white/15 hover:border-white/50'}`}>
+                                                    className={`flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-sm font-bold transition-colors select-none ${active ? 'bg-amber-300 text-black border-purple-300' : key === 'drop' ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-transparent' : 'bg-white/5 border-white/15 hover:border-white/50'}`}>
                                                     <Icon className="w-5 h-5" aria-hidden />
                                                     {label}
                                                     <span className={`text-xs font-medium ${active || key === 'drop' ? 'text-black/70' : 'text-slate-400'}`}>{hint}</span>
@@ -1178,7 +1178,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                                         onPointerUp={() => liveHold(which, false)} onPointerCancel={() => liveHold(which, false)} onLostPointerCapture={() => liveHold(which, false)}
                                         onContextMenu={(e) => e.preventDefault()}
                                         title="Hold to fire. The show carries on."
-                                        className={`shrink-0 select-none touch-none px-2 py-1 rounded-md border text-xs font-semibold transition-colors ${liveOn[which] ? 'bg-[#ffb000] text-black border-transparent' : 'bg-white/10 border-white/15 hover:bg-white/20'}`}>
+                                        className={`shrink-0 select-none touch-none px-2 py-1 rounded-md border text-xs font-semibold transition-colors ${liveOn[which] ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-transparent' : 'bg-white/10 border-white/15 hover:bg-white/20'}`}>
                                         {fx.label} <kbd className={`px-1 rounded font-mono text-[10px] font-normal ${liveOn[which] ? 'bg-black/20' : 'bg-white/15'}`}>{fx.key}</kbd>
                                     </button>
                                 ))}

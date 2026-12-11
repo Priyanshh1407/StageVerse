@@ -324,7 +324,7 @@ function SetlistBuilderContent() {
           >
             Setlist Builder
             {viewMode === 'builder' && (
-              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffb000] rounded-t-full" />
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] rounded-t-full" />
             )}
           </button>
           <button
@@ -333,7 +333,7 @@ function SetlistBuilderContent() {
           >
             Guestlist Manager
             {viewMode === 'guestlist' && (
-              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffb000] rounded-t-full" />
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] rounded-t-full" />
             )}
           </button>
         </div>
@@ -346,7 +346,7 @@ function SetlistBuilderContent() {
               <button
                 onClick={handleAiSuggestClick}
                 disabled={isAiLoading}
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-500 text-white font-bold shadow-lg transition-all disabled:opacity-50 min-h-11 min-w-11"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-white font-bold shadow-lg transition-all disabled:opacity-50 min-h-11 min-w-11"
                aria-label="Ask the AI" title="Ask the AI">
                 {isAiLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
                 {isAiLoading ? "Dreaming..." : "Suggest Songs with AI"}
@@ -412,7 +412,7 @@ function SetlistBuilderContent() {
               </button>
               <button
                 onClick={executeAiGeneration}
-                className="px-6 py-2 rounded-lg text-sm font-bold bg-amber-500 text-white shadow-lg"
+                className="px-6 py-2 rounded-lg text-sm font-bold bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-white shadow-lg"
               >
                 Build the setlist
               </button>

@@ -26,7 +26,7 @@ function ComingSoon({ platform, onClose }) {
                 <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 rounded-full p-2 text-slate-400 hover:bg-white/10 hover:text-white">
                     <X className="h-5 w-5" />
                 </button>
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#ffb000] text-black">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black">
                     <Clock className="h-7 w-7" />
                 </div>
                 <h2 id="tickets-soon-title" className="text-xl font-bold">Coming soon</h2>
@@ -48,7 +48,7 @@ export function TicketsButton({ event, className = '' }) {
     return (
         <>
             <button type="button" onClick={() => { track('Get tickets', { platform: platform || 'none' }); setOpen(true); }}
-                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#ffb000] px-6 font-bold text-black shadow-lg transition-all hover:brightness-110 ${className}`}>
+                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-6 font-bold text-black shadow-lg transition-all hover:brightness-110 ${className}`}>
                 <Ticket className="h-5 w-5" aria-hidden />
                 {platform ? `Get tickets on ${platform}` : 'Get tickets'}
                 <ExternalLink className="h-4 w-4" aria-hidden />

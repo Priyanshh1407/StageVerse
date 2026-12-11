@@ -77,7 +77,7 @@ export default function EventDetailPage() {
                     <Flame className="w-16 h-16 text-red-500 mb-6" />
                     <h2 className="text-4xl font-black text-white mb-4 tracking-tighter">Event Not Found</h2>
                     <p className="text-slate-400 mb-8 text-lg">{error || "The event you're looking for has vanished."}</p>
-                    <Link href="/events" className="bg-[#ffb000] hover:bg-white hover:bg-none hover:text-black text-black px-8 py-4 rounded-md font-bold transition-all text-lg">
+                    <Link href="/events" className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-white hover:bg-none hover:text-black text-black px-8 py-4 rounded-md font-bold transition-all text-lg">
                         Explore Other Gigs
                     </Link>
                 </div>
@@ -132,7 +132,7 @@ export default function EventDetailPage() {
                         >
                             {}
                             <div className="flex flex-wrap items-center gap-4 mb-6">
-                                <span className="bg-[#ffb000] text-black text-xs font-black px-3 py-1.5 rounded-sm">
+                                <span className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-xs font-black px-3 py-1.5 rounded-sm">
                                     {event.type || 'Concert'}
                                 </span>
                                 {event.status && (
@@ -153,7 +153,7 @@ export default function EventDetailPage() {
                             {}
                             <div className="flex flex-wrap items-center gap-8 md:gap-16 text-white/90 glass-panel p-6 rounded-lg border border-white/10 bg-white/5 inline-flex">
                                 <div className="flex items-center gap-4 group cursor-default">
-                                    <div className="p-3 bg-white/10 rounded-full group-hover:bg-[#ffb000] group-hover:text-black transition-colors duration-300">
+                                    <div className="p-3 bg-white/10 rounded-full group-hover:bg-gradient-to-r group-hover:from-[#ffb000] group-hover:via-[#ff6a00] group-hover:to-[#ff3d7a] group-hover:text-black transition-colors duration-300">
                                         <Calendar className="w-6 h-6" />
                                     </div>
                                     <div className="flex flex-col">
@@ -163,7 +163,7 @@ export default function EventDetailPage() {
                                 </div>
                                 <div className="w-px h-10 bg-white/10 hidden md:block"></div>
                                 <div className="flex items-center gap-4 group cursor-default">
-                                    <div className="p-3 bg-white/10 rounded-full group-hover:bg-[#ffb000] group-hover:text-black transition-colors duration-300">
+                                    <div className="p-3 bg-white/10 rounded-full group-hover:bg-gradient-to-r group-hover:from-[#ffb000] group-hover:via-[#ff6a00] group-hover:to-[#ff3d7a] group-hover:text-black transition-colors duration-300">
                                         <MapPin className="w-6 h-6" />
                                     </div>
                                     <div className="flex flex-col">
@@ -279,7 +279,7 @@ export default function EventDetailPage() {
                                         </div>
                                         <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([event.venue.name, event.venue.address, event.venue.city || event.city].filter(Boolean).join(', '))}`}
                                             target="_blank" rel="noopener noreferrer"
-                                            className="min-h-12 px-6 bg-white text-black font-bold rounded-xl transition-colors flex items-center gap-2">
+                                            className="min-h-12 px-6 bg-white text-black font-bold rounded-xl hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] transition-colors flex items-center gap-2">
                                             <Navigation className="w-4 h-4" aria-hidden /> Get directions
                                         </a>
                                     </div>
@@ -367,7 +367,7 @@ function SimilarEventCard({ event }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <div className="absolute top-4 left-4">
-                    <span className="bg-[#ffb000] text-black text-xs font-black px-2 py-1 rounded-sm">{event.genre}</span>
+                    <span className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-xs font-black px-2 py-1 rounded-sm">{event.genre}</span>
                 </div>
                 <div className="absolute bottom-4 left-4">
                     <p className="text-white font-black text-xl leading-none mb-1">{event.name}</p>
@@ -379,7 +379,7 @@ function SimilarEventCard({ event }) {
                     <p className="text-xs text-slate-400 font-bold mb-0.5">Starting at</p>
                     <p className="text-white font-bold text-lg">${event.price}</p>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-[#ffb000] group-hover:text-black transition-colors">
+                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-gradient-to-r group-hover:from-[#ffb000] group-hover:via-[#ff6a00] group-hover:to-[#ff3d7a] group-hover:text-black transition-colors">
                     <ArrowRight className="w-4 h-4" />
                 </div>
             </div>

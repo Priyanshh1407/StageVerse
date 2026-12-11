@@ -33,7 +33,7 @@ export default function PromoSection() {
             </div>
             
             <div className="pt-4">
-              <Link href="/signup?role=organizer" className="inline-block px-8 py-3 rounded-lg border border-[#ffb000]/50 text-[#ffb000] font-bold hover:text-black transition-all tracking-wide">
+              <Link href="/signup?role=organizer" className="inline-block px-8 py-3 rounded-lg border border-[#ffb000]/50 text-[#ffb000] font-bold hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] hover:text-black transition-all tracking-wide">
                 Start as an organizer
               </Link>
             </div>

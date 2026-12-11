@@ -60,7 +60,7 @@ const Fader = ({ label, value, max = 1, onChange, onFlash, onRelease, accent = '
 const Channel = ({ label, on, onToggle, onFlash, onRelease }) => (
     <div className="flex flex-col gap-1 min-w-0">
         <button onClick={onToggle} aria-pressed={on} aria-label={`${label} ${on ? 'on' : 'off'}`}
-            className={`rounded py-2 text-xs font-black tracking-wider transition-colors ${on ? 'bg-[#ffb000] text-black shadow-[0_0_10px_rgba(255,176,0,0.5)]' : 'bg-white/10 text-slate-400 hover:bg-white/15'}`}>
+            className={`rounded py-2 text-xs font-black tracking-wider transition-colors ${on ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow-[0_0_10px_rgba(255,176,0,0.5)]' : 'bg-white/10 text-slate-400 hover:bg-white/15'}`}>
             {on ? 'ON' : 'OFF'}
         </button>
         <button onPointerDown={onFlash} onPointerUp={onRelease} onPointerLeave={onRelease} aria-label={`Flash ${label}`}
@@ -106,7 +106,7 @@ const Panel = ({ title, children, className = '' }) => (
 const Key = ({ on, onClick, children, danger }) => (
     <button onClick={onClick} aria-pressed={on}
         className={`px-2 py-1.5 rounded text-xs font-bold tracking-wide transition-colors ${on
-            ? danger ? 'bg-red-500 text-white' : 'bg-[#ffb000] text-black'
+            ? danger ? 'bg-red-500 text-white' : 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black'
             : 'bg-white/10 text-slate-300 hover:bg-white/15'}`}>
         {children}
     </button>
@@ -172,7 +172,7 @@ export default function LightingDesk({ open, onOpenChange, desk, counts, manual,
                 </div>
                 <div className="flex items-center gap-2">
                     {manual && (
-                        <button onClick={onResume} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#ffb000] text-black text-xs font-bold">
+                        <button onClick={onResume} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-xs font-bold">
                             <RotateCcw className="w-3 h-3" /> Resume show
                         </button>
                     )}
@@ -274,7 +274,7 @@ export default function LightingDesk({ open, onOpenChange, desk, counts, manual,
                         ['burst', 'Burst', 'pinch, then explode out'],
                     ].map(([style, label, hint]) => (
                         <button key={style} onClick={() => onDrop(style)}
-                            className="py-2 px-1 rounded bg-fuchsia-500/90 text-white text-xs font-black tracking-wide">
+                            className="py-2 px-1 rounded bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-white text-xs font-black tracking-wide">
                             DROP · {label.toUpperCase()}
                             <span className="block text-xs font-normal text-white/75 leading-tight">{hint}</span>
                         </button>
@@ -289,7 +289,7 @@ export default function LightingDesk({ open, onOpenChange, desk, counts, manual,
                             onPointerUp={() => ALL_EFFECTS.forEach((k) => onEffectHold(k, false))}
                             onPointerLeave={() => ALL_EFFECTS.forEach((k) => onEffectHold(k, false))}
                             onPointerCancel={() => ALL_EFFECTS.forEach((k) => onEffectHold(k, false))}
-                            className="py-2.5 rounded bg-amber-300 text-black text-xs font-black tracking-widest select-none touch-none">
+                            className="py-2.5 rounded bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-xs font-black tracking-widest select-none touch-none">
                             ALL EFFECTS <span className="block text-xs font-normal text-black/60">hold</span>
                         </button>
                         <button onClick={() => ALL_EFFECTS.forEach((k) => onEffect(k, 'burst'))}
@@ -352,7 +352,7 @@ export default function LightingDesk({ open, onOpenChange, desk, counts, manual,
                     ))}
                 </div>
                 <button onClick={onFinale}
-                    className="mt-2 w-full py-2.5 rounded bg-amber-400 hover:brightness-110 text-black text-[12px] font-black tracking-[0.3em]">
+                    className="mt-2 w-full py-2.5 rounded bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black text-[12px] font-black tracking-[0.3em]">
                     FINALE <span className="block text-xs font-normal tracking-normal text-black/70">a barrage building to one big closing volley</span>
                 </button>
                 <div className="flex items-center justify-between gap-2 mt-2">

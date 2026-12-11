@@ -180,7 +180,7 @@ export default function GlobalSearchModal({ isOpen, onClose }) {
                                                 `}
                                                 onMouseEnter={() => setSelectedIndex(absIndex)}
                                             >
-                                                <div className="w-8 h-8 rounded bg-amber-500/20 flex items-center justify-center border border-white/10 group-hover:border-[#ffb000]/30">
+                                                <div className="w-8 h-8 rounded bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center border border-white/10 group-hover:border-[#ffb000]/30">
                                                     <Calculator className="w-4 h-4 text-amber-400" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
@@ -212,7 +212,7 @@ export default function GlobalSearchModal({ isOpen, onClose }) {
                                                 `}
                                                 onMouseEnter={() => setSelectedIndex(absIndex)}
                                             >
-                                                <div className="w-8 h-8 rounded bg-green-500/20 flex items-center justify-center border border-white/10 group-hover:border-[#ffb000]/30">
+                                                <div className="w-8 h-8 rounded bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center border border-white/10 group-hover:border-[#ffb000]/30">
                                                     <Zap className="w-4 h-4 text-green-400" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">

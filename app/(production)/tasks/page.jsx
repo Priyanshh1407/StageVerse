@@ -136,7 +136,7 @@ export default function GlobalTasksPage() {
               </div>
               <button
                 onClick={openCreateModal}
-                className="flex items-center gap-2 bg-[#ffb000] hover:brightness-110 text-black px-4 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg"
+                className="flex items-center gap-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black px-4 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg"
               >
                 <Plus className="w-4 h-4" />
                 Create Task
@@ -403,7 +403,7 @@ function TaskModal({ task, shows = [], onClose, onSave }) {
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              className="px-6 py-2.5 rounded-lg text-sm font-bold text-black bg-[#ffb000] hover:brightness-110 disabled:opacity-60 shadow-lg transition-all">
+              className="px-6 py-2.5 rounded-lg text-sm font-bold text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 disabled:opacity-60 shadow-lg transition-all">
               {saving ? 'Saving…' : task ? 'Save changes' : 'Create task'}
             </button>
           </div>

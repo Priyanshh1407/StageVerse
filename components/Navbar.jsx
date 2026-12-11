@@ -117,7 +117,7 @@ export default function Navbar() {
 
                 <Link 
                   href={getDashboardLink()}
-                  className="w-10 h-10 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold text-lg transition-transform border border-white/20"
+                  className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 to-[#ff3d7a] flex items-center justify-center text-white font-bold text-lg transition-transform border border-white/20"
                 >
                    {user.name?.charAt(0).toUpperCase()}
                 </Link>
@@ -193,7 +193,7 @@ export default function Navbar() {
                         onClick={() => setIsOpen(false)}
                         className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-white/5 to-transparent border border-white/10 hover:border-[#ff6a00]/60 transition-all"
                       >
-                        <div className="w-10 h-10 rounded-full bg-[#ffb000] flex items-center justify-center text-black font-bold text-lg">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] flex items-center justify-center text-black font-bold text-lg">
                            {user.name?.charAt(0).toUpperCase()}
                         </div>
                         <div className="flex flex-col">

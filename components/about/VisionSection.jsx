@@ -17,10 +17,11 @@ export default function VisionSection() {
             Next: the artist&apos;s live console driving the 3D stage for fans at home, and the crew&apos;s real lighting patch shown on the rig before load-in.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
-          <Stat number="2M+" label="Tickets Sold" />
-          <Stat number="15k+" label="Events Hosted" />
-          <Stat number="50+" label="Cities Active" />
-          <Stat number="4.9" label="App Store Rating" />
+          {/* true facts about the project (the 3D stages, the demo shows, the cues on the lighting desk, the roles) */}
+          <Stat number="4" label="Stages" />
+          <Stat number="12" label="Demo shows" />
+          <Stat number="173" label="Lighting cues" />
+          <Stat number="4" label="Roles" />
         </div>
       </div>
     </section>

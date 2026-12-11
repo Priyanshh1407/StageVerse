@@ -78,7 +78,7 @@ export default function DmxMonitor({ look, beams }) {
                 <div className="flex gap-1">
                     {universes.map((u) => (
                         <button key={u} type="button" onClick={() => setUniverse(u)} aria-pressed={u === shown}
-                            className={`rounded px-2 py-1 text-xs font-bold ${u === shown ? 'bg-[#ffb000] text-black' : 'bg-white/10 text-slate-300 hover:bg-white/15'}`}>
+                            className={`rounded px-2 py-1 text-xs font-bold ${u === shown ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black' : 'bg-white/10 text-slate-300 hover:bg-white/15'}`}>
                             UNIVERSE {u}
                         </button>
                     ))}

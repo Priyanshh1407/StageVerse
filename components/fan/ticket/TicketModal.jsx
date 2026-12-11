@@ -28,7 +28,7 @@ export default function TicketModal({ isOpen, onClose, ticket }) {
       <div className="relative w-full max-w-sm bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col h-[85vh] md:h-auto">
         
         {}
-        <div className="bg-[#ffb000] p-6 text-black text-center relative shrink-0">
+        <div className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] p-6 text-black text-center relative shrink-0">
           <h3 className="text-xl font-bold">{ticket.artist}</h3>
           <p className="text-sm opacity-90">{ticket.date} • {ticket.time}</p>
           <p className="text-xs opacity-75 mt-1">{ticket.venue}</p>
@@ -65,10 +65,10 @@ export default function TicketModal({ isOpen, onClose, ticket }) {
             <QrCode className="text-white w-32 h-32 relative z-10" />
             
             {}
-            <div className="absolute top-0 left-0 w-full h-1 bg-[#ffb000] z-20 animate-scan"></div>
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] z-20 animate-scan"></div>
             
             {}
-            <div className="absolute inset-0 bg-amber-500/20 opacity-50"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] opacity-50"></div>
           </div>
 
           <p className="text-xs text-slate-400 mt-4 font-mono tracking-widest">

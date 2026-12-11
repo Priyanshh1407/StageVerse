@@ -258,7 +258,7 @@ function Header({ onMenuClick }) {
       </div>
       <div className="flex items-center gap-4 md:gap-6">
         <div className="flex items-center gap-3 pl-4 border-l border-[#2c3b47]">
-          <div className="w-9 h-9 rounded-full bg-[#ffb000] p-[1px] cursor-pointer transition-transform">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] p-[1px] cursor-pointer transition-transform">
             <div className="w-full h-full rounded-full bg-[#101b22] relative overflow-hidden">
               <Image src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" alt="Profile" fill className="object-cover" />
             </div>
@@ -321,7 +321,7 @@ function EventsControlBar({ search, setSearch, statusFilter, setStatusFilter, on
       {}
       <button
         onClick={onCreate}
-        className="flex items-center gap-2 bg-[#ffb000] hover:brightness-110 text-black px-5 py-2.5 rounded-lg font-medium transition-all shadow-lg w-full md:w-auto justify-center"
+        className="flex items-center gap-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black px-5 py-2.5 rounded-lg font-medium transition-all shadow-lg w-full md:w-auto justify-center"
       >
         <Plus className="w-5 h-5" />
         Create New Event
@@ -401,9 +401,9 @@ function EventRow({ event, onDuplicate, onDelete, onEdit, onAnalytics, onViewLiv
 
   const getProgressColor = (status) => {
     if (status === 'Completed') return 'bg-[#90b2cb]';
-    if (status === 'Draft') return 'bg-[#ffb000]';
+    if (status === 'Draft') return 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]';
     if (status === 'Scheduled') return 'bg-slate-600';
-    return 'bg-[#ffb000]';
+    return 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]';
   };
 
   return (
@@ -521,7 +521,7 @@ function Pagination({ currentPage, totalPages, totalItems, itemsPerPage, onPageC
             key={page}
             onClick={() => onPageChange(page)}
             className={`px-3 py-1.5 text-xs font-medium rounded shadow-sm transition-colors ${currentPage === page
-              ? 'text-black bg-[#ffb000] hover:brightness-110'
+              ? 'text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110'
               : 'text-[#90b2cb] hover:text-white hover:bg-[#2c3b47]'
               }`}
           >

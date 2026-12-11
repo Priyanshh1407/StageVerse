@@ -1040,3 +1040,9 @@ describe('no countdown visual on any stage', async () => {
         }
     });
 });
+
+describe('the warehouse walls', () => {
+    it('are black panels with strips of light tiles (chosen over brick)', () => {
+        expect(STAGES.warehouse.room.walls).toBe('panels-strips');
+    });
+});

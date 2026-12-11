@@ -367,7 +367,7 @@ export default function ShowStage({ control, look, visible, counts, events, scre
         return (
             <div className="absolute inset-0">
                 <div className="absolute inset-0 bg-cover bg-center opacity-80" style={{ backgroundImage: `url("${hero.src}")` }} />
-                <div className="absolute inset-0 bg-black/60" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80" />
                 {!reducedMotion && <div className="absolute inset-0 pointer-events-none"><Stage2D control={control} counts={counts} /></div>}
             </div>
         );

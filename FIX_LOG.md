@@ -645,3 +645,12 @@ two greys, hover zooms, emoji in toasts and stock copy ("the digital heartbeat o
 - Warehouse walls: three options built behind `?walls=a|b|c`, waiting for the developer's choice (brick stays).
 
 `npm test`: **544 passing** (46 files) · lint: **0 errors**.
+
+### The developer's choices (2026-12-11)
+- Type: Big Shoulders headings and Instrument Sans text on the site; Anton and IBM Plex Sans on the crew pages
+  (`app/fonts.js`, `.crew-type` on the crew layout); IBM Plex Mono for console labels. Anton has one weight, so
+  the crew headings are held at 400 outside the CSS layers (Tailwind's `font-black` was faking a bold).
+- The button gradients are back (198 restored line by line from the commit before the pass, the rest by hand);
+  the other parts of the pass stay.
+- Warehouse walls: black panels with strips of light tiles (`room.walls: 'panels-strips'`).
+- About page numbers: real facts (4 stages, 12 demo shows, 173 lighting cues, 4 roles).

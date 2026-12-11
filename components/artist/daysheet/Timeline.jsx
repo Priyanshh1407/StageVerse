@@ -259,7 +259,7 @@ export default function Timeline({ initialSchedule, onUpdate }) {
                 Delete
               </button>
             )}
-            <button onClick={handleSubmit} className="flex-[2] bg-[#ffb000] hover:brightness-110 text-black font-bold py-2 rounded-lg text-sm transition-colors shadow-lg">
+            <button onClick={handleSubmit} className="flex-[2] bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold py-2 rounded-lg text-sm transition-colors shadow-lg">
               {editingItem ? 'Save Changes' : 'Add to Schedule'}
             </button>
           </div>
@@ -270,7 +270,7 @@ export default function Timeline({ initialSchedule, onUpdate }) {
         { }
         { }
         { }
-        <div className="absolute left-[24px] top-4 bottom-12 w-[2px] bg-[#ffb000] opacity-30"></div>
+        <div className="absolute left-[24px] top-4 bottom-12 w-[2px] bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] opacity-30"></div>
 
         <div className="flex flex-col gap-6">
           {schedule.map((item, index) => {
@@ -323,7 +323,7 @@ function TimelineItem({ item, isActive, isCompleted, isExpanded, onToggleExpand,
       : 'bg-[#131d24] border-[#223949] opacity-100';
 
   const iconClasses = isActive
-    ? 'bg-[#ffb000] text-black border-[#ffb000] shadow-lg scale-110'
+    ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-[#ffb000] shadow-lg scale-110'
     : isCompleted
       ? 'bg-[#101b22] text-[#587386] border-[#223949]'
       : 'bg-[#101b22] text-white border-[#223949] group-hover:border-[#a855f7]';

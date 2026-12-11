@@ -245,7 +245,7 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                      <button
                         onClick={handleAiPatch}
                         disabled={isGenerating}
-                        className="text-xs text-orange-500 hover:text-white transition-colors flex items-center gap-1 bg-orange-500/10 px-2 py-0.5 rounded border border-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
+                        className="text-xs text-orange-500 hover:text-white hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] transition-colors flex items-center gap-1 bg-orange-500/10 px-2 py-0.5 rounded border border-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
                       aria-label="Ask the AI" title="Ask the AI">
                         {isGenerating ? <Loader2 className="w-3 h-3 animate-spin" /> : <Wand2 className="w-3 h-3" />}
                         {isGenerating ? 'Thinking...' : 'AI Assist'}
@@ -261,7 +261,7 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
 
                <button
                   onClick={handleSubmit}
-                  className="bg-[#ffb000] hover:brightness-110 w-full text-black font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]"
+                  className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 w-full text-black font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]"
                >
                   <PlusCircle className="w-5 h-5" />
                   Add To Patch
@@ -327,7 +327,7 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                      <button
                         type="submit"
                         disabled={isCreating}
-                        className="w-full bg-[#ffb000] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
+                        className="w-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
                      >
                         {isCreating ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlusCircle className="w-4 h-4" />}
                         Create Profile

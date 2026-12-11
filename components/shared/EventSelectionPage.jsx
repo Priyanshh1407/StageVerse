@@ -112,7 +112,7 @@ export default function EventSelectionPage({ role = 'artist' }) {
 
                                         <div className="space-y-1">
                                             {event === next && <p className="text-xs font-bold text-[#ffb000]">Next show</p>}
-                                            <div className="px-4 py-2 bg-[#ffb000] text-[#050505] text-sm font-bold rounded transition-transform flex items-center gap-2">
+                                            <div className="px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-[#050505] text-sm font-bold rounded transition-transform flex items-center gap-2">
                                                 Open the live console <ArrowRight className="w-4 h-4" aria-hidden />
                                             </div>
                                         </div>

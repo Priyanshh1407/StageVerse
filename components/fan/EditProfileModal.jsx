@@ -97,7 +97,7 @@ export default function EditProfileModal({ isOpen, onClose, currentUser, onSave 
                   <Camera className="text-white w-8 h-8" />
                 </div>
               </div>
-              <span aria-hidden className="absolute bottom-1 right-1 bg-[#ffb000] text-black p-2 rounded-full shadow-lg border-[3px] border-white dark:border-[#1a2632] hover:brightness-110 transition-colors">
+              <span aria-hidden className="absolute bottom-1 right-1 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black p-2 rounded-full shadow-lg border-[3px] border-white dark:border-[#1a2632] hover:brightness-110 transition-colors">
                 <Edit2 className="w-4 h-4" />
               </span>
               <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleImageChange} />
@@ -168,7 +168,7 @@ export default function EditProfileModal({ isOpen, onClose, currentUser, onSave 
 
         <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200 dark:border-slate-700/50 bg-slate-50 dark:bg-[#151f28]/50">
           <button type="button" onClick={onClose} className="rounded-lg border border-slate-300 dark:border-slate-600 px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:border-[#ff6a00]/60 hover:text-[#ff6a00] transition-colors">Cancel</button>
-          <button type="button" onClick={handleSave} className="rounded-lg bg-[#ffb000] px-5 py-2.5 text-sm font-bold text-black shadow-lg hover:brightness-110 transition-all">Save Changes</button>
+          <button type="button" onClick={handleSave} className="rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-5 py-2.5 text-sm font-bold text-black shadow-lg hover:brightness-110 transition-all">Save Changes</button>
         </div>
 
       </div>

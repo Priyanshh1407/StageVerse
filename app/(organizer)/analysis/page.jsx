@@ -106,7 +106,7 @@ export default function AnalysisPage() {
 
               <button
                 onClick={() => router.push('/manage/dashboard')}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ffb000] hover:brightness-110 text-black font-bold transition-all shadow-lg"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold transition-all shadow-lg"
               >
                 <ArrowLeft className="w-4 h-4" /> Return to Dashboard
               </button>
@@ -147,7 +147,7 @@ export default function AnalysisPage() {
 
                 {}
                 <div className="relative h-3 w-full bg-[#315168]/30 rounded-full overflow-hidden z-10">
-                  <div className="absolute h-full bg-amber-500 w-[84%] rounded-full"></div>
+                  <div className="absolute h-full bg-gradient-to-r from-amber-500 to-[#ff3d7a] w-[84%] rounded-full"></div>
                 </div>
                 <div className="flex justify-between mt-3 text-xs text-[#90b2cb] z-10">
                   <span>Based on 1,240 verified reviews</span>
@@ -156,7 +156,7 @@ export default function AnalysisPage() {
               </div>
 
               {}
-              <div className="lg:col-span-2 bg-[#18242e] rounded-xl border border-[#2c3b47] p-6 relative overflow-hidden group">
+              <div className="lg:col-span-2 bg-gradient-to-br from-[#18242e] to-[#1c2a35] rounded-xl border border-[#2c3b47] p-6 relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                   <Sparkles className="w-32 h-32 text-[#ff6a00]" />
                 </div>
@@ -180,7 +180,7 @@ export default function AnalysisPage() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between px-2">
                   <h3 className="text-white text-xl font-bold flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#ffb000]"></span>
+                    <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]"></span>
                     What they loved
                   </h3>
                   <span className="text-xs text-[#90b2cb] font-bold">Positive Sentiment</span>
@@ -231,13 +231,13 @@ export default function AnalysisPage() {
                   <div className="flex bg-white/5 rounded-lg p-0.5">
                     <button
                       onClick={() => setChartView('event')}
-                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'event' ? 'bg-[#ffb000] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
+                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'event' ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
                     >
                       Event Day
                     </button>
                     <button
                       onClick={() => setChartView('post')}
-                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'post' ? 'bg-[#ffb000] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
+                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'post' ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
                     >
                       Post-Event
                     </button>
@@ -377,7 +377,7 @@ function Header({ onMenuClick, isGenerating, onGenerate }) {
             disabled={isGenerating}
             className={`
               flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg 
-              bg-[#ffb000] hover:bg-[#ffc233] text-black text-sm font-bold 
+              bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-white text-sm font-bold 
               transition-colors disabled:opacity-70 disabled:cursor-wait
              min-h-11 min-w-11`}
            aria-label="Download" title="Download">
@@ -386,7 +386,7 @@ function Header({ onMenuClick, isGenerating, onGenerate }) {
           </button>
 
           <div className="hidden md:flex items-center gap-3 pl-4 border-l border-[#2c3b47]">
-            <div className="w-9 h-9 rounded-full bg-[#ffb000] p-[1px]">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] p-[1px]">
               <div className="w-full h-full rounded-full bg-[#101b22] relative overflow-hidden">
                 <Image src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" alt="Profile" fill className="object-cover" />
               </div>

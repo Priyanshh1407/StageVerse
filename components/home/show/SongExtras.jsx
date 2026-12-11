@@ -137,7 +137,7 @@ export function HowItWorks({ show, control, onClose }) {
             </div>
             <div className="mt-2">
                 <div className="flex justify-between text-xs text-slate-400"><span>Loudness</span><span>{Math.round(energy * 100)}%</span></div>
-                <div className="mt-0.5 h-1.5 overflow-hidden rounded bg-white/10"><div className="h-full bg-[#ffb000]" style={{ width: `${Math.round(energy * 100)}%` }} /></div>
+                <div className="mt-0.5 h-1.5 overflow-hidden rounded bg-white/10"><div className="h-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]" style={{ width: `${Math.round(energy * 100)}%` }} /></div>
             </div>
 
             {section && (

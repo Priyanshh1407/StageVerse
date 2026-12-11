@@ -91,7 +91,7 @@ function LoginPageForm() {
               <Link href="/contact?topic=password" className="flex min-h-11 items-center text-sm font-medium text-amber-300 hover:underline">Forgot your password?</Link>
             </div>
             <button type="submit" disabled={Boolean(busy)}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 text-lg font-bold disabled:opacity-60">
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 text-lg font-bold disabled:opacity-60">
               {busy === 'form' ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Logging in…</> : 'Log in'}
             </button>
           </form>

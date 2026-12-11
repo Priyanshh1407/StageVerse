@@ -51,7 +51,7 @@ function PollGrid({ polls, loading, hasEvent, onAdd, onPreview }) {
           <p className="text-[#90b2cb] text-sm">Polls you start from the live show console; fans vote on their phones.</p>
         </div>
         <button type="button" onClick={onAdd} disabled={!hasEvent}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-black font-bold text-sm bg-[#ffb000] hover:brightness-110 disabled:opacity-40 transition-all">
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-black font-bold text-sm bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 disabled:opacity-40 transition-all">
           <PlusCircle className="w-5 h-5" />
           Add New Poll
         </button>
@@ -221,7 +221,7 @@ function PollEditor({ onSave, onCancel, eventId }) { // Added eventId prop
         <button
           onClick={handleSavePoll}
           disabled={loading}
-          className="px-6 py-2 bg-[#ffb000] hover:brightness-110 text-black text-sm font-bold rounded-lg shadow-lg flex items-center gap-2 disabled:opacity-50 min-h-11 min-w-11"
+          className="px-6 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black text-sm font-bold rounded-lg shadow-lg flex items-center gap-2 disabled:opacity-50 min-h-11 min-w-11"
          aria-label="Done" title="Done">
           {loading ? 'Saving...' : <><Check className="w-4 h-4" /> Save Poll</>}
         </button>
@@ -250,7 +250,7 @@ function PollPreviewModal({ poll, onClose }) {
               const pct = total ? Math.round(((o.votes || 0) / total) * 100) : 0;
               return (
                 <div key={o.text} className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 px-3.5 py-3">
-                  <div className="absolute inset-y-0 left-0 bg-[#ffb000]/35" style={{ width: `${pct}%` }} />
+                  <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#ffb000]/35 via-[#ff6a00]/30 to-[#ff3d7a]/25" style={{ width: `${pct}%` }} />
                   <div className="relative flex justify-between text-sm"><span className="text-white font-medium">{o.text}</span><span className="text-[#ffb000] font-bold">{pct}%</span></div>
                 </div>
               );
@@ -259,7 +259,7 @@ function PollPreviewModal({ poll, onClose }) {
           <p className="mt-4 text-center text-xs text-slate-400">{total} vote{total === 1 ? '' : 's'} so far · tap an option to vote</p>
         </div>
         <button type="button" onClick={onClose}
-          className="px-6 py-2.5 rounded-lg font-bold text-black bg-[#ffb000] hover:brightness-110">Close preview</button>
+          className="px-6 py-2.5 rounded-lg font-bold text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110">Close preview</button>
       </div>
     </div>
   );

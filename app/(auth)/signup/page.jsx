@@ -117,7 +117,7 @@ function SignupPageForm() {
             <AuthField label="Password" type="password" icon={Lock} value={form.password} onChange={set('password')} error={errors.password} autoComplete="new-password" hint={`At least ${MIN_PASSWORD} characters.`} />
 
             <button type="submit" disabled={busy}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 text-lg font-bold disabled:opacity-60">
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 text-lg font-bold disabled:opacity-60">
               {busy ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Creating your account…</> : 'Create account'}
             </button>
           </form>

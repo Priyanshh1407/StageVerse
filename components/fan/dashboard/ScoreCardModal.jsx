@@ -100,7 +100,7 @@ export default function ScorecardModal({ isOpen, onClose, artistName = "Artist",
       <div className="relative w-full max-w-2xl bg-[#101b23] rounded-lg border border-[#315168] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 flex flex-col max-h-[90vh]">
 
         {}
-        <div className="bg-[#ffb000] p-8 text-center relative overflow-hidden flex-none">
+        <div className="bg-gradient-to-r from-[#ffb000] to-pink-700 p-8 text-center relative overflow-hidden flex-none">
           <div className="relative z-10">
             <div className="inline-flex p-3 bg-white/10 rounded-full mb-3 border border-white/20">
               <Trophy className="w-8 h-8 text-yellow-300" />

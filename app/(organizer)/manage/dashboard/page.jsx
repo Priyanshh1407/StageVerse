@@ -31,7 +31,7 @@ function StatsCard({ label, value, icon: Icon, trend, trendLabel, progress }) {
       {typeof progress === 'number' && (
         <div className="mt-4">
           <div className="w-full bg-[#101b22] h-2 rounded-full overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`${label}: ${progress}% of capacity`}>
-            <div className="bg-[#ffb000] h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.max(progress, progress > 0 ? 2 : 0)}%` }}></div>
+            <div className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.max(progress, progress > 0 ? 2 : 0)}%` }}></div>
           </div>
           <p className="mt-2 flex justify-between text-xs text-[#90b2cb]"><span>Upcoming shows</span><span className="font-bold text-white">{progress}% of capacity sold</span></p>
         </div>
@@ -74,7 +74,7 @@ export default function OrganizerDashboard() {
               </div>
               <h2 className="text-2xl font-bold text-white mb-2">Dashboard Coming Soon</h2>
               <p className="text-[#90b2cb] mb-8">We are finalizing the command center. Check back shortly.</p>
-              <button onClick={() => window.location.reload()} className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ffb000] hover:brightness-110 text-black font-bold transition-all shadow-lg">
+              <button onClick={() => window.location.reload()} className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold transition-all shadow-lg">
                 <ArrowLeft className="w-4 h-4" /> Refresh Page
               </button>
             </div>
@@ -104,7 +104,7 @@ export default function OrganizerDashboard() {
             </div>
           </div>
 
-          <Link href="/create-event" className="hidden sm:flex min-h-11 items-center gap-2 rounded-lg bg-[#ffb000] px-4 text-sm font-bold text-black hover:brightness-110">
+          <Link href="/create-event" className="hidden sm:flex min-h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-4 text-sm font-bold text-black hover:brightness-110">
             Create event <ArrowRight className="w-4 h-4" aria-hidden />
           </Link>
         </header>
@@ -123,7 +123,7 @@ export default function OrganizerDashboard() {
               <StatsCard label="Shows with a crew" value={stats ? `${stats.crewAssigned} of ${stats.upcomingShows}` : '…'} icon={Wrench} trendLabel="Upcoming shows with production assigned" />
               <div className="bg-[#192734] rounded-xl p-5 border border-[#2c3b47] flex flex-col justify-center gap-3 shadow-lg">
                 <h2 className="text-white font-bold text-sm flex items-center gap-2 mb-1"><Zap className="w-4 h-4 text-[#ff6a00]" aria-hidden /> Quick actions</h2>
-                <Link href="/create-event" className="w-full min-h-11 px-4 rounded-lg bg-[#ffb000] text-black font-bold text-sm hover:brightness-110 transition-colors flex justify-between items-center group">
+                <Link href="/create-event" className="w-full min-h-11 px-4 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black font-bold text-sm hover:brightness-110 transition-colors flex justify-between items-center group">
                   Create a new event <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden />
                 </Link>
                 <Link href="/events" className="w-full min-h-11 px-4 rounded-lg bg-[#2c3b47] hover:bg-[#3e5060] text-sm font-semibold text-white flex justify-between items-center">
@@ -151,7 +151,7 @@ export default function OrganizerDashboard() {
                     {stats.byCity.map(({ city, shows }) => (
                       <li key={city}>
                         <div className="flex justify-between text-sm mb-1"><span className="text-white">{city}</span><span className="text-[#90b2cb]">{shows} show{shows > 1 ? 's' : ''}</span></div>
-                        <div className="w-full bg-[#101b22] h-2 rounded-full overflow-hidden"><div className="bg-[#ffb000] h-full rounded-full" style={{ width: `${Math.round((shows / Math.max(...stats.byCity.map((c) => c.shows))) * 100)}%` }} /></div>
+                        <div className="w-full bg-[#101b22] h-2 rounded-full overflow-hidden"><div className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] h-full rounded-full" style={{ width: `${Math.round((shows / Math.max(...stats.byCity.map((c) => c.shows))) * 100)}%` }} /></div>
                       </li>
                     ))}
                   </ul>
@@ -261,7 +261,7 @@ function AIDescriptionGenerator() {
           mt-auto w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all
           ${isGenerating || !prompt
             ? 'bg-[#2c3b47] text-[#90b2cb] cursor-not-allowed'
-            : 'bg-pink-500 text-white shadow-lg'}
+            : 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg'}
          min-h-11 min-w-11`}
        aria-label="Ask the AI" title="Ask the AI">
         {isGenerating ? (

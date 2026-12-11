@@ -13,10 +13,10 @@ export default function CTASection() {
               Discover upcoming events, follow your favorite artists, and never miss a beat. Join thousands of music lovers today.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
-            <Link href="/signup" className="bg-[#ffb000] hover:brightness-110 text-black px-8 py-3 rounded-md font-bold text-lg transition-transform transform">
+            <Link href="/signup" className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black px-8 py-3 rounded-md font-bold text-lg transition-transform transform">
                   Create a free account
             </Link>
-            <Link href="/explore" className="bg-[#ffb000] hover:brightness-110 text-black px-8 py-3 rounded-md font-bold text-lg transition-transform transform">
+            <Link href="/explore" className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black px-8 py-3 rounded-md font-bold text-lg transition-transform transform">
                   Explore events
             </Link>
           </div>
