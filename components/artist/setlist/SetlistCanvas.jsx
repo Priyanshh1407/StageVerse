@@ -103,14 +103,14 @@ export default function SetlistCanvas({ items, setItems }) {
   return (
     <>
       <div className="flex flex-col gap-6">
-        <div className="bg-[#1a2c38] border border-[#223949] rounded-2xl p-6 flex flex-wrap md:flex-nowrap justify-between items-center gap-4 shadow-xl shadow-black/20 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-full bg-gradient-to-l from-indigo-900/20 to-transparent pointer-events-none"></div>
+        <div className="bg-[#1a2c38] border border-[#223949] rounded-lg p-6 flex flex-wrap md:flex-nowrap justify-between items-center gap-4 shadow-xl shadow-black/20 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-full bg-gradient-to-l from-amber-900/20 to-transparent pointer-events-none"></div>
 
           <div className="relative z-10">
             <h2 className="text-2xl text-white font-bold mb-1 flex items-center gap-3">
               Tonight&apos;s Set
               {aiCurated && (
-                <span className="animate-in fade-in zoom-in duration-300 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wide border border-emerald-500/20">
+                <span className="animate-in fade-in zoom-in duration-300 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold tracking-wide border border-emerald-500/20">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   AI Curated Flow
                 </span>
@@ -130,7 +130,7 @@ export default function SetlistCanvas({ items, setItems }) {
 
           <div className="flex items-center gap-6 relative z-10">
             <div className="hidden xl:block text-right">
-              <div className="flex items-center justify-end gap-1 text-xs text-emerald-400 font-bold uppercase tracking-wider mb-0.5">
+              <div className="flex items-center justify-end gap-1 text-xs text-emerald-400 font-bold mb-0.5">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -146,7 +146,7 @@ export default function SetlistCanvas({ items, setItems }) {
               className={`relative overflow-hidden group flex items-center gap-3 px-6 py-3.5 rounded-xl text-white font-bold shadow-lg transition-all border border-white/10
                 ${isOptimizing
                   ? 'bg-[#223949] cursor-not-allowed opacity-80'
-                  : 'bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02]'
+                  : 'bg-indigo-600'
                 }
                min-h-11 min-w-11`}
              aria-label="Ask the AI" title="Ask the AI">
@@ -168,7 +168,7 @@ export default function SetlistCanvas({ items, setItems }) {
 
         <div className="relative min-h-[400px]">
           {isOptimizing && (
-            <div className="absolute inset-0 z-50 bg-[#101b22]/50 backdrop-blur-sm flex flex-col gap-3 animate-in fade-in duration-300">
+            <div className="absolute inset-0 z-50 bg-[#101b22]/90 flex flex-col gap-3 animate-in fade-in duration-300">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div key={i} className="h-[88px] w-full bg-[#223949]/40 rounded-xl animate-pulse border border-[#223949]/50"></div>
               ))}
@@ -186,11 +186,11 @@ export default function SetlistCanvas({ items, setItems }) {
                           ref={provided.innerRef}
                           {...provided.draggableProps}
                           className={`group relative flex gap-4 bg-[#101b22] hover:bg-[#223949] border rounded-xl px-4 py-5 justify-between transition-all 
-                            ${snapshot.isDragging ? 'shadow-2xl ring-2 ring-[#a855f7] bg-[#1a2c38] z-50' : 'border-[#223949]'}
+                            ${snapshot.isDragging ? 'shadow-2xl ring-2 ring-[#ffb000] bg-[#1a2c38] z-50' : 'border-[#223949]'}
                           `}
                           style={{ ...provided.draggableProps.style }}
                         >
-                          {index === 0 && !snapshot.isDragging && (<div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] rounded-l-xl"></div>)}
+                          {index === 0 && !snapshot.isDragging && (<div className="absolute left-0 top-0 bottom-0 w-1 bg-[#ffb000] rounded-l-xl"></div>)}
                           <div className="flex items-start gap-5">
                             <div {...provided.dragHandleProps} className="text-[#90b2cb]/30 group-hover:text-[#90b2cb] flex items-center justify-center shrink-0 w-6 pt-1.5 cursor-grab active:cursor-grabbing hover:bg-white/5 rounded">
                               <GripVertical className="w-6 h-6" />
@@ -202,7 +202,7 @@ export default function SetlistCanvas({ items, setItems }) {
                               </div>
                               <div className="flex gap-2 flex-wrap">
                                 {item.tags.map((tag, i) => (
-                                  <span key={i} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium border ${tag.color === 'indigo' ? 'bg-[#1e1b4b] text-indigo-300 border-indigo-500/30' : tag.color === 'red' ? 'bg-[#450a0a] text-red-300 border-red-500/30' : 'bg-[#223949] text-[#90b2cb] border-white/10'}`}>{tag.label}</span>
+                                  <span key={i} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium border ${tag.color === 'indigo' ? 'bg-[#1e1b4b] text-amber-300 border-amber-500/30' : tag.color === 'red' ? 'bg-[#450a0a] text-red-300 border-red-500/30' : 'bg-[#223949] text-[#90b2cb] border-white/10'}`}>{tag.label}</span>
                                 ))}
                               </div>
                             </div>

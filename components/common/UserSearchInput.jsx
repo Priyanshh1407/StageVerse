@@ -93,7 +93,7 @@ export default function UserSearchInput({
                     value={searchTerm}
                     onChange={handleChange}
                     onFocus={() => searchTerm.length >= 2 && !selectedUser && setShowDropdown(true)}
-                    className={`w-full h-12 bg-[#182234] border ${selectedUser ? 'border-green-500/50' : 'border-[#314368]'} rounded-lg pl-10 pr-10 text-white focus:border-[#a855f7] outline-none placeholder-[#5b6b86] transition-colors`}
+                    className={`w-full h-12 bg-[#182234] border ${selectedUser ? 'border-green-500/50' : 'border-[#314368]'} rounded-lg pl-10 pr-10 text-white focus:border-[#ffb000] outline-none placeholder-[#5b6b86] transition-colors`}
                     placeholder={placeholder}
                 />
 

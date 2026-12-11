@@ -63,7 +63,7 @@ export default function ContactPage() {
         }
       `}</style>
 
-      <div className="bg-[#0F0F10] text-gray-200 min-h-screen flex flex-col font-sans antialiased selection:bg-[#ffb000] selection:text-black">
+      <div className="bg-[#0F0F10] text-slate-200 min-h-screen flex flex-col font-sans antialiased selection:bg-[#ffb000] selection:text-black">
 
         <Navbar />
 
@@ -75,7 +75,7 @@ export default function ContactPage() {
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
                 Get in touch
               </h1>
-              <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+              <p className="text-lg text-slate-400 max-w-2xl mx-auto">
                 Have questions about an event? Want to partner with StageVerse? We&apos;re here to help. Fill out the form or reach out directly.
               </p>
             </div>
@@ -91,12 +91,12 @@ export default function ContactPage() {
                 {}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {}
-                  <div className="bg-[#18181B] p-6 rounded-2xl border border-white/5 shadow-sm hover:border-[#a855f7]/50 transition-colors group">
+                  <div className="bg-[#18181B] p-6 rounded-lg border border-white/5 shadow-sm hover:border-[#ffb000]/50 transition-colors group">
                     <div className="w-12 h-12 rounded-full bg-[#ff6a00]/10 flex items-center justify-center mb-4 group-hover:bg-[#ff6a00]/20 transition-colors">
                       <Mail className="w-6 h-6 text-[#ffb000]" />
                     </div>
                     <h3 className="text-lg font-semibold text-white mb-2">Email Us</h3>
-                    <p className="text-gray-400 text-sm mb-4">For general inquiries and support.</p>
+                    <p className="text-slate-400 text-sm mb-4">For general inquiries and support.</p>
                     <a href="mailto:hello@stageverse.com" className="text-[#ffb000] hover:text-amber-300 font-medium text-sm inline-flex items-center gap-1">
                       hello@stageverse.com
                       <ArrowRight className="w-4 h-4" />
@@ -104,12 +104,12 @@ export default function ContactPage() {
                   </div>
 
                   {}
-                  <div className="bg-[#18181B] p-6 rounded-2xl border border-white/5 shadow-sm hover:border-[#a855f7]/50 transition-colors group">
+                  <div className="bg-[#18181B] p-6 rounded-lg border border-white/5 shadow-sm hover:border-[#ffb000]/50 transition-colors group">
                     <div className="w-12 h-12 rounded-full bg-[#ff6a00]/10 flex items-center justify-center mb-4 group-hover:bg-[#ff6a00]/20 transition-colors">
                       <LifeBuoy className="w-6 h-6 text-[#ffb000]" />
                     </div>
                     <h3 className="text-lg font-semibold text-white mb-2">Support Center</h3>
-                    <p className="text-gray-400 text-sm mb-4">Check our FAQs for quick answers.</p>
+                    <p className="text-slate-400 text-sm mb-4">Check our FAQs for quick answers.</p>
                     <a href="#" className="text-[#ffb000] hover:text-amber-300 font-medium text-sm inline-flex items-center gap-1">
                       Visit Help Center
                       <ArrowRight className="w-4 h-4" />
@@ -118,7 +118,7 @@ export default function ContactPage() {
                 </div>
 
                 {}
-                <div className="bg-[#18181B] p-2 rounded-2xl border border-white/5 shadow-sm h-64 relative overflow-hidden group">
+                <div className="bg-[#18181B] p-2 rounded-lg border border-white/5 shadow-sm h-64 relative overflow-hidden group">
                   <img
                     src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800&auto=format&fit=crop"
                     alt="Map of office location"
@@ -131,12 +131,12 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="absolute bottom-4 left-4 right-4 bg-[#18181B]/90 backdrop-blur p-3 rounded-lg border border-white/10 flex items-center justify-between">
+                  <div className="absolute bottom-4 left-4 right-4 bg-[#18181B]/90 p-3 rounded-lg border border-white/10 flex items-center justify-between">
                     <div>
-                      <p className="text-xs text-gray-400 uppercase tracking-wider font-semibold">Headquarters</p>
+                      <p className="text-xs text-slate-400 font-semibold">Headquarters</p>
                       <p className="text-sm text-white font-medium">1200 Music Row, Nashville, TN</p>
                     </div>
-                    <a href="#" className="w-8 h-8 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black flex items-center justify-center hover:bg-amber-300 hover:bg-none transition-colors">
+                    <a href="#" className="w-8 h-8 rounded-full bg-[#ffb000] text-black flex items-center justify-center hover:bg-amber-300 hover:bg-none transition-colors">
                       <Navigation className="w-4 h-4" />
                     </a>
                   </div>
@@ -145,12 +145,12 @@ export default function ContactPage() {
               </div>
 
               {}
-              <div className="bg-[#18181B] p-8 sm:p-10 rounded-3xl border border-white/5 shadow-xl">
+              <div className="bg-[#18181B] p-8 sm:p-10 rounded-lg border border-white/5 shadow-xl">
                 <form className="space-y-6" onSubmit={handleSubmit}>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label htmlFor="name" className="block text-sm font-medium text-gray-300">Name</label>
+                      <label htmlFor="name" className="block text-sm font-medium text-slate-300">Name</label>
                       <input
                         type="text"
                         id="name"
@@ -159,11 +159,11 @@ export default function ContactPage() {
                         onChange={handleChange}
                         placeholder="Your name"
                         required
-                        className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] sm:text-sm py-3 px-4 placeholder-gray-500 transition-all outline-none"
+                        className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] sm:text-sm py-3 px-4 placeholder-slate-500 transition-all outline-none"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-300">Email</label>
+                      <label htmlFor="email" className="block text-sm font-medium text-slate-300">Email</label>
                       <input
                         type="email"
                         id="email"
@@ -172,19 +172,19 @@ export default function ContactPage() {
                         onChange={handleChange}
                         placeholder="you@example.com"
                         required
-                        className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] sm:text-sm py-3 px-4 placeholder-gray-500 transition-all outline-none"
+                        className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] sm:text-sm py-3 px-4 placeholder-slate-500 transition-all outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="subject" className="block text-sm font-medium text-gray-300">Subject</label>
+                    <label htmlFor="subject" className="block text-sm font-medium text-slate-300">Subject</label>
                     <select
                       id="subject"
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] sm:text-sm py-3 px-4 transition-all outline-none appearance-none"
+                      className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] sm:text-sm py-3 px-4 transition-all outline-none appearance-none"
                     >
                       <option>General Inquiry</option>
                       <option>Ticket Support</option>
@@ -194,7 +194,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-300">Message</label>
+                    <label htmlFor="message" className="block text-sm font-medium text-slate-300">Message</label>
                     <textarea
                       id="message"
                       name="message"
@@ -203,7 +203,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       placeholder="How can we help you?"
                       required
-                      className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] sm:text-sm py-3 px-4 placeholder-gray-500 transition-all outline-none resize-none"
+                      className="block w-full rounded-lg border border-white/10 bg-[#27272A] text-white shadow-sm focus:bg-[#27272A] focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] sm:text-sm py-3 px-4 placeholder-slate-500 transition-all outline-none resize-none"
                     ></textarea>
                   </div>
 
@@ -215,7 +215,7 @@ export default function ContactPage() {
                         w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#a855f7] focus:ring-offset-gray-900 disabled:opacity-70 disabled:cursor-not-allowed
                         ${status === 'success'
                           ? 'bg-green-500 text-white hover:bg-green-600'
-                          : 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black hover:brightness-110'}
+                          : 'bg-[#ffb000] text-black hover:brightness-110'}
                        min-h-11 min-w-11`}
                      aria-label="Mark as done" title="Mark as done">
                       {status === 'loading' ? (
@@ -234,7 +234,7 @@ export default function ContactPage() {
                     </button>
                   </div>
 
-                  <p className="text-xs text-center text-gray-400 mt-4">
+                  <p className="text-xs text-center text-slate-400 mt-4">
                     By submitting this form, you agree to our <a href="#" className="underline hover:text-[#ffb000]">Privacy Policy</a>.
                   </p>
 

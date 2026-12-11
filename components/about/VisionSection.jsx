@@ -9,12 +9,12 @@ export default function VisionSection() {
         style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '32px 32px' }}
       ></div>
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="text-[#ffb000] font-bold uppercase tracking-widest text-sm mb-4 block">The StageVerse Vision</span>
-        <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-8 leading-tight">
-            Building the <span className="text-[#ffb000]">meta-layer</span> for live events.
+        <span className="text-[#ffb000] font-bold text-sm mb-4 block">What comes next</span>
+        <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-8 leading-tight">
+            The show on stage, <span className="text-[#ffb000]">on your screen too</span>.
         </h2>
-        <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            We envision a future where the boundary between physical and digital attendance dissolves. Where you can feel the bass in your chest whether you&apos;re in the front row or in your living room. We are building the infrastructure for the next generation of entertainment.
+        <p className="text-xl text-slate-300 mb-12 max-w-3xl mx-auto">
+            Next: the artist&apos;s live console driving the 3D stage for fans at home, and the crew&apos;s real lighting patch shown on the rig before load-in.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
           <Stat number="2M+" label="Tickets Sold" />
@@ -31,7 +31,7 @@ function Stat({ number, label }) {
   return (
     <div>
       <div className="text-4xl font-bold text-white mb-1">{number}</div>
-      <div className="text-sm text-gray-400 uppercase tracking-wide">{label}</div>
+      <div className="text-sm text-slate-400 tracking-wide">{label}</div>
     </div>
   );
 }

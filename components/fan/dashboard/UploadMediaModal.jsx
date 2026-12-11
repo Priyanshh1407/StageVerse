@@ -125,8 +125,8 @@ export default function UploadMediaModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[90vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 animate-in fade-in duration-200">
+      <div className="w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[90vh] overflow-hidden">
 
         { }
         <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
@@ -142,7 +142,7 @@ export default function UploadMediaModal({ isOpen, onClose }) {
           <div
             onClick={triggerFileSelect}
             className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer group
-            ${files.length > 0 ? 'border-[#a855f7] bg-[#ff6a00]/5' : 'border-slate-300 dark:border-slate-600 hover:border-[#a855f7] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+            ${files.length > 0 ? 'border-[#ffb000] bg-[#ff6a00]/5' : 'border-slate-300 dark:border-slate-600 hover:border-[#ffb000] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
           >
             <input
               type="file"
@@ -173,7 +173,7 @@ export default function UploadMediaModal({ isOpen, onClose }) {
               <div className="relative">
                 <Ticket className="absolute left-3 top-2.5 text-slate-400 w-5 h-5" />
                 <input
-                  className="w-full bg-white dark:bg-[#151f28] border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-[#a855f7]"
+                  className="w-full bg-white dark:bg-[#151f28] border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-[#ffb000]"
                   placeholder="Search event..."
                   value={eventQuery}
                   onChange={(e) => { setEventQuery(e.target.value); setShowEventDropdown(true); }}
@@ -197,7 +197,7 @@ export default function UploadMediaModal({ isOpen, onClose }) {
                 <Calendar className="absolute left-3 top-2.5 text-slate-400 w-5 h-5" />
                 <input
                   type="date"
-                  className="w-full bg-white dark:bg-[#151f28] border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-[#a855f7] dark:[color-scheme:dark]"
+                  className="w-full bg-white dark:bg-[#151f28] border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-[#ffb000] dark:[color-scheme:dark]"
                   value={date}
                   onChange={(e) => setDate(e.target.value)} aria-label="Date Attended" />
               </div>
@@ -207,7 +207,7 @@ export default function UploadMediaModal({ isOpen, onClose }) {
           <div className="space-y-2">
             <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Notes / Caption</label>
             <textarea
-              className="w-full bg-white dark:bg-[#151f28] border border-slate-200 dark:border-slate-700 rounded-xl p-3 outline-none focus:ring-2 focus:ring-[#a855f7] resize-none"
+              className="w-full bg-white dark:bg-[#151f28] border border-slate-200 dark:border-slate-700 rounded-xl p-3 outline-none focus:ring-2 focus:ring-[#ffb000] resize-none"
               rows="3"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -228,7 +228,7 @@ export default function UploadMediaModal({ isOpen, onClose }) {
           <button
             onClick={handleUpload}
             disabled={isUploading || files.length === 0}
-            className="px-6 py-2.5 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black font-bold rounded-lg shadow-lg shadow-[#ff6a00]/25 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2.5 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black font-bold rounded-lg shadow-lg transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isUploading ? (
               <>

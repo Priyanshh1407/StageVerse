@@ -141,7 +141,7 @@ export default function DiscoverPage() {
                 <div className="relative flex-1">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
                   <input
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#a855f7] outline-none shadow-sm transition-all"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ffb000] outline-none shadow-sm transition-all"
                     placeholder="Search artists, venues, or cities..."
                     type="text"
                     value={searchQuery}
@@ -153,7 +153,7 @@ export default function DiscoverPage() {
                   <FilterDropdown icon={Music} label="Genre" options={filterOptions.genres} value={selectedGenre} onChange={setSelectedGenre} />
                   <FilterDropdown icon={MapPin} label="City" options={filterOptions.cities} value={selectedCity} onChange={setSelectedCity} />
                   <FilterDropdown icon={Calendar} label="Date" options={dateOptions} value={selectedDate} onChange={setSelectedDate} />
-                  <button onClick={resetFilters} className="flex items-center gap-2 px-4 py-3 bg-[#ff6a00]/5 border border-[#a855f7]/30 rounded-xl transition-colors whitespace-nowrap shadow-sm text-sm font-medium text-[#ff6a00] hover:bg-[#ff6a00]/10"><SlidersHorizontal className="w-4 h-4" /> Reset</button>
+                  <button onClick={resetFilters} className="flex items-center gap-2 px-4 py-3 bg-[#ff6a00]/5 border border-[#ffb000]/30 rounded-xl transition-colors whitespace-nowrap shadow-sm text-sm font-medium text-[#ff6a00] hover:bg-[#ff6a00]/10"><SlidersHorizontal className="w-4 h-4" /> Reset</button>
                 </div>
               </div>
 
@@ -264,7 +264,7 @@ export default function DiscoverPage() {
             )}
 
             { }
-            <section className="mt-4 rounded-2xl bg-gradient-to-r from-[#ffb000] to-pink-600 p-8 md:p-12 relative overflow-hidden">
+            <section className="mt-4 rounded-lg bg-[#ffb000] p-8 md:p-12 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
               <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="max-w-xl">
@@ -295,7 +295,7 @@ function FilterDropdown({ icon: Icon, label, options, value, onChange }) {
       <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
         <Icon className="w-4 h-4 text-slate-400" />
       </div>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full appearance-none pl-10 pr-8 py-3 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm text-sm font-medium text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#a855f7] cursor-pointer">
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full appearance-none pl-10 pr-8 py-3 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm text-sm font-medium text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#ffb000] cursor-pointer">
         <option value="All">{label}: All</option>
         {options.filter(opt => opt !== 'All').map(opt => <option key={opt} value={opt}>{opt}</option>)}
       </select>
@@ -306,7 +306,7 @@ function FilterDropdown({ icon: Icon, label, options, value, onChange }) {
 
 function VibeTag({ label, active, onClick }) {
   return (
-    <button onClick={onClick} className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${active ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-[#a855f7] shadow-md shadow-[#ff6a00]/20' : 'bg-white dark:bg-[#1a2632] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#a855f7] hover:text-[#ff6a00]'}`}>{label}</button>
+    <button onClick={onClick} className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${active ? 'bg-[#ffb000] text-black border-[#ffb000] shadow-md' : 'bg-white dark:bg-[#1a2632] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#ffb000] hover:text-[#ff6a00]'}`}>{label}</button>
   );
 }
 
@@ -320,7 +320,7 @@ function SectionHeader({ icon: Icon, title }) {
 
 function EmptyState({ message }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 bg-slate-50 dark:bg-[#1a2632]/50 rounded-2xl border border-slate-200 dark:border-slate-800 border-dashed">
+    <div className="flex flex-col items-center justify-center py-16 bg-slate-50 dark:bg-[#1a2632]/50 rounded-lg border border-slate-200 dark:border-slate-800 border-dashed">
       <Search className="w-10 h-10 text-slate-300 mb-2" /><p className="text-slate-400 font-medium">{message}</p>
       <button onClick={() => window.location.reload()} className="mt-4 text-sm text-[#ff6a00] hover:underline">Clear Filters</button>
     </div>
@@ -329,11 +329,11 @@ function EmptyState({ message }) {
 
 function RecommendedCard({ event }) {
   return (
-    <Link href={`/events/${event.id}`} className="group flex flex-col bg-white dark:bg-[#1a2632] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden hover:shadow-lg hover:border-[#a855f7]/50 transition-all duration-300 cursor-pointer">
+    <Link href={`/events/${event.id}`} className="group flex flex-col bg-white dark:bg-[#1a2632] rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden hover:shadow-lg hover:border-[#ffb000]/50 transition-all duration-300 cursor-pointer">
       <div className="relative h-48 overflow-hidden">
         { }
-        <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur text-slate-900 dark:text-white px-3 py-1.5 rounded-lg text-xs font-bold z-10 text-center shadow-sm">
-          <span className="block text-red-500 uppercase">{event.date?.month || 'OCT'}</span>
+        <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/90 text-slate-900 dark:text-white px-3 py-1.5 rounded-lg text-xs font-bold z-10 text-center shadow-sm">
+          <span className="block text-red-500">{event.date?.month || 'OCT'}</span>
           <span className="text-lg leading-none">{event.date?.day || '24'}</span>
         </div>
 
@@ -344,12 +344,12 @@ function RecommendedCard({ event }) {
           src={eventImage(event)}
           alt={event.artist || "Event"}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-700"
         />
 
         <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/80 to-transparent"></div>
         {event.match && (
-          <span className="absolute bottom-3 left-3 px-2 py-1 rounded bg-[#ff6a00]/20 border border-[#a855f7]/30 backdrop-blur text-xs font-bold text-white uppercase tracking-wider">
+          <span className="absolute bottom-3 left-3 px-2 py-1 rounded bg-[#ff6a00]/20 border border-[#ffb000]/30 text-xs font-bold text-white">
             {event.match}
           </span>
         )}
@@ -389,16 +389,16 @@ function RecommendedCard({ event }) {
 
 function FriendEventCard({ event }) {
   return (
-    <Link href={`/events/${event.id}`} className="flex flex-col md:flex-row bg-white dark:bg-[#1a2632] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-slate-300 dark:hover:border-slate-600 transition-colors cursor-pointer">
+    <Link href={`/events/${event.id}`} className="flex flex-col md:flex-row bg-white dark:bg-[#1a2632] rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-slate-300 dark:hover:border-slate-600 transition-colors cursor-pointer">
       <div className="w-full md:w-48 h-48 md:h-auto relative shrink-0"><Image src={event.image} alt={event.title} fill className="object-cover" /></div>
       <div className="p-5 flex flex-col flex-1 justify-between">
         <div>
-          <div className="flex items-center justify-between mb-2"><span className={`text-xs font-bold uppercase tracking-wide ${event.statusColor || 'text-[#ff6a00]'}`}>{event.status}</span><span className="text-xs text-slate-400">{event.date}</span></div>
+          <div className="flex items-center justify-between mb-2"><span className={`text-xs font-bold tracking-wide ${event.statusColor || 'text-[#ff6a00]'}`}>{event.status}</span><span className="text-xs text-slate-400">{event.date}</span></div>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{event.title}</h3>
           <p className="text-sm text-slate-400 mb-4">{event.venue}</p>
         </div>
         <div className="flex items-center justify-between mt-2">
-          <div className="flex -space-x-3">{event.attendees.map((person, i) => <div key={i} className={`size-8 rounded-full ring-2 ring-white dark:ring-[#1a2632] flex items-center justify-center overflow-hidden ${person.color || 'bg-gray-300 dark:bg-slate-700'}`}>{person.img ? <Image src={person.img} alt="User" width={32} height={32} className="object-cover h-full w-full" /> : <span className={`text-xs font-bold ${person.count ? 'text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] w-full h-full flex items-center justify-center' : 'text-slate-600 dark:text-slate-300'}`}>{person.initials || `+${person.count}`}</span>}</div>)}</div>
+          <div className="flex -space-x-3">{event.attendees.map((person, i) => <div key={i} className={`size-8 rounded-full ring-2 ring-white dark:ring-[#1a2632] flex items-center justify-center overflow-hidden ${person.color || 'bg-slate-300 dark:bg-slate-700'}`}>{person.img ? <Image src={person.img} alt="User" width={32} height={32} className="object-cover h-full w-full" /> : <span className={`text-xs font-bold ${person.count ? 'text-black bg-[#ffb000] w-full h-full flex items-center justify-center' : 'text-slate-600 dark:text-slate-300'}`}>{person.initials || `+${person.count}`}</span>}</div>)}</div>
           <span className="text-sm font-bold text-[#ff6a00] hover:text-[#ff6a00]/80 transition-colors">Join Them</span>
         </div>
       </div>
@@ -409,7 +409,7 @@ function FriendEventCard({ event }) {
 function ReleaseCard({ item }) {
   return (
     <Link href={`/artist/${item.id}`} className="group relative aspect-[4/5] rounded-xl overflow-hidden cursor-pointer block">
-      <Image src={item.image} alt={item.artist} fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
+      <Image src={item.image} alt={item.artist} fill className="object-cover transition-transform duration-500" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-4">
         <span className={`px-2 py-0.5 rounded-sm text-xs font-bold text-white w-fit mb-2 ${item.color}`}>{item.type}</span>
         <h4 className="text-white font-bold leading-tight">{item.artist}</h4>

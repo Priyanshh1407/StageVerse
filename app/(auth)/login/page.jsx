@@ -70,15 +70,15 @@ function LoginPageForm() {
         <div className="absolute inset-0 bg-black/60" />
       </div>
 
-      <Link href="/" className="absolute left-4 top-4 z-20 flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm font-medium text-white/80 backdrop-blur-md hover:bg-white/10 hover:text-white">
+      <Link href="/" className="absolute left-4 top-4 z-20 flex min-h-11 items-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white">
         <ArrowLeft className="h-5 w-5" aria-hidden /> Home
       </Link>
 
       <main className="relative z-10 flex min-h-[100dvh] items-center justify-center px-4 py-20">
-        <div className="w-full max-w-md rounded-[2rem] border border-white/10 bg-black/60 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+        <div className="w-full max-w-md rounded-[2rem] border border-white/10 bg-black/90 p-6 shadow-2xl sm:p-10">
           <div className="mb-6 flex justify-center"><Logo size="lg" /></div>
           <h1 className="mb-1 text-center text-3xl font-bold">Log in</h1>
-          <p className="mb-6 text-center text-sm text-gray-300">{next ? 'Log in to carry on where you were.' : 'Welcome back.'}</p>
+          <p className="mb-6 text-center text-sm text-slate-300">{next ? 'Log in to carry on where you were.' : 'Welcome back.'}</p>
 
           {failed && <p role="alert" className="mb-4 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">{failed}</p>}
 
@@ -91,12 +91,12 @@ function LoginPageForm() {
               <Link href="/contact?topic=password" className="flex min-h-11 items-center text-sm font-medium text-amber-300 hover:underline">Forgot your password?</Link>
             </div>
             <button type="submit" disabled={Boolean(busy)}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 text-lg font-bold hover:from-amber-400 hover:to-pink-500 disabled:opacity-60">
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 text-lg font-bold disabled:opacity-60">
               {busy === 'form' ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Logging in…</> : 'Log in'}
             </button>
           </form>
 
-          <div className="my-6 flex items-center gap-3 text-sm text-gray-300">
+          <div className="my-6 flex items-center gap-3 text-sm text-slate-300">
             <span className="h-px flex-1 bg-white/15" /> or try a demo account <span className="h-px flex-1 bg-white/15" />
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -109,7 +109,7 @@ function LoginPageForm() {
             ))}
           </div>
 
-          <p className="mt-6 text-center text-sm text-gray-300">
+          <p className="mt-6 text-center text-sm text-slate-300">
             New to StageVerse?{' '}
             <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : '/signup'} className="font-semibold text-amber-300 hover:underline">Create an account</Link>
           </p>

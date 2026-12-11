@@ -42,7 +42,7 @@ export async function POST(req) {
         await Notification.create({
             userId: fan._id,
             type: 'guestlist',
-            title: 'You made the Guestlist! 🎉',
+            title: "You're on the guestlist",
             message: `Artist ${artist.name || 'The Artist'} added you to the guestlist for ${event.title || 'the show'} at ${event.venue?.name || 'the venue'}.`,
             link: `/ticket`, // Or somewhere relevant
             metadata: {

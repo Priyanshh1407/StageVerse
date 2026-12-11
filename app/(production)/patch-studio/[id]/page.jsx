@@ -236,8 +236,8 @@ export default function PatchStudioPage(props) {
          {}
          <header className="flex items-center justify-between border-b border-[#27272A] bg-[#0F0F10] px-6 py-2.5 shrink-0 z-20">
             <div className="flex items-center gap-2 text-sm">
-               <FolderOpen className="w-5 h-5 text-gray-400" />
-               <span className="text-gray-400">{showTitle || 'Your show'}</span>
+               <FolderOpen className="w-5 h-5 text-slate-400" />
+               <span className="text-slate-400">{showTitle || 'Your show'}</span>
                <span className="text-[#27272A]">/</span>
                <span className="text-white font-medium">Patch Studio</span>
                {lastSaved && <span className="text-green-500 text-xs ml-2 animate-in fade-in slide-in-from-left-2 transition-all">Saved {lastSaved.toLocaleTimeString()}</span>}
@@ -245,14 +245,14 @@ export default function PatchStudioPage(props) {
 
             <div className="flex items-center gap-4">
                {}
-               <div className="hidden md:flex items-center bg-[#18181B] border border-[#27272A] rounded-lg h-9 w-72 px-3 focus-within:border-purple-500/50 transition-all">
-                  <Search className="w-4 h-4 text-gray-400 mr-2" />
+               <div className="hidden md:flex items-center bg-[#18181B] border border-[#27272A] rounded-lg h-9 w-72 px-3 focus-within:border-amber-500/50 transition-all">
+                  <Search className="w-4 h-4 text-slate-400 mr-2" />
                   <input
                      value={searchQuery}
                      onChange={(e) => setSearchQuery(e.target.value)}
-                     className="bg-transparent border-none text-white text-xs w-full focus:outline-none placeholder:text-gray-600"
+                     className="bg-transparent border-none text-white text-xs w-full focus:outline-none placeholder:text-slate-600"
                      placeholder="Search fixtures (ID, Type, Role)..." aria-label="Search fixtures (ID, Type, Role)" />
-                  <span className="text-xs text-gray-400 border border-[#27272A] px-1 rounded">⌘K</span>
+                  <span className="text-xs text-slate-400 border border-[#27272A] px-1 rounded">⌘K</span>
                </div>
 
                {}
@@ -260,14 +260,14 @@ export default function PatchStudioPage(props) {
                   onClick={loadPatch}
                   disabled={isLoading}
                   title="Sync Data"
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="text-slate-400 hover:text-white transition-colors"
                >
                   <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
                </button>
 
                {FEATURES.patchStage && (
                   <button onClick={() => setOnStage(true)} title="See this patch as a rig on the 3D stage"
-                     className="flex items-center gap-2 border border-[#27272A] hover:border-[#ff6a00] text-gray-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">
+                     className="flex items-center gap-2 border border-[#27272A] hover:border-[#ff6a00] text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">
                      <Box className="w-3.5 h-3.5" /> View on stage
                   </button>
                )}
@@ -276,7 +276,7 @@ export default function PatchStudioPage(props) {
                <button
                   onClick={handleSavePatch}
                   disabled={isSaving}
-                  className="flex items-center gap-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg shadow-orange-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className="flex items-center gap-2 bg-[#ffb000] hover:brightness-110 text-black px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                >
                   {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                   Save
@@ -297,10 +297,10 @@ export default function PatchStudioPage(props) {
                <div className="absolute inset-0 pointer-events-none opacity-[0.02]" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
 
                {}
-               <div className="flex flex-col md:flex-row items-center justify-between p-6 pb-4 gap-4 z-10 border-b border-[#27272A] bg-[#0F0F10]/95 backdrop-blur-sm sticky top-0">
+               <div className="flex flex-col md:flex-row items-center justify-between p-6 pb-4 gap-4 z-10 border-b border-[#27272A] bg-[#0F0F10]/95 sticky top-0">
                   <div className="flex flex-col">
                      <h2 className="text-white text-xl font-bold tracking-tight">Show rig: <span className="text-orange-500 font-normal">{showTitle || 'Your show'}</span></h2>
-                     <p className="text-xs text-gray-400 mt-1">
+                     <p className="text-xs text-slate-400 mt-1">
                         {viewMode === 'creative'
                            ? `Creative Mode • ${new Set(filteredFixtures.map(f => f.cue)).size} Groups Defined`
                            : `Technical Mode • ${filteredFixtures.length} Fixtures Patched`}
@@ -311,13 +311,13 @@ export default function PatchStudioPage(props) {
                   <div className="bg-[#18181B] p-1 rounded-lg border border-[#27272A] flex h-9 items-center">
                      <button
                         onClick={() => setViewMode('creative')}
-                        className={`px-3 h-full rounded-md text-xs font-bold transition-all ${viewMode === 'creative' ? 'bg-[#27272A] text-white shadow-sm border border-[#3F3F46]' : 'text-gray-400 hover:text-white'}`}
+                        className={`px-3 h-full rounded-md text-xs font-bold transition-all ${viewMode === 'creative' ? 'bg-[#27272A] text-white shadow-sm border border-[#3F3F46]' : 'text-slate-400 hover:text-white'}`}
                      >
                         Creative View
                      </button>
                      <button
                         onClick={() => setViewMode('technical')}
-                        className={`px-3 h-full rounded-md text-xs font-bold transition-all ${viewMode === 'technical' ? 'bg-[#27272A] text-white shadow-sm border border-[#3F3F46]' : 'text-gray-400 hover:text-white'}`}
+                        className={`px-3 h-full rounded-md text-xs font-bold transition-all ${viewMode === 'technical' ? 'bg-[#27272A] text-white shadow-sm border border-[#3F3F46]' : 'text-slate-400 hover:text-white'}`}
                      >
                         Technical View
                      </button>
@@ -338,10 +338,10 @@ export default function PatchStudioPage(props) {
          </div>
          {FEATURES.patchStage && (
             <StageView open={onStage} onClose={closeStage} title="This patch on stage" subtitle="The 3D stage built with this patch's fixture counts" lookAt={runningLook} rig={rig.stage}>
-               <p className="text-sm text-gray-200">
+               <p className="text-sm text-slate-200">
                   <b>{rig.total}</b> fixtures in <b>{rig.universes}</b> universe{rig.universes === 1 ? '' : 's'}: {rig.counts.heads} moving heads, {rig.counts.lasers} lasers, {rig.counts.strobes} strobes, {rig.counts.blinders} blinders, {rig.counts.bars} LED bars, {rig.counts.hazers} hazers{rig.counts.other ? `, ${rig.counts.other} other` : ''}.
                </p>
-               <p className="mt-1 text-xs text-gray-400">
+               <p className="mt-1 text-xs text-slate-400">
                   The stage is drawn with {rig.stage.beams} moving heads{rig.exact ? '' : ` (it can draw between 12 and 140; this patch has ${rig.counts.heads})`}, placed in its own truss positions by type, not at each fixture&apos;s real position.
                </p>
             </StageView>

@@ -29,11 +29,11 @@ export default function LiveHeader({ status, onOpenSettings }) {
         
         <div className="flex items-center justify-end gap-4 md:gap-8">
           <div className="flex gap-2">
-            <div className="flex items-center justify-center rounded-lg h-9 px-3 bg-slate-100 dark:bg-[#223949] text-slate-600 dark:text-white gap-2 text-xs font-bold uppercase tracking-wider">
+            <div className="flex items-center justify-center rounded-lg h-9 px-3 bg-slate-100 dark:bg-[#223949] text-slate-600 dark:text-white gap-2 text-xs font-bold">
               <Wifi className="w-4 h-4" />
               <span className="hidden sm:inline">Online</span>
             </div>
-            <div className="flex items-center justify-center rounded-lg h-9 px-3 bg-slate-100 dark:bg-[#223949] text-green-500 gap-2 text-xs font-bold uppercase tracking-wider">
+            <div className="flex items-center justify-center rounded-lg h-9 px-3 bg-slate-100 dark:bg-[#223949] text-green-500 gap-2 text-xs font-bold">
               <Battery className="w-4 h-4 fill-current" />
               <span className="hidden sm:inline">100%</span>
             </div>
@@ -43,7 +43,7 @@ export default function LiveHeader({ status, onOpenSettings }) {
               <p className="text-sm font-bold leading-none">Tour Manager</p>
               <p className="text-xs text-slate-500 dark:text-[#90b2cb]">Access Level: Admin</p>
             </div>
-            <div className="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 border-2 border-[#a855f7]" style={{ backgroundImage: 'url("https://github.com/shadcn.png")' }}></div>
+            <div className="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 border-2 border-[#ffb000]" style={{ backgroundImage: 'url("https://github.com/shadcn.png")' }}></div>
           </div>
         </div>
       </header>
@@ -52,13 +52,13 @@ export default function LiveHeader({ status, onOpenSettings }) {
         <div className="flex flex-col md:flex-row justify-between gap-6 items-start md:items-center">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-bold ring-1 ring-inset uppercase tracking-widest ${getStatusStyles()}`}>
+              <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-bold ring-1 ring-inset ${getStatusStyles()}`}>
                 <span className={`w-1.5 h-1.5 rounded-full mr-2 animate-pulse ${getStatusDot()}`}></span>
                 {status === 'Live' ? 'Show Live' : status === 'Paused' ? 'Emergency' : 'Standby'}
               </span>
-              <span className="text-slate-400 dark:text-[#587386] text-sm font-medium uppercase tracking-wide">Doors Open</span>
+              <span className="text-slate-400 dark:text-[#587386] text-sm font-medium tracking-wide">Doors Open</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-black leading-tight tracking-tight uppercase">
+            <h1 className="text-3xl md:text-4xl font-black leading-tight tracking-tight">
               The Weeknd <span className="text-slate-300 dark:text-[#315168]">@</span> SoFi Stadium
             </h1>
             <p className="text-slate-500 dark:text-[#90b2cb] mt-1 text-sm md:text-base font-medium flex items-center gap-1">
@@ -67,7 +67,7 @@ export default function LiveHeader({ status, onOpenSettings }) {
           </div>
           <button 
             onClick={onOpenSettings}
-            className="w-full md:w-auto flex items-center justify-center gap-2 rounded-lg bg-slate-100 dark:bg-[#223949] hover:bg-slate-200 dark:hover:bg-[#2c4759] transition-colors text-slate-900 dark:text-white px-5 py-3 text-sm font-bold uppercase tracking-wider"
+            className="w-full md:w-auto flex items-center justify-center gap-2 rounded-lg bg-slate-100 dark:bg-[#223949] hover:bg-slate-200 dark:hover:bg-[#2c4759] transition-colors text-slate-900 dark:text-white px-5 py-3 text-sm font-bold"
           >
             <Settings className="w-4 h-4" />
             Show Settings

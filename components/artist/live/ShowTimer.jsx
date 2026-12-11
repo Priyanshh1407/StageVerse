@@ -10,7 +10,7 @@ export default function ShowTimer({ time, status }) {
       <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 transition-colors duration-500 ${status === 'Paused' ? 'bg-red-500/10' : 'bg-[#ff6a00]/10'}`}></div>
       
       <div className="relative z-10 flex flex-col items-center justify-center">
-        <p className={`text-xs font-bold uppercase tracking-[0.2em] mb-4 transition-colors ${labelColor}`}>
+        <p className={`text-xs font-bold mb-4 transition-colors ${labelColor}`}>
             {status === 'Paused' ? 'Timer Paused' : label}
         </p>
         
@@ -20,7 +20,7 @@ export default function ShowTimer({ time, status }) {
             <span className="text-5xl md:text-8xl font-bold text-white leading-none tracking-tighter">
                 {time?.hours || "00"}
             </span>
-            <span className="text-xs text-[#90b2cb] uppercase mt-2 font-bold tracking-wider">Hours</span>
+            <span className="text-xs text-[#90b2cb] mt-2 font-bold">Hours</span>
           </div>
 
           <span className="text-3xl md:text-6xl text-[#315168] font-light mb-6 md:mb-8">:</span>
@@ -30,7 +30,7 @@ export default function ShowTimer({ time, status }) {
             <span className="text-5xl md:text-8xl font-bold text-white leading-none tracking-tighter">
                 {time?.minutes || "00"}
             </span>
-            <span className="text-xs text-[#90b2cb] uppercase mt-2 font-bold tracking-wider">Minutes</span>
+            <span className="text-xs text-[#90b2cb] mt-2 font-bold">Minutes</span>
           </div>
 
           <span className="text-3xl md:text-6xl text-[#315168] font-light mb-6 md:mb-8">:</span>
@@ -40,7 +40,7 @@ export default function ShowTimer({ time, status }) {
             <span className={`text-5xl md:text-8xl font-bold leading-none tracking-tighter transition-colors ${secondsColor}`}>
                 {time?.seconds || "00"}
             </span>
-            <span className="text-xs text-[#90b2cb] uppercase mt-2 font-bold tracking-wider">Seconds</span>
+            <span className="text-xs text-[#90b2cb] mt-2 font-bold">Seconds</span>
           </div>
         </div>
       </div>

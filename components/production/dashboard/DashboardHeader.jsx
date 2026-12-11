@@ -11,8 +11,8 @@ export default function DashboardHeader({ user, stats }) {
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2">
             Welcome back, {user.name.split(' ')[0]}.
           </h1>
-          <div className="flex items-center gap-2 text-gray-400">
-            <HardHat className="w-5 h-5 text-gray-400" />
+          <div className="flex items-center gap-2 text-slate-400">
+            <HardHat className="w-5 h-5 text-slate-400" />
             <p className="text-base font-normal">
               Currently Working On: <span className="text-orange-500 font-bold">{user.currentProject}</span>
             </p>
@@ -55,7 +55,7 @@ function StatCard({ icon: Icon, label, value, color, bg }) {
         <Icon className="w-5 h-5" />
       </div>
       <div>
-        <p className="text-xs font-medium text-gray-400 uppercase tracking-wider">{label}</p>
+        <p className="text-xs font-medium text-slate-400">{label}</p>
         <p className="text-2xl font-bold text-white">{value}</p>
       </div>
     </div>

@@ -61,7 +61,8 @@ function siteLookFor(control, key, state, shown) {
 // the gate, looking across them at the venue, and sweeps down over them into the first shot. It waits there while the loading
 // screen is up, and is skipped with "reduce motion", a shared link to a song, or a page already scrolled.
 // (from out over the grounds to one side, high enough to see them, low enough to keep the sky and the horizon in view)
-const INTRO = { seconds: 6.5, from: [-130, 80, 430], fromTarget: [0, 10, 0], over: [-50, 40, 170] };
+// (behind all three stages on the grounds and centred on them, so the whole festival is in the first frame)
+const INTRO = { seconds: 6.5, from: [-60, 125, 620], fromTarget: [-75, 0, 230], over: [-50, 45, 190] };
 const smootherIntro = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * k * (k * (k * 6 - 15) + 10); };
 const lerp3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 
@@ -71,16 +72,36 @@ function skipIntro() {
     return new URLSearchParams(window.location.search).has('song');
 }
 
+// the opening shot over: the page shows its welcome (control.onIntroDone, set by ShowSection), once
+function endIntro(control, intro) {
+    intro.done = true;
+    control.introLit = 0;
+    if (!intro.told) { intro.told = true; control.onIntroDone?.(); }
+}
+
+// (the stages on the grounds lit during the opening shot: their idle show at this level, so the festival shows from
+// the sky, dimming to their usual standby as the camera comes down to the gate)
+const INTRO_LIT = { artist: 0.75, fan: 0.75, organizer: 0.45 };
+
+/** No opening shot (no 3D: the picture instead): over before it starts, the welcome at once. */
+function noIntro(control) {
+    endIntro(control, (control.intro ??= { t: 0, done: true }));
+}
+
 /** The opening shot's camera this frame ({ pos, target }), or null once it is over (or skipped). */
 function introFrame(control, shot, delta) {
     const intro = (control.intro ??= { t: 0, done: skipIntro() });
-    if (intro.done) return null;
+    if (intro.done) { if (!intro.told) endIntro(control, intro); return null; }
     // (the visitor got there first: scrolled, or started a song)
-    if (control.mode !== 'scroll' || (control.progress ?? 0) > 0.01) { intro.done = true; return null; }
+    if (control.mode !== 'scroll' || (control.progress ?? 0) > 0.01) { endIntro(control, intro); return null; }
     // (held at the start while the loading screen is up)
     if (getReady().ready) intro.t += Math.min(delta, 0.05);
     const k = smootherIntro(intro.t / INTRO.seconds);
-    if (k >= 1) { intro.done = true; return null; }
+    if (k >= 1) { endIntro(control, intro); return null; }
+    // the other stages lit, fading out over the last quarter of the way down
+    const lit = 1 - smootherIntro((k - 0.7) / 0.3);
+    control.introLit = lit;
+    control.levels = { ...control.levels, ...Object.fromEntries(Object.entries(INTRO_LIT).map(([key, v]) => [key, Math.max(control.levels[key] ?? 0, v * lit)])) };
     // (a curve through the point over the grounds; the eyes come from the grounds down onto the stage)
     const pos = lerp3(lerp3(INTRO.from, INTRO.over, k), lerp3(INTRO.over, shot.pos, k), k);
     const target = lerp3(INTRO.fromTarget, shot.target, smootherIntro(k * 1.3));
@@ -334,15 +355,19 @@ export default function ShowStage({ control, look, visible, counts, events, scre
     useEffect(() => {
         if (tier === null) return;
         markReady('tier');
-        if (tier === 0) markReady('stage', 'fixtures', 'effects');
-    }, [tier]);
+        if (tier === 0) {
+            markReady('stage', 'fixtures', 'effects');
+            // (no 3D, no opening shot: the welcome shows at once)
+            if (control.current) noIntro(control.current);
+        }
+    }, [tier, control]);
 
     if (tier === null) return null; // deciding (a few hundred ms); the HTML headline is already up
     if (tier === 0) {
         return (
             <div className="absolute inset-0">
                 <div className="absolute inset-0 bg-cover bg-center opacity-80" style={{ backgroundImage: `url("${hero.src}")` }} />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80" />
+                <div className="absolute inset-0 bg-black/60" />
                 {!reducedMotion && <div className="absolute inset-0 pointer-events-none"><Stage2D control={control} counts={counts} /></div>}
             </div>
         );

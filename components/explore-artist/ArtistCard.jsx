@@ -7,19 +7,19 @@ export default function ArtistCard({ artist }) {
   return (
     <Link
       href={`/artist/${artist.id}`}
-      className="group relative bg-[#18181B] rounded-2xl overflow-hidden shadow-lg border border-gray-800 hover:border-[#a855f7]/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,194,255,0.15)] hover:-translate-y-1 block"
+      className="group relative bg-[#18181B] rounded-lg overflow-hidden shadow-lg border border-slate-800 hover:border-[#ffb000]/50 transition-all duration-300 hover:-translate-y-1 block"
     >
       {}
       <div className="relative h-64 overflow-hidden">
         <img
           src={artist.image}
           alt={artist.name}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          className="w-full h-full object-cover transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-black/20 to-transparent opacity-90 group-hover:opacity-80 transition-opacity"></div>
 
         {}
-        <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-white border border-white/10">
+        <div className="absolute top-4 right-4 bg-black/90 px-3 py-1 rounded-full text-xs font-semibold text-white border border-white/10">
           {artist.genre}
         </div>
       </div>
@@ -30,19 +30,19 @@ export default function ArtistCard({ artist }) {
           {artist.name}
         </h3>
 
-        <p className="text-gray-400 text-sm mb-4 flex items-center gap-2">
+        <p className="text-slate-400 text-sm mb-4 flex items-center gap-2">
           <MapPin className="w-3 h-3 text-[#ffb000]" />
           {artist.location}
         </p>
 
         {}
-        <div className="flex items-center justify-between border-t border-gray-800 pt-4 mt-2">
+        <div className="flex items-center justify-between border-t border-slate-800 pt-4 mt-2">
           <div className="flex flex-col">
-            <span className="text-xs text-gray-400 uppercase font-semibold">Upcoming</span>
+            <span className="text-xs text-slate-400 font-semibold">Upcoming</span>
             <span className="text-sm font-bold text-white">{artist.upcomingEvents} Events</span>
           </div>
 
-          <div className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-white hover:bg-none flex items-center gap-2 group/btn">
+          <div className="bg-[#ffb000] text-black px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-white hover:bg-none flex items-center gap-2 group/btn">
             View Profile
           </div>
         </div>

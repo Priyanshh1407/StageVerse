@@ -37,9 +37,9 @@ export default function CrewMessagesModal({ isOpen, onClose, onCount }) {
 
     if (!isOpen) return null;
     return (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={onClose}>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4" onClick={onClose}>
             <div role="dialog" aria-modal="true" aria-labelledby="crew-messages-title" onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#1e2e38] text-white shadow-2xl">
+                className="w-full max-w-md overflow-hidden rounded-lg border border-white/10 bg-[#1e2e38] text-white shadow-2xl">
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                     <h2 id="crew-messages-title" className="text-lg font-bold">Messages from the crew</h2>
                     <button type="button" onClick={onClose} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-lg text-slate-300 hover:bg-white/10"><X className="h-5 w-5" aria-hidden /></button>

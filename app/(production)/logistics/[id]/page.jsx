@@ -269,15 +269,15 @@ export default function LogisticsPage(props) {
                         <div className="flex justify-between items-start mb-8 border-b pb-4">
                             <div>
                                 <h1 className="text-3xl font-bold mb-2">Logistics Report</h1>
-                                <h2 className="text-xl text-gray-400">{showData.showName}</h2>
-                                <p className="text-gray-400">{showData.venue}</p>
+                                <h2 className="text-xl text-slate-400">{showData.showName}</h2>
+                                <p className="text-slate-400">{showData.venue}</p>
                             </div>
                             <div className="text-right no-print" data-html2canvas-ignore="true">
                                 <button onClick={handleDownloadPDF} className="bg-green-600 text-white px-4 py-2 rounded mr-2 font-bold hover:bg-green-700 inline-flex items-center gap-2">
                                     <Download className="w-4 h-4" /> Download PDF
                                 </button>
-                                <button onClick={() => window.print()} className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black px-4 py-2 rounded mr-2 font-bold hover:brightness-110">Print</button>
-                                <button onClick={() => setIsReportOpen(false)} className="bg-gray-200 text-gray-800 px-4 py-2 rounded font-bold hover:bg-gray-300">Close</button>
+                                <button onClick={() => window.print()} className="bg-[#ffb000] text-black px-4 py-2 rounded mr-2 font-bold hover:brightness-110">Print</button>
+                                <button onClick={() => setIsReportOpen(false)} className="bg-slate-200 text-slate-800 px-4 py-2 rounded font-bold hover:bg-slate-300">Close</button>
                             </div>
                         </div>
 
@@ -285,8 +285,8 @@ export default function LogisticsPage(props) {
                             <h3 className="font-bold border-b mb-4 pb-2">Task Summary</h3>
                             <div className="grid grid-cols-4 gap-4">
                                 {showData.kanban.map(col => (
-                                    <div key={col.id} className="p-4 bg-gray-50 border rounded-lg">
-                                        <div className="font-bold text-gray-700">{col.title}</div>
+                                    <div key={col.id} className="p-4 bg-slate-50 border rounded-lg">
+                                        <div className="font-bold text-slate-700">{col.title}</div>
                                         <div className="text-2xl font-bold">{col.cards.length}</div>
                                     </div>
                                 ))}
@@ -295,7 +295,7 @@ export default function LogisticsPage(props) {
 
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="bg-gray-50 border-b">
+                                <tr className="bg-slate-50 border-b">
                                     <th className="p-3">Task</th>
                                     <th className="p-3">Status</th>
                                     <th className="p-3">Tag</th>
@@ -329,29 +329,29 @@ export default function LogisticsPage(props) {
                     <div className="flex flex-col gap-0 border-b border-[#27272A] bg-[#0F0F10] z-10 shadow-sm">
                         <div className="px-6 py-5 flex flex-wrap justify-between items-end gap-4">
                             <div className="flex min-w-72 flex-col gap-2">
-                                <div className="flex items-center gap-2 text-orange-500 text-sm font-bold uppercase tracking-wider">
+                                <div className="flex items-center gap-2 text-orange-500 text-sm font-bold">
                                     <MapPin className="w-4 h-4" />
                                     {showData.venue}
                                 </div>
                                 <h1 className="text-white text-4xl font-bold leading-tight tracking-tight">Logistics: {showData.showName}</h1>
-                                <p className="text-gray-400 text-base font-normal leading-normal">Production Phase: <span className="text-white font-medium">{showData.phase}</span></p>
+                                <p className="text-slate-400 text-base font-normal leading-normal">Production Phase: <span className="text-white font-medium">{showData.phase}</span></p>
                             </div>
                             <div className="flex items-center gap-3">
                                 <button
                                     onClick={handleReport}
-                                    className="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#27272A] hover:bg-[#3F3F46] text-white gap-2 text-xs font-bold uppercase leading-normal tracking-wide transition-all border border-[#3F3F46]">
+                                    className="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#27272A] hover:bg-[#3F3F46] text-white gap-2 text-xs font-bold leading-normal tracking-wide transition-all border border-[#3F3F46]">
                                     <FileText className="w-4 h-4" />
                                     <span>Report</span>
                                 </button>
                                 <button
                                     onClick={handleExport}
-                                    className="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black gap-2 text-xs font-bold uppercase leading-normal tracking-wide shadow-lg shadow-orange-500/20 transition-all">
+                                    className="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#ffb000] hover:brightness-110 text-black gap-2 text-xs font-bold leading-normal tracking-wide shadow-lg transition-all">
                                     <Download className="w-4 h-4" />
                                     <span>Export</span>
                                 </button>
                                 <button
                                     onClick={handleCreateTask}
-                                    className="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-green-600 hover:bg-green-500 text-white gap-2 text-xs font-bold uppercase leading-normal tracking-wide shadow-lg shadow-green-500/20 transition-all">
+                                    className="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-green-600 hover:bg-green-500 text-white gap-2 text-xs font-bold leading-normal tracking-wide shadow-lg transition-all">
                                     <Plus className="w-4 h-4" />
                                     <span>New Task</span>
                                 </button>
@@ -362,11 +362,11 @@ export default function LogisticsPage(props) {
                         <div className="px-6 pb-4 pt-2 flex flex-col xl:flex-row gap-4 justify-between items-start xl:items-center">
                             <div className="flex flex-1 w-full max-w-xl items-center gap-4">
                                 <div className="relative flex-1">
-                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                                         <Search className="w-4 h-4" />
                                     </div>
                                     <input
-                                        className="block w-full rounded-lg border-none bg-[#18181B] py-2.5 pl-10 pr-3 text-sm placeholder:text-gray-600 focus:ring-1 focus:ring-purple-500 text-white"
+                                        className="block w-full rounded-lg border-none bg-[#18181B] py-2.5 pl-10 pr-3 text-sm placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500 text-white"
                                         placeholder="Search tasks..."
                                         type="text"
                                         value={searchQuery}
@@ -375,13 +375,13 @@ export default function LogisticsPage(props) {
                                 <div className="flex bg-[#18181B] rounded-lg p-1 border border-[#27272A] hidden md:flex">
                                     <button
                                         onClick={() => setViewMode('kanban')}
-                                        className={`p-1.5 rounded transition-colors ${viewMode === 'kanban' ? 'bg-[#27272A] text-white border border-[#3F3F46]' : 'text-gray-400 hover:text-white'}`}
+                                        className={`p-1.5 rounded transition-colors ${viewMode === 'kanban' ? 'bg-[#27272A] text-white border border-[#3F3F46]' : 'text-slate-400 hover:text-white'}`}
                                     >
                                         <Layout className="w-4 h-4" />
                                     </button>
                                     <button
                                         onClick={() => setViewMode('table')}
-                                        className={`p-1.5 rounded transition-colors ${viewMode === 'table' ? 'bg-[#27272A] text-white border border-[#3F3F46]' : 'text-gray-400 hover:text-white'}`}
+                                        className={`p-1.5 rounded transition-colors ${viewMode === 'table' ? 'bg-[#27272A] text-white border border-[#3F3F46]' : 'text-slate-400 hover:text-white'}`}
                                     >
                                         <Table className="w-4 h-4" />
                                     </button>
@@ -419,7 +419,7 @@ export default function LogisticsPage(props) {
                         <div className="flex-1 overflow-auto p-6">
                             <div className="max-w-6xl mx-auto bg-[#18181B] rounded-xl border border-[#27272A]">
                                 <table className="w-full text-left">
-                                    <thead className="bg-[#121214] border-b border-[#27272A] text-xs uppercase text-gray-400">
+                                    <thead className="bg-[#121214] border-b border-[#27272A] text-xs text-slate-400">
                                         <tr>
                                             <th className="p-4">Title</th>
                                             <th className="p-4">Status</th>
@@ -464,23 +464,23 @@ function TaskTableRow({ task, onEdit, onDelete }) {
     return (
         <tr className="hover:bg-[#222] group">
             <td className="p-4 font-medium text-white">{task.title}</td>
-            <td className="p-4 text-gray-400">{task.status || task.columnId}</td>
+            <td className="p-4 text-slate-400">{task.status || task.columnId}</td>
             <td className="p-4">
-                <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${task.tagColor}`}>{task.tag}</span>
+                <span className={`px-2 py-0.5 rounded text-xs font-bold ${task.tagColor}`}>{task.tag}</span>
             </td>
-            <td className="p-4 text-gray-400">{task.urgent ? 'Urgent' : 'Normal'}</td>
-            <td className="p-4 text-gray-400">{task.date}</td>
+            <td className="p-4 text-slate-400">{task.urgent ? 'Urgent' : 'Normal'}</td>
+            <td className="p-4 text-slate-400">{task.date}</td>
             <td className="p-4 text-right">
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
                     <button
                         onClick={(e) => { e.stopPropagation(); onEdit(); }}
-                        className="p-1.5 rounded hover:bg-[#3F3F46] text-gray-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center"
+                        className="p-1.5 rounded hover:bg-[#3F3F46] text-slate-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center"
                      aria-label="Edit" title="Edit">
                         <Pencil className="w-4 h-4" />
                     </button>
                     <button
                         onClick={(e) => { e.stopPropagation(); onDelete(); }}
-                        className="p-1.5 rounded hover:bg-[#3F3F46] text-gray-400 hover:text-red-400 min-h-11 min-w-11 inline-grid place-items-center"
+                        className="p-1.5 rounded hover:bg-[#3F3F46] text-slate-400 hover:text-red-400 min-h-11 min-w-11 inline-grid place-items-center"
                      aria-label="Delete" title="Delete">
                         <Trash2 className="w-4 h-4" />
                     </button>
@@ -495,10 +495,10 @@ function FilterButton({ label, active, color, onClick }) {
         <button
             onClick={onClick}
             className={`flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg border px-3 transition-colors ${active
-                ? 'bg-[#18181B] border-purple-500/50 text-orange-400'
-                : 'bg-[#18181B] border-[#27272A] hover:border-[#3F3F46] ' + (color || 'text-gray-400')
+                ? 'bg-[#18181B] border-amber-500/50 text-orange-400'
+                : 'bg-[#18181B] border-[#27272A] hover:border-[#3F3F46] ' + (color || 'text-slate-400')
                 }`}>
-            <span className="text-xs font-medium uppercase tracking-wide">{label}</span>
+            <span className="text-xs font-medium tracking-wide">{label}</span>
         </button>
     )
 }

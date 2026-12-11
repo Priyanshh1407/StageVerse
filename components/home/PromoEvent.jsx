@@ -7,7 +7,7 @@ export default function PromoSection() {
   return (
     <section className="py-16 relative">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-        <div className="flex flex-col lg:flex-row gap-12 items-center bg-[#141414] rounded-3xl p-8 lg:p-12 border border-white/5">
+        <div className="flex flex-col lg:flex-row gap-12 items-center bg-[#141414] rounded-lg p-8 lg:p-12 border border-white/5">
           
           {}
           <div className="lg:w-1/2 w-full">
@@ -17,14 +17,14 @@ export default function PromoSection() {
 
           {}
           <div className="lg:w-1/2 w-full space-y-6">
-            <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
-              Manage Your Event. <br/>
-              <span className="text-[#ffb000]">Seamlessly.</span>
+            <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight">
+              Run your event <br/>
+              <span className="text-[#ffb000]">from one timeline.</span>
             </h2>
             
             <div className="flex items-start gap-3 text-slate-300">
               <Sparkles className="w-6 h-6 text-[#ffb000] mt-1 shrink-0" />
-              <p className="text-lg">Use our AI powered assistant to write compelling event descriptions in seconds and automate your workflows.</p>
+              <p className="text-lg">Draft the event description, then edit it yourself before it goes live.</p>
             </div>
             
             <div className="flex items-start gap-3 text-slate-300">
@@ -33,7 +33,7 @@ export default function PromoSection() {
             </div>
             
             <div className="pt-4">
-              <Link href="/signup?role=organizer" className="inline-block px-8 py-3 rounded-lg border border-[#a855f7]/50 text-[#ffb000] font-bold hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] hover:text-black transition-all uppercase tracking-wide">
+              <Link href="/signup?role=organizer" className="inline-block px-8 py-3 rounded-lg border border-[#ffb000]/50 text-[#ffb000] font-bold hover:text-black transition-all tracking-wide">
                 Start as an organizer
               </Link>
             </div>

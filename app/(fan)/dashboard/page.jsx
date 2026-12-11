@@ -109,11 +109,11 @@ export default function FanDashboard() {
           >
 
             {}
-            <motion.section variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between bg-white dark:bg-[#1a2632] p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 relative overflow-hidden group">
+            <motion.section variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between bg-white dark:bg-[#1a2632] p-6 md:p-8 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700/50 relative overflow-hidden group">
               <div className="absolute -left-20 -top-20 w-64 h-64 bg-[#ff6a00]/10 rounded-full blur-[80px] group-hover:bg-[#ff6a00]/20 transition-all duration-700"></div>
               <div className="flex items-center gap-6 relative z-10">
                 <div className="relative">
-                  <div className="relative h-24 w-24 md:h-32 md:w-32 rounded-full border-4 border-white dark:border-[#1a2632] shadow-xl overflow-hidden bg-gray-700">
+                  <div className="relative h-24 w-24 md:h-32 md:w-32 rounded-full border-4 border-white dark:border-[#1a2632] shadow-xl overflow-hidden bg-slate-700">
                     <AvatarFill src={data.user.avatar} name={data.user.name} size="text-3xl md:text-4xl" />
                   </div>
                   <div className="absolute bottom-1 right-1 bg-green-500 h-4 w-4 border-2 border-white dark:border-[#1a2632] rounded-full"></div>
@@ -146,7 +146,7 @@ export default function FanDashboard() {
                   )}
 
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-[#ff6a00]/10 text-[#ff6a00] border border-[#a855f7]/20">LEVEL {data.user.level} FAN</span>
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-[#ff6a00]/10 text-[#ff6a00] border border-[#ffb000]/20">LEVEL {data.user.level} FAN</span>
                     <span className="text-xs text-slate-400">Member since {data.user.memberSince}</span>
                   </div>
                 </div>
@@ -165,22 +165,22 @@ export default function FanDashboard() {
 
               {}
               {activeEvent ? (
-                <div className="flex flex-col gap-1 rounded-xl p-6 bg-gradient-to-br from-[#101b22] to-[#1a2632] border border-[#a855f7]/30 shadow-lg relative overflow-hidden group cursor-pointer" onClick={() => setIsPredictorOpen(true)}>
+                <div className="flex flex-col gap-1 rounded-xl p-6 bg-[#101b22] border border-[#ffb000]/30 shadow-lg relative overflow-hidden group cursor-pointer" onClick={() => setIsPredictorOpen(true)}>
                   <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                     <ListMusic className="w-24 h-24 text-[#ff6a00]" />
                   </div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="px-2 py-1 rounded bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-xs font-bold uppercase tracking-wider animate-pulse">Live Challenge</span>
+                      <span className="px-2 py-1 rounded bg-[#ffb000] text-black text-xs font-bold">Live Challenge</span>
                     </div>
-                    <p className="text-slate-400 text-sm font-medium uppercase tracking-wider">Predict Setlist</p>
+                    <p className="text-slate-400 text-sm font-medium">Predict Setlist</p>
                     <h3 className="text-white text-2xl font-bold leading-tight mt-1 truncate">{activeEvent.artist}</h3>
                     <p className="text-slate-400 text-xs mt-1 truncate">Next: {activeEvent.venue}</p>
 
                     <div className="mt-4 flex gap-2">
                       <button
                         onClick={(e) => { e.stopPropagation(); setIsPredictorOpen(true); }}
-                        className="px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black text-xs font-bold rounded-lg transition-colors shadow-lg shadow-[#ff6a00]/20"
+                        className="px-4 py-2 bg-[#ffb000] hover:brightness-110 text-black text-xs font-bold rounded-lg transition-colors shadow-lg"
                       >
                         {activeEventPrediction ? (activeEventPrediction.status === 'graded' ? 'View Results' : 'Edit Prediction') : 'Play'}
                       </button>
@@ -189,7 +189,7 @@ export default function FanDashboard() {
                 </div>
               ) : (
                 <div className="flex flex-col gap-1 rounded-xl p-6 bg-[#1a2632] border border-slate-800 shadow-sm relative overflow-hidden opacity-75">
-                  <p className="text-slate-400 text-sm font-medium uppercase tracking-wider">Predict Setlist</p>
+                  <p className="text-slate-400 text-sm font-medium">Predict Setlist</p>
                   <h3 className="text-slate-200 text-xl font-bold leading-tight mt-1">No Upcoming Shows</h3>
                   <p className="text-slate-400 text-xs mt-1">Buy a ticket to play!</p>
                 </div>
@@ -197,7 +197,7 @@ export default function FanDashboard() {
 
               {}
               <div className="flex flex-col gap-1 rounded-xl p-6 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
-                <p className="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider relative z-10">Top Friends</p>
+                <p className="text-slate-500 dark:text-slate-400 text-sm font-medium relative z-10">Top Friends</p>
                 <div className="flex items-center justify-between gap-4 mt-2">
                   <div className="flex items-center -space-x-3">
                     {data.topFriends.slice(0, 3).map((friend, i) => (
@@ -211,7 +211,7 @@ export default function FanDashboard() {
                   </div>
                   <div className="flex flex-col items-end">
                     <span className="text-[#ff6a00] font-bold text-2xl">{data.topFriends.length}</span>
-                    <span className="text-xs text-slate-400 uppercase tracking-wide">Following</span>
+                    <span className="text-xs text-slate-400 tracking-wide">Following</span>
                   </div>
                 </div>
                 <div className="mt-4 p-2 bg-slate-100 dark:bg-[#151f28] rounded-lg border border-slate-200 dark:border-slate-700/50">
@@ -262,8 +262,8 @@ export default function FanDashboard() {
             {}
             <motion.section variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col gap-6 pt-4">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-                <div><h3 className="text-2xl font-bold tracking-tight uppercase flex items-center gap-2"><ImageIcon className="w-6 h-6 text-[#ff6a00]" />Memory Vault</h3><p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Your curated collection of moments.</p></div>
-                <button onClick={() => setIsUploadModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black rounded-lg text-sm font-bold transition-colors"><Plus className="w-4 h-4" />Upload Media</button>
+                <div><h3 className="text-2xl font-bold tracking-tight flex items-center gap-2"><ImageIcon className="w-6 h-6 text-[#ff6a00]" />Memory Vault</h3><p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Your curated collection of moments.</p></div>
+                <button onClick={() => setIsUploadModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black rounded-lg text-sm font-bold transition-colors"><Plus className="w-4 h-4" />Upload Media</button>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
                 {data.memories.length > 0 ? data.memories.slice(0, 5).map((memory, memoryIndex) => {
@@ -274,7 +274,7 @@ export default function FanDashboard() {
                       return (
                         <video
                           src={safeImage}
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500"
                           autoPlay muted loop playsInline
                         />
                       );
@@ -284,7 +284,7 @@ export default function FanDashboard() {
                         src={safeImage}
                         alt={memory.title}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="object-cover transition-transform duration-500"
                       />
                     );
                   };
@@ -303,7 +303,7 @@ export default function FanDashboard() {
 
                   if (memory.type === "ticket") {
                     return (
-                      <div key={memory.id} onClick={() => setOpenMemory(memoryIndex)} className="group relative rounded-xl overflow-hidden cursor-pointer bg-[#223949] flex flex-col items-center justify-center p-4 border border-slate-700 border-dashed hover:border-[#a855f7] transition-colors">
+                      <div key={memory.id} onClick={() => setOpenMemory(memoryIndex)} className="group relative rounded-xl overflow-hidden cursor-pointer bg-[#223949] flex flex-col items-center justify-center p-4 border border-slate-700 border-dashed hover:border-[#ffb000] transition-colors">
                         <TicketStub className="text-slate-400 w-10 h-10 mb-2 group-hover:text-[#ff6a00] transition-colors" />
                         <p className="text-slate-300 text-center text-sm font-mono uppercase">TICKET STUB</p>
                         <p className="text-white font-bold text-center mt-1">{memory.title}</p>
@@ -367,7 +367,7 @@ export default function FanDashboard() {
 
       {isPredictorOpen && activeEvent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsPredictorOpen(false)} />
+          <div className="absolute inset-0 bg-black/90" onClick={() => setIsPredictorOpen(false)} />
           <div className="relative z-10 w-full max-w-5xl">
             <PredictionModal
               initialEventId={activeEvent._id}
@@ -392,9 +392,9 @@ function StatCard({ icon: Icon, label, value, valueColor, subtext, progress, ext
   return (
     <div className="flex flex-col gap-1 rounded-xl p-6 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
       <div className="absolute top-0 right-0 p-4 opacity-5"><Icon className="w-24 h-24" /></div>
-      <p className="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider relative z-10">{label}</p>
+      <p className="text-slate-500 dark:text-slate-400 text-sm font-medium relative z-10">{label}</p>
       <p className={`text-slate-900 dark:text-white text-4xl font-bold leading-tight relative z-10 ${valueColor || ''}`}>{value}</p>
-      {progress !== undefined && <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full mt-4 relative z-10 overflow-hidden"><div className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] h-full rounded-full" style={{ width: `${progress}%` }}></div></div>}
+      {progress !== undefined && <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full mt-4 relative z-10 overflow-hidden"><div className="bg-[#ffb000] h-full rounded-full" style={{ width: `${progress}%` }}></div></div>}
       {subtext && <p className="text-xs text-slate-400 mt-2">{subtext}</p>}
       {extra}
     </div>

@@ -112,7 +112,7 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
                 </div>
                 <div className="text-left">
                   <h2 className="text-white text-sm font-bold leading-tight">{event.artist}</h2>
-                  <p className="text-[#90b2cb] text-xs uppercase tracking-wide flex items-center gap-1">
+                  <p className="text-[#90b2cb] text-xs tracking-wide flex items-center gap-1">
                     <Ticket className="w-3 h-3" /> {event.venue}
                   </p>
                 </div>
@@ -122,8 +122,8 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
 
             {}
             {isDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-72 bg-[#182934]/95 backdrop-blur-xl border border-[#315168] rounded-xl shadow-2xl overflow-hidden py-2 animate-in fade-in zoom-in-95">
-                <p className="px-4 py-2 text-xs uppercase font-bold text-[#5a7c96] tracking-wider">Select Event to Predict</p>
+              <div className="absolute top-full left-0 mt-2 w-72 bg-[#182934]/95 border border-[#315168] rounded-xl shadow-2xl overflow-hidden py-2 animate-in fade-in zoom-in-95">
+                <p className="px-4 py-2 text-xs font-bold text-[#5a7c96]">Select Event to Predict</p>
                 <div className="max-h-64 overflow-y-auto custom-scrollbar">
                   {events.map((item) => (
                     <button
@@ -132,7 +132,7 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
                         setSelectedEventId(item.event._id);
                         setIsDropdownOpen(false);
                       }}
-                      className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#223949] transition-colors ${selectedEventId === item.event._id ? 'bg-[#ff6a00]/10 border-l-2 border-[#a855f7]' : 'border-l-2 border-transparent'}`}
+                      className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#223949] transition-colors ${selectedEventId === item.event._id ? 'bg-[#ff6a00]/10 border-l-2 border-[#ffb000]' : 'border-l-2 border-transparent'}`}
                     >
                       <div className="relative w-8 h-8 rounded overflow-hidden bg-black shrink-0">
                         <Image src={item.event.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745"} alt={item.event.artist} fill className="object-cover" />
@@ -161,14 +161,14 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
       {}
       {isGraded && !showScorecard ? (
         <div className="flex-1 flex flex-col items-center justify-center text-center p-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#1a2f3d] to-[#101b23]">
-          <div className="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mb-6 animate-pulse">
+          <div className="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mb-6">
             <CheckCircle2 className="w-10 h-10 text-green-500" />
           </div>
           <h2 className="text-3xl font-bold text-white mb-2">Results are In!</h2>
           <p className="text-[#90b2cb] max-w-md mx-auto mb-8">The artist has declared the official setlist for {event.venue}. Check your scorecard to see how many points you scored.</p>
           <button
             onClick={() => setShowScorecard(true)}
-            className="px-8 py-4 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold rounded-xl shadow-xl shadow-[#ff6a00]/20 transition-transform hover:scale-105 active:scale-95"
+            className="px-8 py-4 bg-[#ffb000] hover:brightness-110 text-black font-bold rounded-xl shadow-xl transition-transform active:scale-95"
           >
             View Scorecard
           </button>
@@ -187,7 +187,7 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
                   placeholder="Search songs..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-[#182934] border border-[#315168] rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder-[#90b2cb] focus:outline-none focus:border-[#a855f7]" aria-label="Search songs" />
+                  className="w-full bg-[#182934] border border-[#315168] rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder-[#90b2cb] focus:outline-none focus:border-[#ffb000]" aria-label="Search songs" />
               </div>
             </div>
 
@@ -204,7 +204,7 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
                       <p className="text-white text-sm font-medium truncate">{song.title}</p>
                       <p className="text-[#90b2cb] text-xs truncate">{song.album || "Single"}</p>
                     </div>
-                    <div className="bg-[#223949] p-1.5 rounded-full text-[#ff6a00] group-hover:bg-gradient-to-r group-hover:from-[#ffb000] group-hover:via-[#ff6a00] group-hover:to-[#ff3d7a] group-hover:text-white transition-colors shrink-0">
+                    <div className="bg-[#223949] p-1.5 rounded-full text-[#ff6a00] group-hover:bg-[#ffb000] group-hover:text-white transition-colors shrink-0">
                       <Plus className="w-4 h-4" />
                     </div>
                   </button>
@@ -228,7 +228,7 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
                 <div className="space-y-2">
                   {prediction.map((song, index) => (
                     <div key={song.id} className="flex items-center gap-3 bg-[#182934] p-3 rounded-lg border border-[#315168] group transition-all">
-                      <div className="flex-none w-8 h-8 rounded-full bg-[#ff6a00]/10 text-[#ff6a00] flex items-center justify-center text-sm font-bold border border-[#a855f7]/20">
+                      <div className="flex-none w-8 h-8 rounded-full bg-[#ff6a00]/10 text-[#ff6a00] flex items-center justify-center text-sm font-bold border border-[#ffb000]/20">
                         {index + 1}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -278,7 +278,7 @@ export default function SetListPredictor({ initialEventId, events = [] }) {
               <button
                 onClick={handleSave}
                 disabled={prediction.length === 0 || isSubmitting || isGraded}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed text-black rounded-lg font-bold shadow-lg shadow-[#ff6a00]/20 transition-all active:scale-95 min-h-11 min-w-11"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-[#ffb000] hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed text-black rounded-lg font-bold shadow-lg transition-all active:scale-95 min-h-11 min-w-11"
                aria-label="Save" title="Save">
                 <Save className="w-4 h-4" />
                 {isSubmitting ? "Saving..." : (isGraded ? "Prediction Locked" : "Lock In Prediction")}

@@ -10,7 +10,7 @@ export default function VenueInfo() {
       <div className="absolute inset-0 bg-gradient-to-t from-[#15232d] via-transparent to-transparent"></div>
       
       <div className="absolute bottom-0 left-0 p-4 w-full">
-        <p className="text-xs text-[#90b2cb] font-bold uppercase tracking-wider mb-1">Venue Connection</p>
+        <p className="text-xs text-[#90b2cb] font-bold mb-1">Venue Connection</p>
         <div className="flex justify-between items-end">
           <p className="text-white font-bold text-lg">SoFi Stadium Net A</p>
           <span className="flex h-2 w-2 relative">

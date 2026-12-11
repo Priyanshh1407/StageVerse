@@ -13,7 +13,7 @@ export const initialsOf = (name = '') =>
 export default function AvatarFill({ src, name, size = 'text-lg' }) {
     if (src) return <Image src={src} alt={name || 'Profile photo'} fill className="object-cover" sizes="160px" />;
     return (
-        <div role="img" aria-label={name || 'Profile'} className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] font-bold text-black ${size}`}>
+        <div role="img" aria-label={name || 'Profile'} className={`absolute inset-0 flex items-center justify-center bg-[#ffb000] font-bold text-black ${size}`}>
             {initialsOf(name)}
         </div>
     );

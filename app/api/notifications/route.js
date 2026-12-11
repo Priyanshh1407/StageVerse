@@ -8,7 +8,7 @@ import { verifyAuth } from '@/lib/auth';
 export const dynamic = 'force-dynamic'; // Prevent caching
 
 export async function GET(req) {
-    console.log("📢 fetching notifications...");
+    console.log("fetching notifications");
     try {
         await dbConnect();
         const user = await verifyAuth(req);
@@ -23,7 +23,7 @@ export async function GET(req) {
             title: { $regex: '^Artist Message:', $options: 'i' }
         }).sort({ createdAt: -1 }).limit(10);
 
-        console.log(`✅ Found ${notifications.length} notifications`);
+        console.log(`found ${notifications.length} notifications`);
 
         return NextResponse.json({ success: true, data: notifications });
 

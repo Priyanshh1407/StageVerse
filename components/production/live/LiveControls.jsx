@@ -8,7 +8,7 @@ export default function LiveControls({ currentSong, currentCue, pollStats, winne
   const [showEncoreScreen, setShowEncoreScreen] = useState(false);
   const [encoreWinner, setEncoreWinner] = useState(null);
   // Hooks must run on every render, so the empty state is returned after them
-  if (!currentSong) return <div className="p-8 text-gray-400">No song active</div>;
+  if (!currentSong) return <div className="p-8 text-slate-400">No song active</div>;
   const activePoll = pollStats ? {
     isActive: true,
     title: pollStats.question,
@@ -36,15 +36,15 @@ export default function LiveControls({ currentSong, currentCue, pollStats, winne
 
       {}
       {showWarning && (
-        <div className="absolute inset-0 z-50 bg-red-600/95 flex flex-col items-center justify-center animate-in fade-in zoom-in duration-300 backdrop-blur-md">
+        <div className="absolute inset-0 z-50 bg-red-600/95 flex flex-col items-center justify-center animate-in fade-in zoom-in duration-300">
           <button
             onClick={onCloseWarning}
             className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors p-2"
           >
-            <div className="text-sm font-bold uppercase tracking-widest border border-white/30 px-4 py-2 rounded hover:bg-white/10">Dismiss Alert</div>
+            <div className="text-sm font-bold border border-white/30 px-4 py-2 rounded hover:bg-white/10">Dismiss Alert</div>
           </button>
           <AlertTriangle className="w-24 h-24 text-white animate-pulse" />
-          <h1 className="text-white text-6xl font-black uppercase tracking-tighter mt-4 drop-shadow-xl border-4 border-white px-8 py-2">
+          <h1 className="text-white text-6xl font-black tracking-tighter mt-4 drop-shadow-xl border-4 border-white px-8 py-2">
             LAST SONG ALERT
           </h1>
           <p className="text-red-100 font-mono text-xl mt-4 font-bold uppercase tracking-widest animate-pulse">
@@ -68,7 +68,7 @@ export default function LiveControls({ currentSong, currentCue, pollStats, winne
           <div className="flex flex-col">
             <div className="inline-flex items-center gap-2 px-2 py-0.5 rounded bg-[#ff6a00]/20 text-[#ff6a00] w-fit mb-1">
               <PlayCircle className="w-3 h-3" />
-              <span className="text-xs font-bold tracking-wider uppercase">Now Playing</span>
+              <span className="text-xs font-bold">Now Playing</span>
             </div>
             <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-black leading-none tracking-tight">
               {currentSong.title}
@@ -79,12 +79,12 @@ export default function LiveControls({ currentSong, currentCue, pollStats, winne
         {}
         <div className="flex flex-col gap-1.5 pt-1">
           <div className="flex gap-6 justify-between items-end">
-            <p className="text-[#ff6a00] text-xs font-bold tracking-widest uppercase">{currentSong.section}</p>
+            <p className="text-[#ff6a00] text-xs font-bold">{currentSong.section}</p>
             <p className="text-slate-400 font-mono text-xs">{currentSong.timeElapsed} <span className="text-slate-400">/</span> {currentSong.duration}</p>
           </div>
           <div className="rounded-full bg-[#16222b] border border-[#223949] h-2.5 overflow-hidden relative">
             <div
-              className="absolute h-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] transition-all duration-300 ease-linear"
+              className="absolute h-full bg-[#ffb000] transition-all duration-300 ease-linear"
               style={{ width: `${currentSong.progress}%` }}
             ></div>
           </div>
@@ -92,7 +92,7 @@ export default function LiveControls({ currentSong, currentCue, pollStats, winne
       </div>
 
       {}
-      <div className="flex-1 min-h-[220px] flex flex-col relative rounded-xl overflow-hidden border-2 border-[#a855f7]/50 shadow-[0_0_20px_rgba(255,106,0,0.1)] group">
+      <div className="flex-1 min-h-[220px] flex flex-col relative rounded-xl overflow-hidden border-2 border-[#ffb000]/50 group">
         <div className="absolute inset-0 z-0">
           <div
             className="w-full h-full bg-cover bg-center opacity-40 mix-blend-luminosity group-hover:opacity-50 transition-opacity duration-500"
@@ -103,17 +103,17 @@ export default function LiveControls({ currentSong, currentCue, pollStats, winne
 
         <div className="relative z-10 flex flex-col justify-between h-full p-5 md:p-6">
           <div className="flex justify-between items-start">
-            <div className="bg-red-500/20 text-red-400 border border-red-500/50 px-2 py-1 rounded text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+            <div className="bg-red-500/20 text-red-400 border border-red-500/50 px-2 py-1 rounded text-xs font-bold flex items-center gap-2">
               <AlertTriangle className="w-3 h-3 animate-pulse" /> {currentCue.type} Cue
             </div>
           </div>
 
           <div className="flex flex-col gap-1 max-w-4xl">
-            <h2 className="text-white text-3xl md:text-4xl font-black leading-tight tracking-tight drop-shadow-xl uppercase">
+            <h2 className="text-white text-3xl md:text-4xl font-black leading-tight tracking-tight drop-shadow-xl">
               {currentCue.title} <br />
               <span className="text-[#ff6a00]">{currentCue.action}</span>
             </h2>
-            <p className="text-slate-300 text-base md:text-lg font-medium mt-1 border-l-4 border-[#a855f7] pl-3">
+            <p className="text-slate-300 text-base md:text-lg font-medium mt-1 border-l-4 border-[#ffb000] pl-3">
               {currentCue.notes}
             </p>
           </div>
@@ -167,7 +167,7 @@ function PollMonitor({ poll, onReveal }) {
       <div className="md:col-span-8 bg-[#16222b] border border-[#223949] rounded-xl p-4 shadow-lg">
         <div className="flex items-center gap-2 mb-3">
           <BarChart3 className="w-4 h-4 text-[#ff6a00]" />
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">{poll.title}</span>
+          <span className="text-xs font-bold text-slate-400">{poll.title}</span>
           <span className="ml-auto text-xs text-slate-400">{totalVotes} votes</span>
         </div>
 
@@ -178,7 +178,7 @@ function PollMonitor({ poll, onReveal }) {
               <div key={opt.id || opt._id || idx} className="relative">
                 <div className="flex items-center justify-between mb-1">
                   <span className={`text-sm font-bold ${isWinning ? 'text-[#ff6a00]' : 'text-white'}`}>
-                    {isWinning && <span className="mr-1">👑</span>}
+                    {isWinning && <span className="mr-1.5 rounded bg-amber-400 px-1 text-[10px] font-bold text-black">Leading</span>}
                     {opt.title || opt.text}
                   </span>
                   <span className={`font-mono text-sm font-bold ${isWinning ? 'text-[#ff6a00]' : 'text-slate-400'}`}>
@@ -187,7 +187,7 @@ function PollMonitor({ poll, onReveal }) {
                 </div>
                 <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
                   <div
-                    className={`h-full transition-all duration-500 ${isWinning ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]' : 'bg-slate-600'}`}
+                    className={`h-full transition-all duration-500 ${isWinning ? 'bg-[#ffb000]' : 'bg-slate-600'}`}
                     style={{ width: `${opt.percent}%` }}
                   />
                 </div>
@@ -206,14 +206,14 @@ function PollMonitor({ poll, onReveal }) {
             ? 'bg-slate-900 border-slate-700 cursor-default opacity-90'
             : totalVotes === 0
               ? 'bg-slate-800 border-slate-700 cursor-not-allowed'
-              : 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 active:brightness-110 border-purple-500/50 hover:shadow-[0_0_30px_rgba(255,106,0,0.5)]'
+              : 'bg-[#ffb000] hover:brightness-110 active:brightness-110 border-purple-500/50'
           }
         `}
       >
         {!isRevealed ? (
           <>
             <Megaphone className="w-8 h-8 text-white" />
-            <span className="text-white font-bold text-sm uppercase tracking-wider">Reveal Winner</span>
+            <span className="text-white font-bold text-sm">Reveal Winner</span>
             {totalVotes > 0 && (
               <span className="text-white/70 text-xs">{winner?.title || winner?.text}</span>
             )}
@@ -221,7 +221,7 @@ function PollMonitor({ poll, onReveal }) {
         ) : (
           <>
             <Check className="w-8 h-8 text-green-400" />
-            <span className="text-green-400 font-bold text-sm uppercase">Revealed!</span>
+            <span className="text-green-400 font-bold text-sm">Revealed!</span>
           </>
         )}
       </button>
@@ -230,10 +230,10 @@ function PollMonitor({ poll, onReveal }) {
 }
 function InfoCard({ icon: Icon, title, value, sub, accent }) {
   return (
-    <div className={`bg-[#16222b] border border-[#223949] rounded-lg p-3 flex flex-col justify-center group transition-colors hover:border-[#a855f7]/30 ${accent ? 'bg-[#ff6a00]/5 border-[#a855f7]/20' : ''}`}>
+    <div className={`bg-[#16222b] border border-[#223949] rounded-lg p-3 flex flex-col justify-center group transition-colors hover:border-[#ffb000]/30 ${accent ? 'bg-[#ff6a00]/5 border-[#ffb000]/20' : ''}`}>
       <div className="flex items-center gap-2 mb-1">
         <Icon className={`w-3.5 h-3.5 ${accent ? 'text-[#ff6a00]' : 'text-slate-400 group-hover:text-slate-300'}`} />
-        <span className={`text-xs font-bold uppercase tracking-wide ${accent ? 'text-[#ff6a00]' : 'text-slate-400 group-hover:text-slate-300'}`}>{title}</span>
+        <span className={`text-xs font-bold tracking-wide ${accent ? 'text-[#ff6a00]' : 'text-slate-400 group-hover:text-slate-300'}`}>{title}</span>
       </div>
       <div className="text-white font-bold text-base leading-tight truncate">{value}</div>
       <div className="text-slate-400 text-xs mt-0.5 font-mono truncate">{sub}</div>

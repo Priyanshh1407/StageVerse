@@ -69,12 +69,12 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 z-50 w-full bg-black/60 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+      <header className="fixed top-0 z-50 w-full bg-black/90 border-b border-white/5 transition-all duration-300">
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-12">
           
           {}
           <Link href="/" className="flex items-center gap-2 cursor-pointer group" onClick={() => setIsOpen(false)}>
-            <Logo size="md" className="transition-transform group-hover:scale-105" />
+            <Logo size="md" className="transition-transform" />
           </Link>
 
           {}
@@ -111,13 +111,13 @@ export default function Navbar() {
             ) : user ? (
               <div className="hidden sm:flex items-center gap-4 pl-4 border-l border-white/10">
                 <div className="flex flex-col items-end leading-tight">
-                    <span className="text-xs text-slate-400 uppercase tracking-wider">Welcome</span>
+                    <span className="text-xs text-slate-400">Welcome</span>
                     <span className="text-sm font-bold text-white">Hi, <span className="text-[#ffb000]">{user.name?.split(' ')[0]}</span>!</span>
                 </div>
 
                 <Link 
                   href={getDashboardLink()}
-                  className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 to-[#ff3d7a] flex items-center justify-center text-white font-bold text-lg hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,106,0,0.3)] border border-white/20"
+                  className="w-10 h-10 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold text-lg transition-transform border border-white/20"
                 >
                    {user.name?.charAt(0).toUpperCase()}
                 </Link>
@@ -132,10 +132,10 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="hidden sm:flex items-center gap-4">
-                <Link href="/login" className="text-sm font-bold text-slate-300 uppercase transition-colors hover:text-[#ff6a00]">
+                <Link href="/login" className="text-sm font-bold text-slate-300 transition-colors hover:text-[#ff6a00]">
                   Login
                 </Link>
-                <Link href="/signup" className="rounded-full bg-[#ff6a00] px-6 py-2 text-sm font-bold text-black uppercase transition-all hover:bg-white hover:text-black hover:scale-105 shadow-[0_0_15px_rgba(255,106,0,0.35)]">
+                <Link href="/signup" className="rounded-md bg-[#ff6a00] px-6 py-2 text-sm font-bold text-black transition-all hover:bg-white hover:text-black">
                   Sign Up
                 </Link>
               </div>
@@ -160,7 +160,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="fixed top-20 left-0 right-0 z-40 md:hidden bg-black/95 border-b border-white/10 backdrop-blur-xl overflow-hidden"
+            className="fixed top-20 left-0 right-0 z-40 md:hidden bg-black/95 border-b border-white/10 overflow-hidden"
           >
             <div className="flex flex-col p-6 space-y-6">
               {navLinks.map((item) => {
@@ -193,12 +193,12 @@ export default function Navbar() {
                         onClick={() => setIsOpen(false)}
                         className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-white/5 to-transparent border border-white/10 hover:border-[#ff6a00]/60 transition-all"
                       >
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] flex items-center justify-center text-black font-bold text-lg shadow-[0_0_10px_rgba(255,106,0,0.4)]">
+                        <div className="w-10 h-10 rounded-full bg-[#ffb000] flex items-center justify-center text-black font-bold text-lg">
                            {user.name?.charAt(0).toUpperCase()}
                         </div>
                         <div className="flex flex-col">
                           <span className="text-white font-bold text-lg">{user.name}</span>
-                          <span className="text-xs text-[#ffb000] uppercase tracking-wider font-semibold">{user.role} Account</span>
+                          <span className="text-xs text-[#ffb000] font-semibold">{user.role} Account</span>
                         </div>
                       </Link>
                       <button 
@@ -210,10 +210,10 @@ export default function Navbar() {
                    </div>
                 ) : (
                    <div className="grid grid-cols-2 gap-4">
-                    <Link href="/login" onClick={() => setIsOpen(false)} className="py-3 rounded-lg border border-white/10 text-white font-bold text-center hover:text-[#ff6a00] hover:border-[#ff6a00]/50 transition-colors uppercase">
+                    <Link href="/login" onClick={() => setIsOpen(false)} className="py-3 rounded-lg border border-white/10 text-white font-bold text-center hover:text-[#ff6a00] hover:border-[#ff6a00]/50 transition-colors">
                       Login
                     </Link>
-                    <Link href="/signup" onClick={() => setIsOpen(false)} className="py-3 rounded-lg bg-[#ff6a00] text-black font-bold text-center hover:bg-white transition-colors shadow-[0_0_15px_rgba(255,106,0,0.3)] uppercase">
+                    <Link href="/signup" onClick={() => setIsOpen(false)} className="py-3 rounded-lg bg-[#ff6a00] text-black font-bold text-center hover:bg-white transition-colors">
                       Sign Up
                     </Link>
                    </div>

@@ -87,7 +87,7 @@ export default function SongBank({ songs, onAddSong, onCreateSong }) {
           {!isCreating ? (
              <button 
                onClick={() => setIsCreating(true)}
-               className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#223949] hover:bg-[#ff6a00]/10 hover:text-[#ff6a00] text-[#90b2cb] text-xs font-bold transition-colors border border-white/5 hover:border-[#a855f7]/30"
+               className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#223949] hover:bg-[#ff6a00]/10 hover:text-[#ff6a00] text-[#90b2cb] text-xs font-bold transition-colors border border-white/5 hover:border-[#ffb000]/30"
              >
                <PlusCircle className="w-3.5 h-3.5" />
                New
@@ -108,19 +108,19 @@ export default function SongBank({ songs, onAddSong, onCreateSong }) {
           <form onSubmit={handleCreateSubmit} className="flex flex-col gap-2 animate-in slide-in-from-top-2 duration-200">
             <input 
               autoFocus
-              className="w-full bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#a855f7] px-3 py-2 placeholder:text-white/30"
+              className="w-full bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#ffb000] px-3 py-2 placeholder:text-white/30"
               placeholder="Song Title (e.g. My New Track)"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)} aria-label="Song Title (My New Track)" />
             
             <div className="flex gap-2">
                <input 
-                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#a855f7] px-3 py-2 placeholder:text-white/30"
+                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#ffb000] px-3 py-2 placeholder:text-white/30"
                 placeholder="Genre (Pop)"
                 value={newGenre}
                 onChange={(e) => setNewGenre(e.target.value)} aria-label="Genre (Pop)" />
               <input 
-                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#a855f7] px-3 py-2 placeholder:text-white/30"
+                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#ffb000] px-3 py-2 placeholder:text-white/30"
                 placeholder="Mood (Sad)"
                 value={newMood}
                 onChange={(e) => setNewMood(e.target.value)} aria-label="Mood (Sad)" />
@@ -128,14 +128,14 @@ export default function SongBank({ songs, onAddSong, onCreateSong }) {
 
             <div className="flex gap-2">
               <input 
-                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#a855f7] px-3 py-2 placeholder:text-white/30"
+                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#ffb000] px-3 py-2 placeholder:text-white/30"
                 placeholder="BPM (120)"
                 value={newBpm}
                 onChange={(e) => setNewBpm(e.target.value)} aria-label="BPM (120)" />
               
               {}
               <input 
-                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#a855f7] px-3 py-2 placeholder:text-white/30"
+                className="w-1/2 bg-[#101b22] text-white text-sm rounded-lg border border-[#223949] focus:ring-1 focus:ring-[#ffb000] px-3 py-2 placeholder:text-white/30"
                 placeholder="MM:SS"
                 value={newDuration}
                 onChange={handleDurationChange} // Use the new handler
@@ -151,7 +151,7 @@ export default function SongBank({ songs, onAddSong, onCreateSong }) {
                 </div>
             )}
 
-            <button type="submit" className="w-full py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-xs font-bold rounded-lg transition-colors mt-1 shadow-lg shadow-[#ff6a00]/20">
+            <button type="submit" className="w-full py-2 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-xs font-bold rounded-lg transition-colors mt-1 shadow-lg">
               Add to Bank
             </button>
           </form>
@@ -166,7 +166,7 @@ export default function SongBank({ songs, onAddSong, onCreateSong }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#223949] text-white text-sm rounded-lg border-none focus:ring-1 focus:ring-[#a855f7] pl-9 pr-3 py-2 placeholder:text-white/30" 
+                className="w-full bg-[#223949] text-white text-sm rounded-lg border-none focus:ring-1 focus:ring-[#ffb000] pl-9 pr-3 py-2 placeholder:text-white/30" 
                 placeholder="Filter by mood, tag, title..." aria-label="Filter by mood, tag, title" />
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
@@ -176,7 +176,7 @@ export default function SongBank({ songs, onAddSong, onCreateSong }) {
                   onClick={() => setActiveFilter(filter)}
                   className={`whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
                     activeFilter === filter 
-                    ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-[#a855f7]' 
+                    ? 'bg-[#ffb000] text-black border-[#ffb000]' 
                     : 'bg-[#223949] hover:bg-white/10 text-[#90b2cb] border-transparent'
                   }`}
                 >
@@ -209,7 +209,7 @@ export default function SongBank({ songs, onAddSong, onCreateSong }) {
                 className={`size-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                   recentlyAdded === song.id 
                   ? 'bg-green-500 text-white scale-110' 
-                  : 'text-[#ff6a00] hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] hover:text-white'
+                  : 'text-[#ff6a00] hover:text-white'
                 } min-h-11 min-w-11`}
                aria-label="Done" title="Done">
                 {recentlyAdded === song.id ? <Check className="w-5 h-5" /> : <Plus className="w-5 h-5" />}

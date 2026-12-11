@@ -30,8 +30,8 @@ export default function CreateAlertModal({ isOpen, onClose }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="relative w-full max-w-md bg-white dark:bg-[#1a2632] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 animate-in fade-in duration-200">
+            <div className="relative w-full max-w-md bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
 
                 {}
                 <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
@@ -63,11 +63,11 @@ export default function CreateAlertModal({ isOpen, onClose }) {
                             <div className="space-y-3">
                                 <label className="text-sm font-bold text-slate-900 dark:text-white">Notify me about:</label>
                                 <div className="grid grid-cols-2 gap-3">
-                                    <label className="flex items-center gap-2 p-3 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:border-[#a855f7] transition-colors">
+                                    <label className="flex items-center gap-2 p-3 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:border-[#ffb000] transition-colors">
                                         <input type="checkbox" className="accent-[#ff6a00]" defaultChecked />
                                         <span className="text-sm text-slate-600 dark:text-slate-300">Tour Dates</span>
                                     </label>
-                                    <label className="flex items-center gap-2 p-3 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:border-[#a855f7] transition-colors">
+                                    <label className="flex items-center gap-2 p-3 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:border-[#ffb000] transition-colors">
                                         <input type="checkbox" className="accent-[#ff6a00]" defaultChecked />
                                         <span className="text-sm text-slate-600 dark:text-slate-300">New Music</span>
                                     </label>
@@ -95,7 +95,7 @@ export default function CreateAlertModal({ isOpen, onClose }) {
                                 </div>
                             </div>
 
-                            <button type="submit" className="w-full py-3 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black font-bold rounded-xl shadow-lg shadow-[#ff6a00]/20 transition-all">
+                            <button type="submit" className="w-full py-3 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black font-bold rounded-xl shadow-lg transition-all">
                                 Save Alert
                             </button>
                         </form>

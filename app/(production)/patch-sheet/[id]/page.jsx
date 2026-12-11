@@ -176,7 +176,7 @@ export default function PatchSheetPage(props) {
   }
 
   return (
-    <div className="flex flex-col h-screen w-full bg-[#0F0F10] text-gray-300 font-sans overflow-hidden">
+    <div className="flex flex-col h-screen w-full bg-[#0F0F10] text-slate-300 font-sans overflow-hidden">
 
       {}
       <StudioNavbar projectId={showId} />
@@ -187,8 +187,8 @@ export default function PatchSheetPage(props) {
           <button
             onClick={() => setMobileView('sheet')}
             className={`flex-1 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all duration-200 ${mobileView === 'sheet'
-              ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow-md'
-              : 'text-gray-400 hover:text-gray-300'
+              ? 'bg-[#ffb000] text-black shadow-md'
+              : 'text-slate-400 hover:text-slate-300'
               }`}
           >
             <div className="flex items-center justify-center gap-2">
@@ -198,8 +198,8 @@ export default function PatchSheetPage(props) {
           <button
             onClick={() => setMobileView('tools')}
             className={`flex-1 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all duration-200 ${mobileView === 'tools'
-              ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow-md'
-              : 'text-gray-400 hover:text-gray-300'
+              ? 'bg-[#ffb000] text-black shadow-md'
+              : 'text-slate-400 hover:text-slate-300'
               }`}
           >
             <div className="flex items-center justify-center gap-2">
@@ -251,7 +251,7 @@ export default function PatchSheetPage(props) {
                 onClick={handleExportGrandMA3}
                 disabled={isLoading || !patches.length}
                 title="Download the patch as a grandMA3 XML file"
-                className="flex items-center justify-center gap-2 px-3 py-2 bg-[#1a1a1a] hover:bg-[#2c3e50] border border-[#2c3e50] rounded-lg text-xs font-bold text-gray-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center justify-center gap-2 px-3 py-2 bg-[#1a1a1a] hover:bg-[#2c3e50] border border-[#2c3e50] rounded-lg text-xs font-bold text-slate-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download className="w-3.5 h-3.5" />
                 grandMA3
@@ -260,7 +260,7 @@ export default function PatchSheetPage(props) {
               <button
                 onClick={fetchPatch}
                 disabled={isLoading}
-                className="flex items-center justify-center gap-2 px-3 py-2 bg-[#1a1a1a] hover:bg-[#2c3e50] border border-[#2c3e50] rounded-lg text-xs font-bold text-gray-300 transition-all"
+                className="flex items-center justify-center gap-2 px-3 py-2 bg-[#1a1a1a] hover:bg-[#2c3e50] border border-[#2c3e50] rounded-lg text-xs font-bold text-slate-300 transition-all"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
                 Sync
@@ -269,7 +269,7 @@ export default function PatchSheetPage(props) {
               <button
                 onClick={handleSavePatch}
                 disabled={isSaving}
-                className="flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 border border-purple-500 rounded-lg text-xs font-bold text-black transition-all shadow-lg hover:shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center justify-center gap-2 px-4 py-2 bg-[#ffb000] hover:brightness-110 border border-amber-500 rounded-lg text-xs font-bold text-black transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                 SAVE PATCH
@@ -289,30 +289,30 @@ export default function PatchSheetPage(props) {
 
       {}
       {editingFixture && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
           <div className="bg-[#16202a] border border-[#2c3e50] rounded-xl shadow-2xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between p-4 border-b border-[#2c3e50] bg-[#111]">
               <h3 className="text-white font-bold flex items-center gap-2"><Pencil className="w-4 h-4 text-orange-500" /> Edit Fixture {editingFixture.fixtureId}</h3>
-              <button onClick={() => setEditingFixture(null)} className="text-gray-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Close" title="Close"><X className="w-5 h-5" /></button>
+              <button onClick={() => setEditingFixture(null)} className="text-slate-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Close" title="Close"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={handleEditSubmission} className="p-6 space-y-4">
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-400 mb-1">Universe</label>
+                  <label className="block text-xs font-bold text-slate-400 mb-1">Universe</label>
                   <input
                     type="number"
-                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                     value={editingFixture.universe}
                     onChange={e => setEditingFixture({ ...editingFixture, universe: parseInt(e.target.value) })}
                     min={1}
                     required aria-label="Universe" />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-400 mb-1">Address</label>
+                  <label className="block text-xs font-bold text-slate-400 mb-1">Address</label>
                   <input
                     type="number"
-                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                     value={editingFixture.address}
                     onChange={e => setEditingFixture({ ...editingFixture, address: parseInt(e.target.value) })}
                     min={1}
@@ -322,14 +322,14 @@ export default function PatchSheetPage(props) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-400 mb-1">Role / Cue</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">Role / Cue</label>
                 <select
                   value={editingFixture.cue}
                   onChange={e => {
                     const colors = { "Intro Sequence": "blue", "Drum Solo": "red", "Main Wash": "orange", "Audience Blinders": "orange", "Specials": "blue" };
                     setEditingFixture({ ...editingFixture, cue: e.target.value, cueColor: colors[e.target.value] || 'blue' })
                   }}
-                  className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                  className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                  aria-label="Role / Cue">
                   <option value="Intro Sequence">Intro Sequence</option>
                   <option value="Drum Solo">Drum Solo</option>
@@ -341,7 +341,7 @@ export default function PatchSheetPage(props) {
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
+                className="w-full bg-[#ffb000] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
               >
                 <Save className="w-4 h-4" />
                 Update Fixture

@@ -51,7 +51,7 @@ export default function ActiveShowsGrid({ initialActiveShows = [] }) {
                             className="flex items-center gap-2"
                         >
                             {view === 'active' && <Film className="w-5 h-5 text-orange-500" />}
-                            {view === 'archived' && <Archive className="w-5 h-5 text-gray-400" />}
+                            {view === 'archived' && <Archive className="w-5 h-5 text-slate-400" />}
                             {view === 'requested' && <Inbox className="w-5 h-5 text-amber-500" />}
 
                             {view === 'active' && 'Active Shows'}
@@ -75,7 +75,7 @@ export default function ActiveShowsGrid({ initialActiveShows = [] }) {
                         onClick={() => setView('requested')}
                         className={`relative flex items-center gap-2 px-4 py-1.5 rounded-md text-xs font-bold transition-all ${view === 'requested'
                             ? 'bg-[#27272A] text-white shadow-sm border border-[#3F3F46]'
-                            : 'text-gray-400 hover:text-white'
+                            : 'text-slate-400 hover:text-white'
                             }`}
                     >
                         <Inbox className="w-3.5 h-3.5" />
@@ -114,7 +114,7 @@ export default function ActiveShowsGrid({ initialActiveShows = [] }) {
                         view !== 'active' && (
                             <motion.div
                                 initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                                className="col-span-full py-12 text-center text-gray-400 bg-[#18181B] border border-[#27272A] border-dashed rounded-xl"
+                                className="col-span-full py-12 text-center text-slate-400 bg-[#18181B] border border-[#27272A] border-dashed rounded-xl"
                             >
                                 <p>No {view} found.</p>
                             </motion.div>
@@ -127,12 +127,12 @@ export default function ActiveShowsGrid({ initialActiveShows = [] }) {
                     <motion.button
                         variants={itemVariants}
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="group flex flex-col items-center justify-center rounded-xl bg-transparent border-2 border-dashed border-[#27272A] hover:border-purple-500 hover:bg-orange-500/5 transition-all min-h-[250px] gap-3"
+                        className="group flex flex-col items-center justify-center rounded-xl bg-transparent border-2 border-dashed border-[#27272A] hover:border-amber-500 hover:bg-orange-500/5 transition-all min-h-[250px] gap-3"
                     >
-                        <div className="size-12 rounded-full bg-[#18181B] group-hover:bg-orange-500/20 flex items-center justify-center text-gray-400 group-hover:text-orange-500 transition-colors">
+                        <div className="size-12 rounded-full bg-[#18181B] group-hover:bg-orange-500/20 flex items-center justify-center text-slate-400 group-hover:text-orange-500 transition-colors">
                             <Plus className="w-7 h-7" />
                         </div>
-                        <p className="text-gray-400 font-bold group-hover:text-orange-500 transition-colors">Create New Show</p>
+                        <p className="text-slate-400 font-bold group-hover:text-orange-500 transition-colors">Create New Show</p>
                     </motion.button>
                 )}
             </motion.div>
@@ -153,7 +153,7 @@ function TabButton({ active, onClick, icon: Icon, label }) {
             onClick={onClick}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-md text-xs font-bold transition-all ${active
                 ? 'bg-[#27272A] text-white shadow-sm border border-[#3F3F46]'
-                : 'text-gray-400 hover:text-white'
+                : 'text-slate-400 hover:text-white'
                 }`}
         >
             <Icon className="w-3.5 h-3.5" /> {label}
@@ -209,22 +209,22 @@ function ShowCard({ show, isRequested, variants }) {
             initial="hidden"
             animate="visible"
             exit={{ opacity: 0, scale: 0.95 }}
-            className={`group flex flex-col rounded-xl bg-[#18181B] border border-[#27272A] overflow-hidden transition-all shadow-sm ${isArchived ? 'opacity-75 hover:opacity-100' : 'hover:border-purple-500/50'}`}
+            className={`group flex flex-col rounded-xl bg-[#18181B] border border-[#27272A] overflow-hidden transition-all shadow-sm ${isArchived ? 'opacity-75 hover:opacity-100' : 'hover:border-amber-500/50'}`}
         >
             <div className="h-32 w-full bg-cover bg-center relative" style={{ backgroundImage: `url(${show.image})` }}>
                 <div className="absolute inset-0 bg-linear-to-t from-[#18181B] to-transparent opacity-90"></div>
                 <div className="absolute bottom-3 left-4">
-                    <span className={`${show.typeColor} text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider`}>
+                    <span className={`${show.typeColor} text-white text-xs font-bold px-2 py-1 rounded`}>
                         {show.type}
                     </span>
                     {isRequested && (
-                        <span className="ml-2 bg-amber-500 text-black text-xs font-bold px-2 py-1 rounded uppercase tracking-wider animate-pulse">
+                        <span className="ml-2 bg-amber-500 text-black text-xs font-bold px-2 py-1 rounded">
                             Action Required
                         </span>
                     )}
                 </div>
                 {isArchived && (
-                    <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-gray-300 border border-white/10">
+                    <div className="absolute top-3 right-3 bg-black/90 px-2 py-1 rounded text-xs font-bold text-slate-300 border border-white/10">
                         ARCHIVED
                     </div>
                 )}
@@ -234,7 +234,7 @@ function ShowCard({ show, isRequested, variants }) {
                 <div className="flex justify-between items-start">
                     <div>
                         <h3 className="text-lg font-bold text-white leading-tight mb-1">{show.title}</h3>
-                        <p className="text-gray-400 text-sm flex items-center gap-1">
+                        <p className="text-slate-400 text-sm flex items-center gap-1">
                             <MapPin className="w-3.5 h-3.5" />
                             {show.venue}
                         </p>
@@ -250,7 +250,7 @@ function ShowCard({ show, isRequested, variants }) {
                         <button
                             onClick={handleAcceptRequest}
                             disabled={isAccepting}
-                            className="flex-1 h-9 flex items-center justify-center gap-2 text-sm font-bold rounded transition-colors bg-amber-500 hover:bg-amber-400 text-black shadow-lg shadow-amber-500/20"
+                            className="flex-1 h-9 flex items-center justify-center gap-2 text-sm font-bold rounded transition-colors bg-amber-500 hover:bg-amber-400 text-black shadow-lg"
                         >
                             {isAccepting ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                             Accept Request
@@ -259,8 +259,8 @@ function ShowCard({ show, isRequested, variants }) {
                         <Link
                             href={`/patch-studio/${show.eventId || show.id}`}
                             className={`flex-1 h-9 flex items-center justify-center gap-2 text-sm font-bold rounded transition-colors ${isArchived
-                                ? 'bg-[#27272A] text-gray-400 hover:text-white'
-                                : 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black'
+                                ? 'bg-[#27272A] text-slate-400 hover:text-white'
+                                : 'bg-[#ffb000] hover:brightness-110 text-black'
                                 }`}
                         >
                             <Settings2 className="w-4 h-4" />
@@ -272,7 +272,7 @@ function ShowCard({ show, isRequested, variants }) {
                         <div className="relative">
                             <button
                                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                className="size-9 flex items-center justify-center rounded border border-[#27272A] text-gray-400 hover:text-white hover:bg-[#27272A] hover:border-gray-500 transition-colors min-h-11 min-w-11"
+                                className="size-9 flex items-center justify-center rounded border border-[#27272A] text-slate-400 hover:text-white hover:bg-[#27272A] hover:border-slate-500 transition-colors min-h-11 min-w-11"
                              aria-label="More options" title="More options">
                                 <MoreVertical className="w-4 h-4" />
                             </button>
@@ -281,7 +281,7 @@ function ShowCard({ show, isRequested, variants }) {
                                 <div className="absolute right-0 bottom-10 w-40 bg-[#18181B] border border-[#27272A] rounded-lg shadow-xl z-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                                     <button
                                         onClick={handleArchive}
-                                        className="px-4 py-3 text-left text-xs font-bold text-gray-300 hover:bg-[#27272A] hover:text-white transition-colors border-b border-[#27272A]"
+                                        className="px-4 py-3 text-left text-xs font-bold text-slate-300 hover:bg-[#27272A] hover:text-white transition-colors border-b border-[#27272A]"
                                     >
                                         {isArchived ? 'Unarchive' : 'Archive Show'}
                                     </button>

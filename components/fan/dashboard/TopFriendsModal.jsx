@@ -36,8 +36,8 @@ export default function TopFriendsModal({ isOpen, onClose, friends = [] }) {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[85vh] zoom-in-95">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[85vh] zoom-in-95">
 
         {}
         <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -55,7 +55,7 @@ export default function TopFriendsModal({ isOpen, onClose, friends = [] }) {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
             <input
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none shadow-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none shadow-sm"
               placeholder="Search friends..."
               type="text"
               value={searchQuery}
@@ -81,7 +81,7 @@ export default function TopFriendsModal({ isOpen, onClose, friends = [] }) {
 
                 {}
                 <div className="shrink-0 flex flex-col items-end gap-1">
-                  <div className="flex items-center gap-1 bg-purple-500/10 px-2 py-0.5 rounded text-purple-500 border border-purple-500/20">
+                  <div className="flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded text-amber-500 border border-amber-500/20">
                     <Users className="w-3 h-3" />
                     <p className="font-bold text-xs">{friend.sharedShows} Shared</p>
                   </div>

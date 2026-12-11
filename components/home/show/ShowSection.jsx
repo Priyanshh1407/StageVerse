@@ -101,7 +101,7 @@ function PhonePlayground() {
     return (
         <>
             <h2 className="text-2xl font-black mb-2">Play a song and run the lights.</h2>
-            <p className="text-sm text-gray-300">Pick a song and watch the stage light up to it, or run the lights yourself. It needs a laptop or desktop with the sound on.</p>
+            <p className="text-sm text-slate-300">Pick a song and watch the stage light up to it, or run the lights yourself. It needs a laptop or desktop with the sound on.</p>
             <button type="button" onClick={copy} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-white font-bold text-black">
                 {copied ? 'Link copied: open it on your computer' : 'Copy the link for your computer'}
             </button>
@@ -205,6 +205,25 @@ function ShowExperience({ events = [], isPhone = false }) {
     const [walkingTo, setWalkingTo] = useState(null);
     // during a song: the show's own camera, or the audience's or the artist's view held (control.view)
     const [view, setView] = useState('show');
+    // the welcome card waits for the opening shot to land (ShowStage calls control.onIntroDone; a fallback in case
+    // the 3D never starts: no WebGL, or the picture shown instead)
+    const [introDone, setIntroDone] = useState(false);
+    useEffect(() => {
+        const c = control.current;
+        c.onIntroDone = () => setIntroDone(true);
+        const check = setTimeout(() => { if (c.intro?.done) setIntroDone(true); }, 0);
+        const fallback = setTimeout(() => setIntroDone(true), 30000);
+        return () => { clearTimeout(check); clearTimeout(fallback); c.onIntroDone = null; };
+    }, []);
+    // the now-playing panel: More (the rest of its buttons) and fading while the mouse is still
+    const [moreOpen, setMoreOpen] = useState(false);
+    const [panelIdle, setPanelIdle] = useState(false);
+    const idleTimer = useRef(null);
+    const wakePanel = useCallback(() => {
+        setPanelIdle(false);
+        clearTimeout(idleTimer.current);
+        idleTimer.current = setTimeout(() => setPanelIdle(true), 4000);
+    }, []);
     const pickView = useCallback((v) => {
         setView(v);
         const c = control.current;
@@ -746,6 +765,23 @@ function ShowExperience({ events = [], isPhone = false }) {
         };
     }, [mode, song.playing, liveHold, pickView]);
 
+    // the now-playing panel wakes on any move, touch or key, and fades again 4 s later
+    useEffect(() => {
+        if (mode === 'scroll' || !song.playing) return undefined;
+        const wake = () => wakePanel();
+        const start = setTimeout(wake, 0);
+        window.addEventListener('pointermove', wake, { passive: true });
+        window.addEventListener('pointerdown', wake, { passive: true });
+        window.addEventListener('keydown', wake);
+        return () => {
+            clearTimeout(start);
+            clearTimeout(idleTimer.current);
+            window.removeEventListener('pointermove', wake);
+            window.removeEventListener('pointerdown', wake);
+            window.removeEventListener('keydown', wake);
+        };
+    }, [mode, song.playing, wakePanel]);
+
     // --- Concert mode --------------------------------------------------------------------
     const stopSong = useCallback(() => {
         const c = control.current;
@@ -889,7 +925,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                 <BiggerScreenNotice open={screenNotice} onClose={closeScreenNotice} />
 
                 {/* Start of a show: recommend headphones and full screen brightness (a page can't set it itself) */}
-                <div aria-live="polite" className={`absolute top-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 backdrop-blur border border-white/15 text-sm text-white pointer-events-none transition-opacity duration-700 ${brightnessTip ? 'opacity-100' : 'opacity-0'}`}>
+                <div aria-live="polite" className={`absolute top-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-md bg-black/90 border border-white/15 text-sm text-white pointer-events-none transition-opacity duration-700 ${brightnessTip ? 'opacity-100' : 'opacity-0'}`}>
                     <Headphones className="w-4 h-4 text-amber-300" aria-hidden />
                     <SunMedium className="w-4 h-4 text-yellow-300" aria-hidden />
                     {brightnessTip && 'For the full experience, put on headphones and turn your screen brightness all the way up'}
@@ -897,7 +933,7 @@ function ShowExperience({ events = [], isPhone = false }) {
 
                 {/* While the show runs in the browser's full screen */}
                 {fullscreen && (
-                    <div className="absolute top-4 right-4 z-30 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur border border-white/15 text-xs text-white/80 pointer-events-none">
+                    <div className="absolute top-4 right-4 z-30 px-3 py-1.5 rounded-full bg-black/90 border border-white/15 text-xs text-white/80 pointer-events-none">
                         Press <kbd className="px-1.5 py-0.5 mx-0.5 rounded bg-white/15 font-mono text-xs text-white">Esc</kbd> to exit full screen
                     </div>
                 )}
@@ -906,7 +942,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                 {/* (not on phones: they swipe, the dots would cover the text, and Skip to events is always there) */}
                 {showOverlays && !isPhone && (
                     <nav aria-label="Show sections" className="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col items-end gap-0">
-                        <button type="button" onClick={() => control.current.step?.(-1)} disabled={stopKey === STOPS[0].key} aria-label="Previous section"
+                        <button type="button" onClick={() => control.current.step?.(-1)} disabled={stopKey === STOPS[0].key} aria-label="Previous section" title="Previous section (↑ key)"
                             className="mb-1 grid place-items-center w-10 h-10 rounded-full bg-black/50 border border-white/20 text-white/85 hover:bg-white/15 disabled:opacity-30">
                             <ChevronUp className="w-4 h-4" aria-hidden />
                         </button>
@@ -915,12 +951,12 @@ function ShowExperience({ events = [], isPhone = false }) {
                             return (
                                 <button key={s.key} onClick={() => goToStop(s)} aria-label={`Go to: ${s.label}`} aria-current={active ? 'step' : undefined}
                                     className="group flex min-h-7 min-w-10 items-center justify-end gap-1.5 px-2.5 py-1">
-                                    <span className={`hidden sm:block text-xs font-medium text-white/90 bg-black/50 backdrop-blur px-1.5 py-0.5 rounded transition-opacity ${active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>{s.label}</span>
+                                    <span className={`hidden sm:block text-xs font-medium text-white/90 bg-black/90 px-1.5 py-0.5 rounded transition-opacity ${active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>{s.label}</span>
                                     <span className={`block rounded-full transition-all ${active ? 'w-2 h-2 bg-amber-300 shadow-[0_0_6px_rgba(255,176,0,0.9)]' : 'w-1.5 h-1.5 bg-white/40 group-hover:bg-white/80'}`} />
                                 </button>
                             );
                         })}
-                        <button type="button" onClick={() => control.current.step?.(1)} disabled={stopKey === STOPS[STOPS.length - 1].key} aria-label="Next section"
+                        <button type="button" onClick={() => control.current.step?.(1)} disabled={stopKey === STOPS[STOPS.length - 1].key} aria-label="Next section" title="Next section (↓ key)"
                             className="mt-1 grid place-items-center w-10 h-10 rounded-full bg-black/50 border border-white/20 text-white/85 hover:bg-white/15 disabled:opacity-30">
                             <ChevronDown className="w-4 h-4" aria-hidden />
                         </button>
@@ -936,33 +972,33 @@ function ShowExperience({ events = [], isPhone = false }) {
                 {showOverlays && (
                     <div className="absolute inset-0 pointer-events-none text-white">
                         {/* Welcome banner, framed in the gate's doorway like a lit sign inside */}
-                        <Fade show={phase === 'outside'} className="flex-col items-center justify-end text-center px-4 pb-[18vh]">
-                            <div className="relative px-6 sm:px-10 py-4 sm:py-5 bg-[#071226]/70 backdrop-blur-[2px] border-y border-purple-300/50 shadow-[0_0_40px_rgba(255,176,0,0.25)]">
-                                <h1 className={`${orbitron.className} text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wide text-amber-100 drop-shadow-[0_0_14px_rgba(255,176,0,0.85)]`}>
+                        <Fade show={phase === 'outside' && introDone} className="flex-col items-center justify-end text-center px-4 pb-[18vh]">
+                            <div className="relative px-6 sm:px-10 py-4 sm:py-5 bg-[#071226]/90 border-y border-purple-300/50">
+                                <h1 className={`${orbitron.className} text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wide text-amber-100`}>
                                     WELCOME TO STAGEVERSE
                                 </h1>
                                 <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-white/90">Find shows, vote on the setlist and run the production: one place for fans, artists, organizers and crew.</p>
                             </div>
                             <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-3">
                                 <button type="button" onClick={skipToEvents}
-                                    className="min-h-12 rounded-full border border-white/30 bg-black/50 px-6 font-bold text-white hover:bg-white/15">
+                                    className="min-h-12 rounded-md border border-white/30 bg-black/50 px-6 font-bold text-white hover:bg-white/15">
                                     Find events
                                 </button>
                             </div>
-                            <p className="mt-3 flex items-center gap-1 text-xs tracking-[0.2em] text-white/70"><ChevronDown className="w-4 h-4 animate-bounce" aria-hidden /> SCROLL TO START</p>
+                            <p className="mt-3 flex items-center gap-1.5 text-xs text-white/75">Scroll or press <kbd className="rounded border border-white/30 bg-white/10 px-1.5 font-mono text-[11px] leading-5">↑</kbd><kbd className="rounded border border-white/30 bg-white/10 px-1.5 font-mono text-[11px] leading-5">↓</kbd> to move through the show</p>
                         </Fade>
 
                         <Fade show={phase === 'cues'} className="items-end justify-start p-6 sm:p-12 pb-24">
                             <div>
                                 <div className="font-mono text-amber-300 text-xs sm:text-sm tracking-[0.3em] mb-2">{cueName?.toUpperCase()} · GO</div>
                                 <h2 className="text-3xl sm:text-5xl font-bold max-w-xl drop-shadow-xl">Every show runs on cues.</h2>
-                                <p className="mt-3 text-gray-300 max-w-md">StageVerse puts the whole production on one timeline, from the first booking to the last blackout.</p>
+                                <p className="mt-3 text-slate-300 max-w-md">StageVerse puts the whole production on one timeline, from the first booking to the last blackout.</p>
                             </div>
                         </Fade>
 
                         {/* Each persona's line, as text (it is also on the LED wall), with where to start */}
                         <Fade show={phase === 'roles' && Boolean(role)} className="items-end justify-start p-6 sm:p-12 pb-24 sm:pb-24">
-                            <div className="max-w-md rounded-2xl bg-black/60 backdrop-blur-sm border border-white/10 p-5">
+                            <div className="max-w-md rounded-lg bg-black/90 border border-white/10 p-5">
                                 <div className="font-mono text-amber-300 text-xs tracking-[0.3em] mb-2">FOR THE {String(role ?? '').toUpperCase()}</div>
                                 <p className="text-lg sm:text-xl font-bold leading-snug">{screen.line}</p>
                                 <Link href={`/signup?role=${ROLE_SIGNUP[role] ?? 'fan'}`} className="pointer-events-auto mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-amber-300 hover:underline">
@@ -974,7 +1010,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                         {/* 3. past the show at any point: straight to the events */}
                         {phase !== 'outside' && phase !== 'play' && (
                             <button type="button" onClick={skipToEvents}
-                                className="pointer-events-auto absolute bottom-5 left-1/2 -translate-x-1/2 flex min-h-11 items-center gap-1 rounded-full border border-white/20 bg-black/60 px-4 text-sm font-semibold text-white/90 backdrop-blur hover:bg-white/15">
+                                className="pointer-events-auto absolute bottom-5 left-1/2 -translate-x-1/2 flex min-h-11 items-center gap-1 rounded-md border border-white/20 bg-black/90 px-4 text-sm font-semibold text-white/90 hover:bg-white/15">
                                 Skip to events <ChevronDown className="w-4 h-4" aria-hidden />
                             </button>
                         )}
@@ -982,10 +1018,10 @@ function ShowExperience({ events = [], isPhone = false }) {
                         {/* The playground, in three steps: pick a genre, play one of its songs (or your own), run the lights */}
                         <Fade show={phase === 'play'} className="flex-col items-start justify-end px-4 sm:px-12 pb-24 sm:pb-12">
                             {/* (never taller than the screen: on a short one the card scrolls inside itself) */}
-                            <div className="pointer-events-auto w-full max-w-md max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-2xl bg-black/80 border border-white/10 p-4 sm:p-6">
+                            <div className="pointer-events-auto w-full max-w-md max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-lg bg-black/80 border border-white/10 p-4 sm:p-6">
                                 <div className="flex items-center justify-between font-mono text-xs tracking-[0.3em] mb-2">
                                     <span className="text-amber-300">YOUR TURN</span>
-                                    {!isPhone && <span className="text-gray-400">STEP {playStep === 'genre' ? 1 : playStep === 'songs' ? 2 : 3} OF 3</span>}
+                                    {!isPhone && <span className="text-slate-400">STEP {playStep === 'genre' ? 1 : playStep === 'songs' ? 2 : 3} OF 3</span>}
                                 </div>
 
                                 {isPhone ? (
@@ -1001,7 +1037,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                                                         className="grid place-items-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-40"><ArrowLeft className="w-4 h-4" /></button>
                                                     <div className="min-w-0 flex-1 text-center">
                                                         <p className="text-sm font-bold truncate">{walkingTo ? `Walking to the ${here.title}...` : here.title}</p>
-                                                        <p className="text-xs text-gray-400 truncate">{here.genres.length ? `Best for ${here.genres.map((g) => GENRES[g]?.label ?? g).join(' and ')}` : 'Any genre'}</p>
+                                                        <p className="text-xs text-slate-400 truncate">{here.genres.length ? `Best for ${here.genres.map((g) => GENRES[g]?.label ?? g).join(' and ')}` : 'Any genre'}</p>
                                                     </div>
                                                     <button type="button" onClick={() => shiftStage(1)} disabled={Boolean(walkingTo)} aria-label="Next stage"
                                                         className="grid place-items-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-40"><ArrowRight className="w-4 h-4" /></button>
@@ -1009,18 +1045,18 @@ function ShowExperience({ events = [], isPhone = false }) {
                                             );
                                         })()}
                                         <h2 className="text-2xl sm:text-3xl font-black mb-1">Play a song.</h2>
-                                        <p className="text-sm text-gray-300 mb-1">Pick a genre first: each one is analysed and lit its own way.</p>
-                                        {FEATURES.festival && <p className="text-xs text-gray-400 mb-4">{STAGE_GENRES}</p>}
+                                        <p className="text-sm text-slate-300 mb-1">Pick a genre first: each one is analysed and lit its own way.</p>
+                                        {FEATURES.festival && <p className="text-xs text-slate-400 mb-4">{STAGE_GENRES}</p>}
                                         <GenrePicker value={genre} onHelpChange={holdScroll} counts={Object.fromEntries(GENRE_KEYS.map((g) => [g, song.demos.filter((d) => d.genre === g).length]))}
                                             onChange={bigScreenOnly2((g) => { setGenre(g); setPlayStep('songs'); })} />
                                         <button onClick={bigScreenOnly(() => setPlayStep('lights'))}
-                                            className="mt-3 flex min-h-11 items-center gap-1 text-sm text-gray-300 hover:text-white">
+                                            className="mt-3 flex min-h-11 items-center gap-1 text-sm text-slate-300 hover:text-white">
                                             <Settings2 className="w-4 h-4" /> Skip to running the lights <ArrowRight className="w-4 h-4" />
                                         </button>
                                     </>
                                 ) : playStep === 'songs' ? (
                                     <>
-                                        <button onClick={() => setPlayStep('genre')} className="mb-2 flex items-center gap-1 text-xs text-gray-400 hover:text-white">
+                                        <button onClick={() => setPlayStep('genre')} className="mb-2 flex items-center gap-1 text-xs text-slate-400 hover:text-white">
                                             <ArrowLeft className="w-3.5 h-3.5" /> All genres
                                         </button>
                                         <h2 className="text-2xl sm:text-3xl font-black mb-1">{GENRES[genre].label}</h2>
@@ -1039,58 +1075,58 @@ function ShowExperience({ events = [], isPhone = false }) {
                                             </div>
                                         )}
                                         <button onClick={bigScreenOnly(() => fileInput.current?.click())} disabled={Boolean(song.status)}
-                                            className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-pink-400 text-black text-sm font-bold disabled:opacity-60">
+                                            className="flex items-center gap-2 px-4 py-2 rounded-md border border-white/25 bg-white/5 text-white text-sm font-bold hover:bg-white/10 disabled:opacity-60">
                                             {song.status ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} Light up your own {GENRES[genre].label} song
                                         </button>
-                                        <p className="mt-2 text-xs text-gray-400">We find its beats and sections and program a show for it in your browser. Your file never leaves your device.</p>
+                                        <p className="mt-2 text-xs text-slate-400">We find its beats and sections and program a show for it in your browser. Your file never leaves your device.</p>
                                         {song.status && <p className="mt-3 text-xs text-amber-200" role="status">{song.status}</p>}
                                         {song.ready && (
                                             <button onClick={() => playShow(song.ready.show, song.ready.url, song.ready.url)}
-                                                className="mt-3 flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black text-sm font-bold hover:bg-amber-300">
+                                                className="mt-3 flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-sm font-bold hover:brightness-110">
                                                 <Play className="w-4 h-4" /> Start the show: {song.ready.show.title}
                                             </button>
                                         )}
                                         {song.error && <p className="mt-3 text-xs text-red-300" role="alert">{song.error}</p>}
-                                        {genreDemos.length > 0 && <p className="mt-3 text-xs leading-snug text-gray-400">{SONG_NOTICE}</p>}
+                                        {genreDemos.length > 0 && <p className="mt-3 text-xs leading-snug text-slate-400">{SONG_NOTICE}</p>}
                                         {/* There's more: the lights are the next step */}
                                         <button onClick={bigScreenOnly(() => setPlayStep('lights'))}
-                                            className="mt-3 flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-200 hover:text-white">
+                                            className="mt-3 flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-200 hover:text-white">
                                             <Settings2 className="w-4 h-4" aria-hidden /> Next: run the lights yourself <ArrowRight className="w-4 h-4" aria-hidden />
                                         </button>
                                     </>
                                 ) : (
                                     <>
                                         <h2 className="text-2xl sm:text-3xl font-black mb-1">Run the lights.</h2>
-                                        <p className="text-sm text-gray-300 mb-4">Tap a button and the rig answers. Hold <b>Strobe</b> for as long as you like.</p>
+                                        <p className="text-sm text-slate-300 mb-4">Tap a button and the rig answers. Hold <b>Strobe</b> for as long as you like.</p>
                                         <div className="grid grid-cols-3 gap-2" role="group" aria-label="Quick lighting controls">
                                             {QUICK.map(({ key, label, icon: Icon, hint, tap, hold, active }) => (
                                                 <button key={key} aria-pressed={active ?? undefined}
                                                     {...(hold
                                                         ? { onPointerDown: () => momentary({ strobe: 1 }, true), onPointerUp: () => momentary({ strobe: 0 }, false), onPointerLeave: () => momentary({ strobe: 0 }, false) }
                                                         : { onClick: tap })}
-                                                    className={`flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-sm font-bold transition-colors select-none ${active ? 'bg-amber-300 text-black border-purple-300' : key === 'drop' ? 'bg-gradient-to-br from-fuchsia-500 to-orange-400 text-black border-transparent' : 'bg-white/5 border-white/15 hover:border-white/50'}`}>
+                                                    className={`flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-sm font-bold transition-colors select-none ${active ? 'bg-amber-300 text-black border-purple-300' : key === 'drop' ? 'bg-fuchsia-500 text-black border-transparent' : 'bg-white/5 border-white/15 hover:border-white/50'}`}>
                                                     <Icon className="w-5 h-5" aria-hidden />
                                                     {label}
-                                                    <span className={`text-xs font-medium ${active || key === 'drop' ? 'text-black/70' : 'text-gray-400'}`}>{hint}</span>
+                                                    <span className={`text-xs font-medium ${active || key === 'drop' ? 'text-black/70' : 'text-slate-400'}`}>{hint}</span>
                                                 </button>
                                             ))}
                                         </div>
-                                        <div className="mt-4 text-xs text-gray-400 mb-2">Colours</div>
+                                        <div className="mt-4 text-xs text-slate-400 mb-2">Colours</div>
                                         <div className="flex flex-wrap gap-2" role="group" aria-label="Rig colour">
                                             {ENCORE_CHOICES.map((c) => (
                                                 <button key={c.label} onClick={() => pickColors(c)} aria-label={`Rig colour ${c.label}`} title={c.label} aria-pressed={manual && desk.colorA === c.a}
-                                                    className={`w-10 h-10 rounded-full border-2 transition-transform hover:scale-110 ${manual && desk.colorA === c.a ? 'border-white scale-110' : 'border-white/20'}`}
+                                                    className={`w-10 h-10 rounded-full border-2 transition-transform ${manual && desk.colorA === c.a ? 'border-white scale-110' : 'border-white/20'}`}
                                                     style={{ background: `linear-gradient(135deg, ${c.a}, ${c.b})` }} />
                                             ))}
                                         </div>
                                         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                                            <button onClick={() => setPlayStep('songs')} className="flex items-center gap-1 text-gray-300 hover:text-white">
+                                            <button onClick={() => setPlayStep('songs')} className="flex items-center gap-1 text-slate-300 hover:text-white">
                                                 <ArrowLeft className="w-4 h-4" /> Back to songs
                                             </button>
                                             <button onClick={() => setDeskOpen(true)} className="flex items-center gap-1 font-bold text-amber-300 hover:underline">
                                                 <Settings2 className="w-4 h-4" /> More controls
                                             </button>
-                                            {manual && <button onClick={resume} className="text-gray-300 hover:text-white">Hand back the lights</button>}
+                                            {manual && <button onClick={resume} className="text-slate-300 hover:text-white">Hand back the lights</button>}
                                         </div>
                                     </>
                                 )}
@@ -1098,7 +1134,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                                     onChange={(e) => { analyseUpload(e.target.files?.[0]); e.target.value = ''; }} />
                                 <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-x-5 text-sm">
                                     <Link href="/signup" className="flex min-h-11 items-center font-bold text-amber-300 hover:underline">Create a free account →</Link>
-                                    <button type="button" onClick={skipToEvents} className="flex min-h-11 items-center text-gray-300 hover:underline">Find events</button>
+                                    <button type="button" onClick={skipToEvents} className="flex min-h-11 items-center text-slate-300 hover:underline">Find events</button>
                                 </div>
                             </div>
                         </Fade>
@@ -1110,83 +1146,73 @@ function ShowExperience({ events = [], isPhone = false }) {
                 {FEATURES.howItWorks && explain && mode !== 'scroll' && song.playing && now && <HowItWorks show={now} control={control} onClose={() => setExplain(false)} />}
                 {/* Opened from a shared link: one click starts that song at that moment */}
                 {linkedDemo && !song.playing && (
-                    <div className="absolute left-1/2 top-24 z-30 -translate-x-1/2 rounded-2xl border border-white/10 bg-black/80 p-4 text-center text-white backdrop-blur-md">
-                        <p className="text-xs text-gray-300">Someone shared a moment with you</p>
+                    <div className="absolute left-1/2 top-24 z-30 -translate-x-1/2 rounded-lg border border-white/10 bg-black/90 p-4 text-center text-white">
+                        <p className="text-xs text-slate-300">Someone shared a moment with you</p>
                         <button type="button" onClick={bigScreenOnly(() => { const d = linkedDemo; const t = linked.t; setLinked(null); playDemo(d, t); })}
-                            className="mx-auto mt-2 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-5 py-2.5 text-sm font-bold text-black">
+                            className="mx-auto mt-2 flex items-center gap-2 rounded-md bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-5 py-2.5 text-sm font-bold text-black">
                             <Play className="h-4 w-4" /> Play {linkedDemo.title}{linked.t > 0 ? ` from ${fmt(linked.t)}` : ''}
                         </button>
-                        <button type="button" onClick={() => setLinked(null)} className="mt-2 text-xs text-gray-400 hover:text-white">Not now</button>
+                        <button type="button" onClick={() => setLinked(null)} className="mt-2 text-xs text-slate-400 hover:text-white">Not now</button>
                     </div>
                 )}
-                {/* Concert mode: now playing, with the programmed timeline (click to seek) */}
+                {/* Concert mode: now playing, kept small (two slim rows: the song, the views and the time; the timeline, click
+                    to seek); the rest behind More; faded while the mouse is still, back on a move or a touch */}
                 {mode !== 'scroll' && song.playing && now && (
-                    <div className="absolute left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[38rem] bottom-20 sm:bottom-4 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 px-3 py-2 text-white">
-                        <div className="flex items-center justify-between gap-3 text-sm mb-1.5">
-                            <div className="min-w-0">
-                                <div className="font-bold truncate leading-tight">{now.title}</div>
-                                {now?.demo && <div className="text-xs leading-tight text-gray-400 truncate">{now.artist ? `${now.artist} · ` : ''}educational, non-commercial use only</div>}
-                            </div>
-                            <div className="flex shrink-0 items-center gap-2 font-mono text-xs text-gray-300">
-                                <span className="hidden sm:inline text-gray-400">{now.bpm} BPM · {songSection ? (songSection.label ?? songSection.kind).toUpperCase() : ''}{mode === 'manual' ? ' · DESK' : ''}</span>
-                                <span>{fmt(song.time)} / {fmt(now.duration)}</span>
-                                <button onClick={stopSong} aria-label="Stop concert mode" className="p-1.5 rounded-full bg-white/10 hover:bg-white/20"><Square className="w-3 h-3" /></button>
-                            </div>
-                        </div>
-                        <div onClick={seek} role="slider" aria-label="Song position" aria-valuemin={0} aria-valuemax={Math.round(now.duration)} aria-valuenow={Math.round(song.time)} tabIndex={0}
-                            className="relative h-5 rounded overflow-hidden cursor-pointer bg-white/5">
-                            {now.sections.map((s) => (
-                                <div key={s.start} title={`${s.label ?? s.kind} ${fmt(s.start)}`} className="absolute top-0 bottom-0 border-r border-black/60"
-                                    style={{ left: `${(s.start / now.duration) * 100}%`, width: `${((s.end - s.start) / now.duration) * 100}%`, background: `${SECTION_COLORS[s.kind]}55` }} />
-                            ))}
-                            {now.energy?.length > 1 && (
-                                <svg className="absolute inset-0 w-full h-full" viewBox={`0 0 ${now.energy.length} 1`} preserveAspectRatio="none" aria-hidden>
-                                    <polyline fill="none" stroke="white" strokeOpacity="0.6" strokeWidth="0.04" vectorEffect="non-scaling-stroke"
-                                        points={now.energy.map((e, i) => `${i},${1 - e * 0.9}`).join(' ')} />
-                                </svg>
-                            )}
-                            <div className="absolute top-0 bottom-0 w-0.5 bg-white" style={{ left: `${(song.time / now.duration) * 100}%` }} />
-                        </div>
-                        {/* the camera: the show's own, the audience's or the artist's view held, or walking in the crowd (keys 1-4) */}
-                        {mode === 'song' && (
-                            <div role="group" aria-label="Camera view" className="mt-1.5 grid grid-cols-4 gap-1 rounded-lg bg-white/5 p-0.5">
-                                {VIEWS.map(([v, label], i) => (
-                                    <button key={v} type="button" onClick={() => pickView(v)} aria-pressed={view === v} aria-keyshortcuts={String(i + 1)}
-                                        className={`flex items-center justify-center gap-1.5 rounded-md py-1 text-xs font-semibold ${view === v ? 'bg-amber-300 text-black' : 'text-gray-300 hover:bg-white/10'}`}>
-                                        <kbd className={`font-mono text-xs px-1 rounded ${view === v ? 'bg-black/15' : 'bg-white/10 text-gray-400'}`}>{i + 1}</kbd>{label}
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {/* one row: share, how it works, and the live effects (never wrapped; a narrow window scrolls it) */}
-                        <div className="mt-1.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-                        <EffectsToggle />
-                        {(FEATURES.share || FEATURES.howItWorks) && (
-                            <>
+                    <div onPointerEnter={wakePanel}
+                        className={`absolute left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[30rem] bottom-20 sm:bottom-3 rounded-md bg-[#0b0d12]/90 border border-white/10 px-2.5 py-1.5 text-white transition-opacity duration-500 ${panelIdle && !moreOpen ? 'opacity-50' : 'opacity-100'}`}>
+                        {moreOpen && (
+                            // the rest: the effects switch, share, how it works, and the live effects (Space and Shift work without it)
+                            <div className="absolute bottom-full left-0 right-0 mb-1.5 flex flex-wrap items-center gap-1.5 rounded-md border border-white/10 bg-[#0b0d12]/95 p-2">
+                                <EffectsToggle />
                                 {FEATURES.share && <ShareButtons show={now} time={song.time} stage={stage} />}
                                 {FEATURES.howItWorks && (
                                     <button type="button" onClick={() => setExplain((x) => !x)} aria-pressed={explain}
-                                        className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-xs font-bold ${explain ? 'border-transparent bg-[#ff6a00] text-black' : 'border-white/15 bg-white/10 hover:bg-white/20'}`}>
+                                        className={`flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold ${explain ? 'border-transparent bg-[#ffb000] text-black' : 'border-white/15 bg-white/10 hover:bg-white/20'}`}>
                                         How it works
                                     </button>
                                 )}
-                            </>
-                        )}
-                        {/* Live effects on top of the show (it carries on): hold to fire, or hold the key */}
-                        {mode === 'song' && (
-                            <>
-                                {Object.entries(LIVE_FX).map(([which, fx]) => (
+                                {/* Live effects on top of the show (it carries on): hold to fire, or hold the key */}
+                                {mode === 'song' && Object.entries(LIVE_FX).map(([which, fx]) => (
                                     <button key={which} type="button" aria-pressed={liveOn[which]} aria-keyshortcuts={fx.key}
                                         onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); liveHold(which, true); }}
                                         onPointerUp={() => liveHold(which, false)} onPointerCancel={() => liveHold(which, false)} onLostPointerCapture={() => liveHold(which, false)}
                                         onContextMenu={(e) => e.preventDefault()}
                                         title="Hold to fire. The show carries on."
-                                        className={`shrink-0 select-none touch-none px-2 py-1 rounded-lg border text-xs font-black tracking-wide transition-colors ${liveOn[which] ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-purple-300' : 'bg-white/10 border-white/15 hover:bg-white/20'}`}>
-                                        {fx.label} <kbd className={`px-1 py-0.5 rounded font-mono text-xs font-normal ${liveOn[which] ? 'bg-black/20' : 'bg-white/15'}`}>{fx.key}</kbd>
+                                        className={`shrink-0 select-none touch-none px-2 py-1 rounded-md border text-xs font-semibold transition-colors ${liveOn[which] ? 'bg-[#ffb000] text-black border-transparent' : 'bg-white/10 border-white/15 hover:bg-white/20'}`}>
+                                        {fx.label} <kbd className={`px-1 rounded font-mono text-[10px] font-normal ${liveOn[which] ? 'bg-black/20' : 'bg-white/15'}`}>{fx.key}</kbd>
                                     </button>
                                 ))}
-                            </>
+                            </div>
                         )}
+                        <div className="flex items-center gap-2 text-xs">
+                            <div className="min-w-0 flex-1" title={now?.demo ? `${now.artist ? `${now.artist} · ` : ''}educational, non-commercial use only` : undefined}>
+                                <div className="font-semibold truncate leading-tight">{now.title}</div>
+                                {now?.demo && <div className="text-[10px] leading-tight text-slate-400 truncate">{now.artist ? `${now.artist} · ` : ''}educational, non-commercial use only</div>}
+                            </div>
+                            {/* the camera: the show's own, the audience's or the artist's view held, or walking in the crowd (keys 1-4) */}
+                            {mode === 'song' && (
+                                <div role="group" aria-label="Camera view" className="flex shrink-0 gap-0.5 rounded bg-white/5 p-0.5">
+                                    {VIEWS.map(([v, label], i) => (
+                                        <button key={v} type="button" onClick={() => pickView(v)} aria-pressed={view === v} aria-keyshortcuts={String(i + 1)} title={`${label} (${i + 1})`}
+                                            className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${view === v ? 'bg-[#ffb000] text-black' : 'text-slate-300 hover:bg-white/10'}`}>
+                                            {label}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                            <span className="shrink-0 font-mono text-[11px] text-slate-300">{fmt(song.time)} / {fmt(now.duration)}</span>
+                            <button type="button" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen}
+                                className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ${moreOpen ? 'bg-white/20' : 'bg-white/10 hover:bg-white/20'}`}>More</button>
+                            <button onClick={stopSong} aria-label="Stop concert mode" className="shrink-0 p-1 rounded bg-white/10 hover:bg-white/20"><Square className="w-3 h-3" /></button>
+                        </div>
+                        <div onClick={seek} role="slider" aria-label="Song position" aria-valuemin={0} aria-valuemax={Math.round(now.duration)} aria-valuenow={Math.round(song.time)} tabIndex={0}
+                            title={`${now.bpm} BPM${songSection ? ` · ${songSection.label ?? songSection.kind}` : ''}${mode === 'manual' ? ' · desk' : ''}`}
+                            className="relative mt-1 h-2.5 rounded-sm overflow-hidden cursor-pointer bg-white/5">
+                            {now.sections.map((s) => (
+                                <div key={s.start} title={`${s.label ?? s.kind} ${fmt(s.start)}`} className="absolute top-0 bottom-0 border-r border-black/60"
+                                    style={{ left: `${(s.start / now.duration) * 100}%`, width: `${((s.end - s.start) / now.duration) * 100}%`, background: `${SECTION_COLORS[s.kind]}55` }} />
+                            ))}
+                            <div className="absolute top-0 bottom-0 w-0.5 bg-white" style={{ left: `${(song.time / now.duration) * 100}%` }} />
                         </div>
                     </div>
                 )}

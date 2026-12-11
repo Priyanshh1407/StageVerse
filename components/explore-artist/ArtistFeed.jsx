@@ -21,37 +21,37 @@ export default function ArtistsFeed({
         {}
         <div className="relative w-full md:max-w-xl group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <Search className="w-5 h-5 text-gray-400 group-focus-within:text-[#ffb000] transition-colors" />
+            <Search className="w-5 h-5 text-slate-400 group-focus-within:text-[#ffb000] transition-colors" />
           </div>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="block w-full pl-11 pr-4 py-3 border border-gray-800 rounded-xl bg-[#18181B] text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#a855f7] focus:border-transparent shadow-sm text-sm transition-all"
+            className="block w-full pl-11 pr-4 py-3 border border-slate-800 rounded-xl bg-[#18181B] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#ffb000] focus:border-transparent shadow-sm text-sm transition-all"
             placeholder="Search artists, genres, or locations..." aria-label="Search artists, genres, or locations" />
         </div>
 
         <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
           <button
             onClick={onToggleFilters}
-            className="lg:hidden flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#18181B] border border-gray-800 text-white font-medium hover:border-[#a855f7] transition-all"
+            className="lg:hidden flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#18181B] border border-slate-800 text-white font-medium hover:border-[#ffb000] transition-all"
           >
             <SlidersHorizontal className="w-4 h-4" /> Filters
           </button>
 
           <div className="flex items-center gap-3">
-            <span className="text-sm text-gray-400 whitespace-nowrap hidden sm:inline">Sort By</span>
+            <span className="text-sm text-slate-400 whitespace-nowrap hidden sm:inline">Sort By</span>
             <div className="relative">
               <select
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
-                className="block w-40 pl-3 pr-10 py-2.5 text-sm border border-gray-800 focus:outline-none focus:ring-[#a855f7] focus:border-[#a855f7] rounded-lg bg-[#18181B] text-white appearance-none cursor-pointer hover:border-gray-600 transition-colors"
+                className="block w-40 pl-3 pr-10 py-2.5 text-sm border border-slate-800 focus:outline-none focus:ring-[#ffb000] focus:border-[#ffb000] rounded-lg bg-[#18181B] text-white appearance-none cursor-pointer hover:border-slate-600 transition-colors"
               >
                 <option value="popularity">Popularity</option>
                 <option value="name">A-Z</option>
                 <option value="newest">Newest</option>
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
                 <ChevronDown className="w-4 h-4" />
               </div>
             </div>
@@ -59,7 +59,7 @@ export default function ArtistsFeed({
         </div>
       </div>
 
-      <h1 className="text-2xl font-bold text-white mb-6 uppercase tracking-wide">Artists</h1>
+      <h1 className="text-2xl font-bold text-white mb-6 tracking-wide">Artists</h1>
 
       {isLoading ? (
         <div className="flex h-96 w-full items-center justify-center">
@@ -78,7 +78,7 @@ export default function ArtistsFeed({
             <div className="mt-12 flex justify-center">
               <button
                 onClick={onLoadMore}
-                className="bg-[#18181B] hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] hover:text-black text-white border border-gray-700 hover:border-[#a855f7] px-8 py-3 rounded-full font-bold transition-all flex items-center gap-2 shadow-lg group"
+                className="bg-[#18181B] hover:text-black text-white border border-slate-700 hover:border-[#ffb000] px-8 py-3 rounded-md font-bold transition-all flex items-center gap-2 shadow-lg group"
               >
                 Load More Artists
                 <ChevronDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
@@ -87,7 +87,7 @@ export default function ArtistsFeed({
           )}
         </>
       ) : (
-        <div className="flex flex-col items-center justify-center h-64 text-gray-400 border border-dashed border-gray-800 rounded-xl">
+        <div className="flex flex-col items-center justify-center h-64 text-slate-400 border border-dashed border-slate-800 rounded-xl">
           <p>No artists found.</p>
           <button onClick={() => setSearchQuery('')} className="text-[#ffb000] text-sm mt-2 hover:underline">Clear Search</button>
         </div>

@@ -37,7 +37,7 @@ export default function EventSelectionPage({ role = 'artist' }) {
             <div className="flex-1 p-4 md:p-8 overflow-y-auto">
                 <div className="max-w-4xl mx-auto space-y-12">
                     <header className="text-center space-y-4">
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white to-slate-500">
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
                             Pick a show
                         </h1>
                         <p className="text-slate-400 text-lg max-w-xl mx-auto">
@@ -54,12 +54,12 @@ export default function EventSelectionPage({ role = 'artist' }) {
                                 {i === upcoming.length && past.length > 0 && <h2 className="mb-4 mt-4 text-lg font-bold text-slate-300">Past shows</h2>}
                                 <Link
                                     href={`${linkPrefix}/${event._id}`}
-                                    className="group relative flex flex-col md:flex-row w-full bg-[#0d131a]/80 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden hover:border-[#a855f7]/50 transition-all duration-300 hover:shadow-[0_0_40px_-10px_rgba(255,106,0,0.2)]"
+                                    className="group relative flex flex-col md:flex-row w-full bg-[#0d131a]/90 border border-white/10 rounded-lg overflow-hidden hover:border-[#ffb000]/50 transition-all duration-300"
                                 >
                                     {}
                                     <div className="flex-1 p-6 flex gap-6 relative">
                                         {}
-                                        <div className="w-24 h-24 md:w-32 md:h-32 shrink-0 rounded-2xl overflow-hidden bg-slate-800 shadow-lg relative group-hover:scale-105 transition-transform duration-500">
+                                        <div className="w-24 h-24 md:w-32 md:h-32 shrink-0 rounded-lg overflow-hidden bg-slate-800 shadow-lg relative transition-transform duration-500">
                                             {eventImage(event) ? (
                                                 <img src={eventImage(event)} alt={event.title} className="w-full h-full object-cover" />
                                             ) : (
@@ -84,7 +84,7 @@ export default function EventSelectionPage({ role = 'artist' }) {
                                                     {event.venue?.name || event.city || "TBA"}
                                                 </div>
                                             </div>
-                                            <p className="text-sm text-slate-400 uppercase tracking-widest mt-1">
+                                            <p className="text-sm text-slate-400 mt-1">
                                                 {event.city}
                                             </p>
                                         </div>
@@ -111,8 +111,8 @@ export default function EventSelectionPage({ role = 'artist' }) {
                                     <div className="w-full md:w-72 bg-white/[0.02] p-6 flex flex-col justify-center items-center text-center space-y-4 relative">
 
                                         <div className="space-y-1">
-                                            {event === next && <p className="text-xs font-bold tracking-[0.2em] text-[#ffb000] uppercase">Next show</p>}
-                                            <div className="px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-[#050505] text-sm font-bold rounded shadow-[0_0_15px_rgba(255,106,0,0.4)] group-hover:scale-105 transition-transform flex items-center gap-2">
+                                            {event === next && <p className="text-xs font-bold text-[#ffb000]">Next show</p>}
+                                            <div className="px-4 py-2 bg-[#ffb000] text-[#050505] text-sm font-bold rounded transition-transform flex items-center gap-2">
                                                 Open the live console <ArrowRight className="w-4 h-4" aria-hidden />
                                             </div>
                                         </div>

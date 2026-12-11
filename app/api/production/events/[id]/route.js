@@ -8,11 +8,11 @@ import { verifyAuth } from '@/lib/auth';
 import { logActivity } from '@/lib/logger';
 function getTypeColor(type) {
     switch (type) {
-        case 'Touring': return 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]';
+        case 'Touring': return 'bg-[#ffb000]';
         case 'Festival': return 'bg-indigo-500';
         case 'Corporate': return 'bg-slate-600';
         case 'Theatre': return 'bg-amber-600';
-        default: return 'bg-gray-500';
+        default: return 'bg-slate-500';
     }
 }
 export async function PUT(req, { params }) {

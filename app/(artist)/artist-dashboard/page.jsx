@@ -84,7 +84,7 @@ export default function ArtistDashboard() {
     return (
       <div className="min-h-screen bg-[#f5f7f8] dark:bg-[#101b22] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-[#a855f7] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-[#ffb000] border-t-transparent rounded-full animate-spin"></div>
           <div className="text-slate-500 dark:text-slate-400 font-medium">Loading Tour Data...</div>
         </div>
       </div>
@@ -98,9 +98,9 @@ export default function ArtistDashboard() {
 
       {}
       {showAlertModal && data.alert && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowAlertModal(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90" onClick={() => setShowAlertModal(false)}>
           <div
-            className="bg-white dark:bg-[#1e2e38] rounded-2xl p-6 w-full max-w-lg shadow-2xl border border-red-500/30 outline-none"
+            className="bg-white dark:bg-[#1e2e38] rounded-lg p-6 w-full max-w-lg shadow-2xl border border-red-500/30 outline-none"
             onClick={e => e.stopPropagation()}
             tabIndex="-1" // Allow focus
             ref={(el) => el && el.focus()} // Auto-focus on mount
@@ -117,7 +117,7 @@ export default function ArtistDashboard() {
                 <div key={task._id} className="flex justify-between items-center p-4 rounded-xl bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition-colors group">
                   <div>
                     <p className="font-bold text-white">{task.title}</p>
-                    <p className="text-xs text-red-300 font-medium uppercase tracking-wide">High Priority • Due {task.dueDate || 'ASAP'}</p>
+                    <p className="text-xs text-red-300 font-medium tracking-wide">High Priority • Due {task.dueDate || 'ASAP'}</p>
                   </div>
                   <button
                     onClick={() => handleTaskComplete(task._id)}
@@ -159,10 +159,10 @@ export default function ArtistDashboard() {
             <p className="text-slate-500 dark:text-slate-400 mt-1">Overview of today&apos;s logistics and tour status.</p>
           </div>
 
-          <div className="flex items-center gap-2 bg-white dark:bg-[#1e2e38] p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div className="flex items-center gap-2 bg-white dark:bg-[#1e2e38] p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
 
-            <a href="/tech-rider#crew-messenger" className="group flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all hover:bg-indigo-50 dark:hover:bg-indigo-500/10 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">
-              <div className="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">
+            <a href="/tech-rider#crew-messenger" className="group flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-300">
+              <div className="p-1.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-500 dark:text-amber-300 transition-transform">
                 <MessageSquare className="w-4 h-4" />
               </div>
               <span>Message the crew</span>

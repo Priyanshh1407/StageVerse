@@ -53,20 +53,20 @@ export default function TrendingEvents({ events, isLoading }) {
               >
                 <Link
                   href={`/events/${event.id}`}
-                  className="group relative overflow-hidden rounded-2xl bg-[#0a0a0a] border border-white/5 transition-all hover:border-[#a855f7]/30 hover:shadow-[0_0_40px_-10px_rgba(255,106,0,0.3)] cursor-pointer block h-full"
+                  className="group relative overflow-hidden rounded-lg bg-[#0a0a0a] border border-white/5 transition-all hover:border-[#ffb000]/30 cursor-pointer block h-full"
                 >
 
-                  <div className="absolute top-4 right-4 z-20 bg-black/60 backdrop-blur-md rounded-lg px-3 py-1.5 text-center border border-white/10">
-                    <div className="text-xs text-[#ffb000] font-bold uppercase tracking-wider">{event.month}</div>
+                  <div className="absolute top-4 right-4 z-20 bg-black/90 rounded-lg px-3 py-1.5 text-center border border-white/10">
+                    <div className="text-xs text-[#ffb000] font-bold">{event.month}</div>
                     <div className="text-xl font-bold text-white leading-none">{event.date}</div>
                   </div>
 
                   <div className="relative aspect-[3/4] w-full overflow-hidden">
-                    <img src={event.image} alt={event.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <img src={event.image} alt={event.name} className="h-full w-full object-cover transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90"></div>
 
                     <div className="absolute top-4 left-4 z-20">
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-black/70 text-[#ffb000] border border-white/10 backdrop-blur-md">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-black/90 text-[#ffb000] border border-white/10">
                         {event.genre}
                       </span>
                     </div>
@@ -78,7 +78,7 @@ export default function TrendingEvents({ events, isLoading }) {
                         {event.location}
                       </div>
                       {}
-                      <div className={`w-full rounded-lg py-3 text-sm font-bold transition-all text-center ${event.price ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black group-hover:scale-105' : 'bg-white/10 border border-white/10 text-white group-hover:bg-white group-hover:text-black'}`}>
+                      <div className={`w-full rounded-lg py-3 text-sm font-bold transition-all text-center ${event.price ? 'bg-[#ffb000] text-black' : 'bg-white/10 border border-white/10 text-white group-hover:bg-white group-hover:text-black'}`}>
                         {event.price ? `View event • from ${formatPrice(event.price)}` : 'View event'}
                       </div>
                     </div>

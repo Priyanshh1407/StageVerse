@@ -246,7 +246,7 @@ export default function EventsPage() {
 
 function Header({ onMenuClick }) {
   return (
-    <header className="h-20 border-b border-[#2c3b47] flex items-center justify-between px-4 md:px-8 bg-[#101b22]/95 backdrop-blur-sm z-10 shrink-0">
+    <header className="h-20 border-b border-[#2c3b47] flex items-center justify-between px-4 md:px-8 bg-[#101b22]/95 z-10 shrink-0">
       <div className="flex items-center gap-4">
         <button onClick={onMenuClick} className="md:hidden text-[#90b2cb] hover:text-white min-h-11 min-w-11" aria-label="Open the menu" title="Open the menu">
           <Menu className="w-6 h-6" />
@@ -258,7 +258,7 @@ function Header({ onMenuClick }) {
       </div>
       <div className="flex items-center gap-4 md:gap-6">
         <div className="flex items-center gap-3 pl-4 border-l border-[#2c3b47]">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#ffb000] to-purple-500 p-[1px] cursor-pointer hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-full bg-[#ffb000] p-[1px] cursor-pointer transition-transform">
             <div className="w-full h-full rounded-full bg-[#101b22] relative overflow-hidden">
               <Image src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" alt="Profile" fill className="object-cover" />
             </div>
@@ -283,7 +283,7 @@ function EventsControlBar({ search, setSearch, statusFilter, setStatusFilter, on
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="block w-full pl-10 pr-3 py-2 bg-[#101b22] border border-[#2c3b47] rounded-lg text-sm text-white placeholder-[#90b2cb] focus:outline-none focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] transition-colors"
+            className="block w-full pl-10 pr-3 py-2 bg-[#101b22] border border-[#2c3b47] rounded-lg text-sm text-white placeholder-[#90b2cb] focus:outline-none focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] transition-colors"
             placeholder="Search events..."
             type="text" aria-label="Search events" />
         </div>
@@ -321,7 +321,7 @@ function EventsControlBar({ search, setSearch, statusFilter, setStatusFilter, on
       {}
       <button
         onClick={onCreate}
-        className="flex items-center gap-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black px-5 py-2.5 rounded-lg font-medium transition-all shadow-lg shadow-[#ff6a00]/20 w-full md:w-auto justify-center"
+        className="flex items-center gap-2 bg-[#ffb000] hover:brightness-110 text-black px-5 py-2.5 rounded-lg font-medium transition-all shadow-lg w-full md:w-auto justify-center"
       >
         <Plus className="w-5 h-5" />
         Create New Event
@@ -349,7 +349,7 @@ function EventsTable({ data, onDuplicate, onDelete, onEdit, onAnalytics, onViewL
     <div className="overflow-x-auto">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="bg-[#101b22]/50 border-b border-[#2c3b47] text-[#90b2cb] text-xs uppercase tracking-wider">
+          <tr className="bg-[#101b22]/50 border-b border-[#2c3b47] text-[#90b2cb] text-xs">
             <th className="px-6 py-4 font-medium w-[25%]">Event Name</th>
             <th className="px-6 py-4 font-medium">Artist</th>
             <th className="px-6 py-4 font-medium">Date & Time</th>
@@ -385,7 +385,7 @@ function EventRow({ event, onDuplicate, onDelete, onEdit, onAnalytics, onViewLiv
       case 'Draft': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
       case 'Completed': return 'bg-[#2c3b47] text-[#90b2cb] border-[#3e5060]';
       case 'Scheduled': return 'bg-purple-500/10 text-purple-400 border-purple-500/20';
-      default: return 'bg-gray-500/10 text-gray-400';
+      default: return 'bg-slate-500/10 text-slate-400';
     }
   };
 
@@ -395,15 +395,15 @@ function EventRow({ event, onDuplicate, onDelete, onEdit, onAnalytics, onViewLiv
       case 'Draft': return 'bg-amber-400';
       case 'Completed': return 'bg-[#90b2cb]';
       case 'Scheduled': return 'bg-purple-400';
-      default: return 'bg-gray-400';
+      default: return 'bg-slate-400';
     }
   };
 
   const getProgressColor = (status) => {
     if (status === 'Completed') return 'bg-[#90b2cb]';
-    if (status === 'Draft') return 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]';
-    if (status === 'Scheduled') return 'bg-gray-600';
-    return 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]';
+    if (status === 'Draft') return 'bg-[#ffb000]';
+    if (status === 'Scheduled') return 'bg-slate-600';
+    return 'bg-[#ffb000]';
   };
 
   return (
@@ -521,7 +521,7 @@ function Pagination({ currentPage, totalPages, totalItems, itemsPerPage, onPageC
             key={page}
             onClick={() => onPageChange(page)}
             className={`px-3 py-1.5 text-xs font-medium rounded shadow-sm transition-colors ${currentPage === page
-              ? 'text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110'
+              ? 'text-black bg-[#ffb000] hover:brightness-110'
               : 'text-[#90b2cb] hover:text-white hover:bg-[#2c3b47]'
               }`}
           >

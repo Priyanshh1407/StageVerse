@@ -43,7 +43,7 @@ export default function MemoryLightbox({ items, index, onClose, onIndex }) {
       role="dialog"
       aria-modal="true"
       aria-label={item.title || 'Memory'}
-      className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex flex-col animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] bg-black/90 flex flex-col animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div className="flex items-center justify-between px-4 py-3 text-slate-300 text-sm">

@@ -86,15 +86,15 @@ export default function LoadingScreen() {
                 <div className="w-64 max-w-[70vw]">
                     <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                         <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#ffb000] to-[#ff3df2] transition-[width] duration-500 ease-out"
+                            className="h-full rounded-full bg-[#ffb000] transition-[width] duration-500 ease-out"
                             style={{ width: `${Math.max(6, share * 100)}%` }}
                         />
                     </div>
-                    <p className="mt-3 text-center text-xs uppercase tracking-[0.25em] text-white/60">{label}</p>
+                    <p className="mt-3 text-center text-xs text-white/60">{label}</p>
                 </div>
                 {/* the events don't wait for the stage: straight past it (the stage keeps loading behind) */}
                 <button type="button" onClick={skip}
-                    className="min-h-11 rounded-full border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white/85 hover:bg-white/15">
+                    className="min-h-11 rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white/85 hover:bg-white/15">
                     Skip to events
                 </button>
             </div>

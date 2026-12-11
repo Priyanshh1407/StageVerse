@@ -10,7 +10,7 @@ function Avatar({ person }) {
     return person?.avatar
         // eslint-disable-next-line @next/next/no-img-element -- user avatars come from any host
         ? <img src={person.avatar} alt="" className="w-9 h-9 rounded-full object-cover shrink-0" />
-        : <span className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]`}>{initials(person?.name)}</span>;
+        : <span className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-black bg-[#ffb000]`}>{initials(person?.name)}</span>;
 }
 
 /**
@@ -83,8 +83,8 @@ export default function MessagesModal({ isOpen, onClose, start = null }) {
 
     return (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="Messages">
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-            <div className="relative w-full h-full sm:h-[600px] sm:max-w-2xl bg-white dark:bg-[#1a2632] sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700">
+            <div className="absolute inset-0 bg-black/90" onClick={onClose} />
+            <div className="relative w-full h-full sm:h-[600px] sm:max-w-2xl bg-white dark:bg-[#1a2632] sm:rounded-lg shadow-2xl overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-700">
                     <div className="flex items-center gap-2 min-w-0">
                         {active && (
@@ -116,12 +116,12 @@ export default function MessagesModal({ isOpen, onClose, start = null }) {
                                     </span>
                                     <span className="block text-xs text-slate-400 truncate">{c.last.mine ? 'You: ' : ''}{c.last.text}</span>
                                 </span>
-                                {c.unread > 0 && <span className="text-xs font-bold text-black rounded-full px-2 py-0.5 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]">{c.unread}</span>}
+                                {c.unread > 0 && <span className="text-xs font-bold text-black rounded-full px-2 py-0.5 bg-[#ffb000]">{c.unread}</span>}
                             </button>
                         ))}
                         {startable.length > 0 && (
                             <>
-                                <p className="px-3 pt-4 pb-2 text-xs font-bold uppercase tracking-widest text-slate-400">Start a conversation</p>
+                                <p className="px-3 pt-4 pb-2 text-xs font-bold text-slate-400">Start a conversation</p>
                                 {startable.map((f) => (
                                     <button key={f.id} type="button" onClick={() => openThread(f)} className="w-full flex items-center gap-3 p-3 rounded-xl text-left hover:bg-slate-100 dark:hover:bg-white/5">
                                         <Avatar person={f} />
@@ -137,7 +137,7 @@ export default function MessagesModal({ isOpen, onClose, start = null }) {
                             {thread.length === 0 && <p className="text-center text-sm text-slate-400 py-10">Say hi to {active.name}.</p>}
                             {thread.map((m) => (
                                 <div key={m.id} className={`flex ${m.mine ? 'justify-end' : 'justify-start'}`}>
-                                    <div className={`max-w-[78%] rounded-2xl px-3.5 py-2 text-sm ${m.mine ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black' : 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white'}`}>
+                                    <div className={`max-w-[78%] rounded-lg px-3.5 py-2 text-sm ${m.mine ? 'bg-[#ffb000] text-black' : 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white'}`}>
                                         <p className="whitespace-pre-wrap break-words">{m.text}</p>
                                         <p className={`mt-0.5 text-xs ${m.mine ? 'text-black/60' : 'text-slate-400'}`}>{when(m.createdAt)}</p>
                                     </div>
@@ -148,9 +148,9 @@ export default function MessagesModal({ isOpen, onClose, start = null }) {
                         <form onSubmit={send} className="flex items-center gap-2 p-3 border-t border-slate-200 dark:border-slate-700">
                             <label htmlFor="message-draft" className="sr-only">Message</label>
                             <input id="message-draft" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={1000} placeholder={`Message ${active.name}`} autoComplete="off"
-                                className="flex-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#a855f7] focus:ring-2 focus:ring-[#a855f7]/30" />
+                                className="flex-1 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#ffb000] focus:ring-2 focus:ring-[#ffb000]/30" />
                             <button type="submit" disabled={!draft.trim() || sending} aria-label="Send message"
-                                className="p-2.5 rounded-full text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] disabled:opacity-40 hover:brightness-110">
+                                className="p-2.5 rounded-full text-black bg-[#ffb000] disabled:opacity-40 hover:brightness-110">
                                 {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                             </button>
                         </form>

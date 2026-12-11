@@ -19,12 +19,12 @@ export default function PromptModal({ isOpen, onClose, onSubmit }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-[#101b22]/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-2xl bg-[#1a2c38] border border-[#223949] rounded-2xl shadow-2xl shadow-black/50 relative overflow-hidden animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-[#101b22]/90 animate-in fade-in duration-200">
+      <div className="w-full max-w-2xl bg-[#1a2c38] border border-[#223949] rounded-lg shadow-2xl shadow-black/50 relative overflow-hidden animate-in zoom-in-95 duration-200">
 
         {}
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#ff6a00]/20 rounded-full blur-[80px] pointer-events-none"></div>
-        <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+        <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-amber-500/10 rounded-full blur-[80px] pointer-events-none"></div>
 
         <div className="p-8 relative z-10 flex flex-col gap-6">
 
@@ -44,11 +44,11 @@ export default function PromptModal({ isOpen, onClose, onSubmit }) {
 
           {}
           <div>
-            <label className="block text-xs font-bold text-white uppercase tracking-wider mb-2">Prompt Instructions</label>
+            <label className="block text-xs font-bold text-white mb-2">Prompt Instructions</label>
             <textarea
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              className="w-full h-40 bg-[#101b22] border border-[#223949] rounded-xl p-4 text-white placeholder:text-[#90b2cb]/50 focus:ring-1 focus:ring-[#a855f7] focus:border-[#a855f7] resize-none text-base leading-relaxed custom-scrollbar shadow-inner outline-none transition-all"
+              className="w-full h-40 bg-[#101b22] border border-[#223949] rounded-xl p-4 text-white placeholder:text-[#90b2cb]/50 focus:ring-1 focus:ring-[#ffb000] focus:border-[#ffb000] resize-none text-base leading-relaxed custom-scrollbar shadow-inner outline-none transition-all"
               placeholder="Describe how you want the setlist to flow..." aria-label="Describe how you want the setlist to flow" />
           </div>
 
@@ -66,7 +66,7 @@ export default function PromptModal({ isOpen, onClose, onSubmit }) {
               </button>
               <button
                 onClick={() => onSubmit(prompt)}
-                className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-sm font-bold shadow-lg shadow-[#ff6a00]/25 hover:shadow-[#ff6a00]/40 transition-all whitespace-nowrap ring-1 ring-white/20"
+                className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-sm font-bold shadow-lg transition-all whitespace-nowrap ring-1 ring-white/20"
               >
                 Submit Optimized Flow
               </button>

@@ -21,7 +21,7 @@ export default function AddFixtureModal({ isOpen, onClose, onAdd }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 animate-in fade-in duration-200">
             <div className="bg-[#1a2632] border border-[#223949] w-full max-w-md rounded-xl shadow-2xl overflow-hidden">
 
                 {}
@@ -36,21 +36,21 @@ export default function AddFixtureModal({ isOpen, onClose, onAdd }) {
                 <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-5">
 
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Fixture Name</label>
+                        <label className="text-xs font-bold text-white/60 tracking-wide">Fixture Name</label>
                         <input
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="e.g. Clay Paky Sharpy"
-                            className="w-full bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#a855f7] outline-none transition-all"
+                            className="w-full bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#ffb000] outline-none transition-all"
                             autoFocus aria-label="Clay Paky Sharpy" />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Fixture Type</label>
+                        <label className="text-xs font-bold text-white/60 tracking-wide">Fixture Type</label>
                         <select
                             value={type}
                             onChange={(e) => setType(e.target.value)}
-                            className="w-full bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#a855f7] outline-none"
+                            className="w-full bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#ffb000] outline-none"
                          aria-label="Fixture Type">
                             <option>Speakers/PA</option>
                             <option>Spot</option>
@@ -63,14 +63,14 @@ export default function AddFixtureModal({ isOpen, onClose, onAdd }) {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Select Icon</label>
+                        <label className="text-xs font-bold text-white/60 tracking-wide">Select Icon</label>
                         <div className="flex gap-3">
                             {['Lightbulb', 'Zap', 'Scan', 'Speaker', 'Radio'].map((icn) => (
                                 <button
                                     key={icn}
                                     type="button"
                                     onClick={() => setIconType(icn)}
-                                    className={`p-3 rounded-lg border transition-all ${iconType === icn ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] border-[#a855f7] text-black' : 'bg-[#101b23] border-[#223949] text-white/50 hover:border-white/30'} min-h-11 min-w-11 inline-grid place-items-center`}
+                                    className={`p-3 rounded-lg border transition-all ${iconType === icn ? 'bg-[#ffb000] border-[#ffb000] text-black' : 'bg-[#101b23] border-[#223949] text-white/50 hover:border-white/30'} min-h-11 min-w-11 inline-grid place-items-center`}
                                  aria-label="Quick action" title="Quick action">
                                     {icn === 'Lightbulb' && <Lightbulb className="w-5 h-5" />}
                                     {icn === 'Zap' && <Zap className="w-5 h-5" />}
@@ -84,7 +84,7 @@ export default function AddFixtureModal({ isOpen, onClose, onAdd }) {
 
                     <button
                         type="submit"
-                        className="mt-2 w-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black font-bold py-3 rounded-lg transition-all active:scale-[0.98]"
+                        className="mt-2 w-full bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black font-bold py-3 rounded-lg transition-all active:scale-[0.98]"
                     >
                         Add to Grid
                     </button>

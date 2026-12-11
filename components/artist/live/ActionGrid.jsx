@@ -17,7 +17,7 @@ export default function ActionGrid({ status, onStartShow, onEncorePoll, onWarnin
                 desc="Alerts production & lighting desk. Initiates Intro Sequence 01."
             >
                 {status === 'Live' ? (
-                    <div className="w-full h-14 bg-green-500/10 border border-green-500/20 rounded-lg flex items-center justify-center gap-2 text-green-500 font-bold uppercase tracking-wider text-sm">
+                    <div className="w-full h-14 bg-green-500/10 border border-green-500/20 rounded-lg flex items-center justify-center gap-2 text-green-500 font-bold text-sm">
                         <Check className="w-5 h-5" /> Show is Live
                     </div>
                 ) : (
@@ -29,7 +29,7 @@ export default function ActionGrid({ status, onStartShow, onEncorePoll, onWarnin
             <ActionCard
                 icon={Vote}
                 iconColor="text-purple-500"
-                bgIcon="bg-purple-500/10"
+                bgIcon="bg-amber-500/10"
                 label="Fan Interaction"
                 title="Trigger Encore Poll"
                 desc="Activates 'Live Pulse' system. Audience votes for the final track."
@@ -67,10 +67,10 @@ export default function ActionGrid({ status, onStartShow, onEncorePoll, onWarnin
                         <div className="p-3 bg-red-500/10 rounded-lg text-red-500">
                             <Ban className="w-8 h-8" />
                         </div>
-                        <span className="text-xs font-bold text-red-500/50 uppercase tracking-widest">Emergency</span>
+                        <span className="text-xs font-bold text-red-500/50">Emergency</span>
                     </div>
                     <div>
-                        <h3 className="text-2xl font-bold text-red-500 uppercase mb-2">
+                        <h3 className="text-2xl font-bold text-red-500 mb-2">
                             {status === 'Paused' ? 'Show Paused' : 'Technical Pause'}
                         </h3>
                         <p className="text-slate-500 dark:text-[#90b2cb] text-sm leading-relaxed">Cuts audio, brings up house lights partially. Use only in emergencies.</p>
@@ -126,12 +126,12 @@ function SlideToConfirm({ onConfirm }) {
     return (
         <div
             ref={containerRef}
-            className="relative w-full h-14 rounded-lg overflow-hidden border border-[#a855f7]/30 bg-[#ff6a00]/5 select-none touch-none"
+            className="relative w-full h-14 rounded-lg overflow-hidden border border-[#ffb000]/30 bg-[#ff6a00]/5 select-none touch-none"
         >
             {}
             <div
                 style={{ width: `${sliderWidth}px` }}
-                className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] transition-all duration-75 ease-linear"
+                className="absolute inset-y-0 left-0 bg-[#ffb000] transition-all duration-75 ease-linear"
             ></div>
 
             {}
@@ -141,14 +141,14 @@ function SlideToConfirm({ onConfirm }) {
                 onPointerUp={handlePointerUp}
                 onPointerLeave={handlePointerUp} // Safety fallback
                 style={{ left: `${sliderWidth}px` }}
-                className="absolute inset-y-0 w-14 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] flex items-center justify-center cursor-grab active:cursor-grabbing hover:brightness-110 shadow-xl z-10 transition-all duration-75 ease-linear"
+                className="absolute inset-y-0 w-14 bg-[#ffb000] flex items-center justify-center cursor-grab active:cursor-grabbing hover:brightness-110 shadow-xl z-10 transition-all duration-75 ease-linear"
             >
                 <ChevronsRight className="text-white w-6 h-6" />
             </div>
 
             {}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-                <span className="pl-10 text-[#ff6a00] font-bold uppercase tracking-wider text-sm opacity-80">
+                <span className="pl-10 text-[#ff6a00] font-bold text-sm opacity-80">
                     Slide to Start
                 </span>
             </div>
@@ -163,10 +163,10 @@ function ActionCard({ children, icon: Icon, iconColor, bgIcon, label, title, des
                     <div className={`p-3 rounded-lg ${bgIcon} ${iconColor}`}>
                         <Icon className="w-8 h-8" />
                     </div>
-                    <span className="text-xs font-bold text-slate-400 dark:text-[#587386] uppercase tracking-widest">{label}</span>
+                    <span className="text-xs font-bold text-slate-400 dark:text-[#587386]">{label}</span>
                 </div>
                 <div>
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white uppercase mb-2">{title}</h3>
+                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{title}</h3>
                     <p className="text-slate-500 dark:text-[#90b2cb] text-sm leading-relaxed">{desc}</p>
                 </div>
             </div>
@@ -181,7 +181,7 @@ function SimpleButton({ icon: Icon, label, onClick }) {
     return (
         <button
             onClick={onClick}
-            className="w-full h-14 bg-[#223949] hover:bg-[#2c4759] text-white rounded-lg font-bold uppercase tracking-wider text-sm transition-all flex items-center justify-center gap-2 active:scale-95"
+            className="w-full h-14 bg-[#223949] hover:bg-[#2c4759] text-white rounded-lg font-bold text-sm transition-all flex items-center justify-center gap-2 active:scale-95"
         >
             <Icon className="w-5 h-5" />
             {label}

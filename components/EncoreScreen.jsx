@@ -31,7 +31,7 @@ export default function EncoreScreen({ winnerName, onClose }) {
       {}
       <button 
         onClick={onClose}
-        className="absolute top-6 right-6 z-50 p-2 text-white/20 hover:text-white bg-black/50 rounded-full backdrop-blur-md transition-colors border border-white/10"
+        className="absolute top-6 right-6 z-50 p-2 text-white/20 hover:text-white bg-black/90 rounded-full transition-colors border border-white/10"
         title="Close Stage Screen"
       >
         <X className="w-6 h-6" />
@@ -42,28 +42,28 @@ export default function EncoreScreen({ winnerName, onClose }) {
         
         {}
         <div className="mb-4 sm:mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-500 fill-mode-forwards opacity-0" style={{ animationDelay: '500ms', animationFillMode: 'forwards' }}>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#ff6a00] font-bold tracking-[0.2em] text-xs sm:text-sm uppercase backdrop-blur-md">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#ff6a00] font-bold text-xs sm:text-sm">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ffb000] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ffb000]"></span>
             </span>
             Winner Selected
           </span>
         </div>
 
         {}
-        <h1 className="text-white font-black tracking-tighter text-[12vw] leading-[0.9] text-center uppercase drop-shadow-2xl break-words w-full max-w-7xl">
+        <h1 className="text-white font-black tracking-tighter text-[12vw] leading-[0.9] text-center drop-shadow-2xl break-words w-full max-w-7xl">
           {winnerName || "MIDNIGHT CITY"}
         </h1>
 
         {}
-        <p className="mt-6 text-white/40 font-bold tracking-[0.3em] text-lg sm:text-xl md:text-2xl uppercase">
+        <p className="mt-6 text-white/40 font-bold text-lg sm:text-xl md:text-2xl">
           Live Audience Poll
         </p>
 
         {}
         <div className="absolute -bottom-32 w-64 h-1 bg-white/10 rounded-full overflow-hidden">
-             <div className="h-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] w-full animate-[shrink_20s_linear_forwards]" style={{ animationName: 'shrinkWidth' }}></div>
+             <div className="h-full bg-[#ffb000] w-full animate-[shrink_20s_linear_forwards]" style={{ animationName: 'shrinkWidth' }}></div>
         </div>
 
       </div>
@@ -73,7 +73,7 @@ export default function EncoreScreen({ winnerName, onClose }) {
         <div className="flex items-center gap-3">
           <div className="flex flex-col items-end">
             <Logo size="lg" />
-            <span className="text-white/60 text-xs tracking-[0.2em] uppercase leading-none mt-1">Live OS</span>
+            <span className="text-white/60 text-xs leading-none mt-1">Live OS</span>
           </div>
         </div>
       </div>

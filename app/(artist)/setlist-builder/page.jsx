@@ -249,7 +249,7 @@ function SetlistBuilderContent() {
 
       const json = await res.json();
       if (json.success) {
-        toast.success(`🎉 ${guestlistUser.name} added to guestlist!`);
+        toast.success(`${guestlistUser.name} is on the guestlist.`);
         setGuestlistUser(null); // Close confirmation
       } else {
         toast.error(json.error || "Failed to add to guestlist");
@@ -275,13 +275,13 @@ function SetlistBuilderContent() {
               <button
                 key={evt._id}
                 onClick={() => setSelectedEventId(evt._id)}
-                className="flex flex-col text-left bg-[#101b23] border border-[#315168] hover:border-[#a855f7] hover:bg-[#182934] rounded-xl overflow-hidden transition-all group shadow-lg"
+                className="flex flex-col text-left bg-[#101b23] border border-[#315168] hover:border-[#ffb000] hover:bg-[#182934] rounded-xl overflow-hidden transition-all group shadow-lg"
               >
                 <div className="h-32 bg-slate-800 relative w-full">
                   {}
-                  <img src={evt.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745"} alt={evt.artist} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={evt.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745"} alt={evt.artist} className="w-full h-full object-cover transition-transform duration-500" />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
-                  <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur px-2 py-1 rounded text-xs font-mono text-white">
+                  <div className="absolute bottom-3 left-3 bg-black/90 px-2 py-1 rounded text-xs font-mono text-white">
                     {new Date(evt.date).toLocaleDateString()}
                   </div>
                 </div>
@@ -324,7 +324,7 @@ function SetlistBuilderContent() {
           >
             Setlist Builder
             {viewMode === 'builder' && (
-              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] shadow-[0_0_10px_#ff6a00] rounded-t-full" />
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffb000] rounded-t-full" />
             )}
           </button>
           <button
@@ -333,7 +333,7 @@ function SetlistBuilderContent() {
           >
             Guestlist Manager
             {viewMode === 'guestlist' && (
-              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] shadow-[0_0_10px_#ff6a00] rounded-t-full" />
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffb000] rounded-t-full" />
             )}
           </button>
         </div>
@@ -346,7 +346,7 @@ function SetlistBuilderContent() {
               <button
                 onClick={handleAiSuggestClick}
                 disabled={isAiLoading}
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold shadow-lg transition-all disabled:opacity-50 min-h-11 min-w-11"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-500 text-white font-bold shadow-lg transition-all disabled:opacity-50 min-h-11 min-w-11"
                aria-label="Ask the AI" title="Ask the AI">
                 {isAiLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
                 {isAiLoading ? "Dreaming..." : "Suggest Songs with AI"}
@@ -385,11 +385,11 @@ function SetlistBuilderContent() {
 
       {}
       {isAiModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setIsAiModalOpen(false)}>
-          <div className="bg-[#1e2e38] border border-[#315168] rounded-2xl p-6 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90" onClick={() => setIsAiModalOpen(false)}>
+          <div className="bg-[#1e2e38] border border-[#315168] rounded-lg p-6 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-purple-400" />
+                <Sparkles className="w-5 h-5 text-amber-300" />
                 Customize AI Vibe
               </h3>
               <button onClick={() => setIsAiModalOpen(false)} className="text-slate-400 hover:text-white">✕</button>
@@ -398,7 +398,7 @@ function SetlistBuilderContent() {
             <p className="text-sm text-slate-400 mb-3">Describe the vibe you want (e.g., &quot;Sad acoustic ballads&quot; or &quot;High energy 80s rock&quot;).</p>
 
             <textarea
-              className="w-full bg-[#101b23] border border-[#315168] rounded-xl p-4 text-white text-sm focus:outline-none focus:border-purple-500 min-h-[100px] mb-6"
+              className="w-full bg-[#101b23] border border-[#315168] rounded-xl p-4 text-white text-sm focus:outline-none focus:border-amber-500 min-h-[100px] mb-6"
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
               placeholder="Enter your prompt here..." aria-label="Enter your prompt here" />
@@ -412,9 +412,9 @@ function SetlistBuilderContent() {
               </button>
               <button
                 onClick={executeAiGeneration}
-                className="px-6 py-2 rounded-lg text-sm font-bold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-500/20"
+                className="px-6 py-2 rounded-lg text-sm font-bold bg-amber-500 text-white shadow-lg"
               >
-                Generate Magic
+                Build the setlist
               </button>
             </div>
           </div>

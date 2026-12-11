@@ -103,7 +103,7 @@ export default function SocialPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search friends..."
-                  className="w-full bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-lg py-2 pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-[#a855f7]" aria-label="Search friends" />
+                  className="w-full bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-lg py-2 pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-[#ffb000]" aria-label="Search friends" />
               </div>
             </div>
 
@@ -116,7 +116,7 @@ export default function SocialPage() {
                     <h3 className="text-lg font-bold flex items-center gap-2 mb-4"><Ticket className="w-5 h-5 text-[#ff6a00]" />Shows your friends are going to</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {goingWith.map((event) => (
-                        <div key={event.id} className="flex gap-4 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+                        <div key={event.id} className="flex gap-4 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-lg p-4">
                           <div className="relative w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-slate-800">
                             {event.image && <Image src={event.image} alt={event.title} fill sizes="96px" className="object-cover" />}
                           </div>
@@ -151,7 +151,7 @@ export default function SocialPage() {
                   {shownFollowing.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {shownFollowing.map((f) => (
-                        <div key={f.id} className="bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-3">
+                        <div key={f.id} className="bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-lg p-5 flex flex-col gap-3">
                           <div className="flex items-center gap-3">
                             <Avatar name={f.name} src={f.avatar} />
                             <div className="min-w-0">
@@ -176,7 +176,7 @@ export default function SocialPage() {
                       ))}
                     </div>
                   ) : (
-                    <div className="py-10 text-center text-slate-400 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl">
+                    <div className="py-10 text-center text-slate-400 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-lg">
                       {q ? 'No friends match your search.' : 'You are not following anyone yet. Start with the people below, or find shows on '}
                       {!q && <Link href="/discover" className="text-[#ff6a00] font-medium">Discover</Link>}
                     </div>
@@ -188,7 +188,7 @@ export default function SocialPage() {
                     <h3 className="text-lg font-bold flex items-center gap-2 mb-4"><UserPlus className="w-5 h-5 text-[#ff6a00]" />People going to your shows</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {suggestions.map((p) => (
-                        <div key={p.id} className="bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex items-center gap-3">
+                        <div key={p.id} className="bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-lg p-5 flex items-center gap-3">
                           <Avatar name={p.name} src={p.avatar} />
                           <div className="min-w-0 flex-1">
                             <p className="font-bold truncate">{p.name}</p>
@@ -197,7 +197,7 @@ export default function SocialPage() {
                           <button
                             onClick={() => setFollow(p, true)}
                             disabled={busy === p.id}
-                            className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black disabled:opacity-50"
+                            className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-bold bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black disabled:opacity-50"
                           >
                             <UserPlus className="w-4 h-4" /> Follow
                           </button>

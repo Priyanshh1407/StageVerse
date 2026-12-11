@@ -140,7 +140,7 @@ export default function MemoryVaultPage() {
               </div>
               <button 
                 onClick={() => setIsUploadModalOpen(true)}
-                className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black rounded-xl text-sm font-bold shadow-lg shadow-[#ff6a00]/20 transition-all hover:-translate-y-0.5"
+                className="flex items-center justify-center gap-2 px-6 py-3 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black rounded-xl text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5"
               >
                 <Plus className="w-5 h-5" />
                 Upload New Memories
@@ -148,14 +148,14 @@ export default function MemoryVaultPage() {
             </div>
 
             {}
-            <div className="bg-white dark:bg-[#1a2632] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div className="bg-white dark:bg-[#1a2632] p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
               
               <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto overflow-x-auto pb-1 md:pb-0 no-scrollbar">
                 
                 {}
                 <div className="relative group min-w-[140px]">
                   <select 
-                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm font-medium rounded-lg py-2 pl-3 pr-10 focus:ring-2 focus:ring-[#a855f7] cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2a35] transition-colors appearance-none outline-none"
+                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm font-medium rounded-lg py-2 pl-3 pr-10 focus:ring-2 focus:ring-[#ffb000] cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2a35] transition-colors appearance-none outline-none"
                     value={selectedArtist}
                     onChange={(e) => setSelectedArtist(e.target.value)}
                   >
@@ -167,7 +167,7 @@ export default function MemoryVaultPage() {
                 {}
                 <div className="relative group min-w-[140px]">
                   <select 
-                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm font-medium rounded-lg py-2 pl-3 pr-10 focus:ring-2 focus:ring-[#a855f7] cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2a35] transition-colors appearance-none outline-none"
+                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm font-medium rounded-lg py-2 pl-3 pr-10 focus:ring-2 focus:ring-[#ffb000] cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2a35] transition-colors appearance-none outline-none"
                     value={selectedVenue}
                     onChange={(e) => setSelectedVenue(e.target.value)}
                   >
@@ -179,7 +179,7 @@ export default function MemoryVaultPage() {
                 {}
                 <div className="relative group min-w-[140px]">
                   <select 
-                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm font-medium rounded-lg py-2 pl-3 pr-10 focus:ring-2 focus:ring-[#a855f7] cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2a35] transition-colors appearance-none outline-none"
+                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm font-medium rounded-lg py-2 pl-3 pr-10 focus:ring-2 focus:ring-[#ffb000] cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2a35] transition-colors appearance-none outline-none"
                     value={selectedYear}
                     onChange={(e) => setSelectedYear(e.target.value)}
                   >
@@ -193,7 +193,7 @@ export default function MemoryVaultPage() {
                 <div className="relative flex-1 md:w-64">
                   <Search className="absolute left-3 top-2.5 text-slate-400 w-4 h-4" />
                   <input 
-                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm rounded-lg py-2 pl-10 pr-4 placeholder-slate-500 focus:ring-2 focus:ring-[#a855f7] outline-none" 
+                    className="w-full bg-slate-50 dark:bg-[#151f28] border-none text-slate-900 dark:text-white text-sm rounded-lg py-2 pl-10 pr-4 placeholder-slate-500 focus:ring-2 focus:ring-[#ffb000] outline-none" 
                     placeholder="Search memories..." 
                     type="text"
                     value={searchQuery}
@@ -208,9 +208,9 @@ export default function MemoryVaultPage() {
               {}
               <div 
                 onClick={() => setIsUploadModalOpen(true)}
-                className="group relative rounded-2xl overflow-hidden cursor-pointer border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center p-6 hover:bg-slate-50 dark:hover:bg-[#1e2a35] transition-colors"
+                className="group relative rounded-lg overflow-hidden cursor-pointer border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center p-6 hover:bg-slate-50 dark:hover:bg-[#1e2a35] transition-colors"
               >
-                <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 transition-transform">
                   <Plus className="text-slate-400 dark:text-slate-500 w-8 h-8" />
                 </div>
                 <p className="text-slate-900 dark:text-white font-bold text-sm">Add New Memory</p>
@@ -260,7 +260,7 @@ export default function MemoryVaultPage() {
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black rounded-full shadow-lg hover:bg-[#ff6a00]/90 hover:bg-none transition-all z-50 animate-in fade-in slide-in-from-bottom-4"
+          className="fixed bottom-8 right-8 p-3 bg-[#ffb000] text-black rounded-full shadow-lg hover:bg-[#ff6a00]/90 hover:bg-none transition-all z-50 animate-in fade-in slide-in-from-bottom-4"
           aria-label="Scroll to top"
         >
           <ArrowUp className="w-6 h-6" />
@@ -301,7 +301,7 @@ function MemoryCard({ item, onOpen }) {
   if (item.type === 'video') {
     return (
       <div 
-        className="group relative rounded-2xl overflow-hidden cursor-pointer sm:col-span-2 sm:row-span-2 shadow-md bg-black"
+        className="group relative rounded-lg overflow-hidden cursor-pointer sm:col-span-2 sm:row-span-2 shadow-md bg-black"
         onClick={onOpen}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
@@ -313,7 +313,7 @@ function MemoryCard({ item, onOpen }) {
           muted 
           loop 
           playsInline
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-700"
         />
         <div className={overlayClasses}>
           <div className="flex justify-end gap-2">
@@ -322,7 +322,7 @@ function MemoryCard({ item, onOpen }) {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-2 py-1 rounded bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-xs font-bold uppercase">Video</span>
+              <span className="px-2 py-1 rounded bg-[#ffb000] text-black text-xs font-bold">Video</span>
               <span className="text-slate-200 text-xs font-medium">{item.duration}</span>
             </div>
             <h3 className="text-white font-bold text-2xl leading-tight">{item.title}</h3>
@@ -332,7 +332,7 @@ function MemoryCard({ item, onOpen }) {
           </div>
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300">
-          <div className="bg-white/20 backdrop-blur-sm p-4 rounded-full border border-white/30 shadow-2xl">
+          <div className="bg-white/20 p-4 rounded-full border border-white/30 shadow-2xl">
             <Play className="text-white w-12 h-12 fill-white" />
           </div>
         </div>
@@ -341,9 +341,9 @@ function MemoryCard({ item, onOpen }) {
   }
   if (item.type === 'ticket') {
     return (
-      <div onClick={onOpen} className="group relative rounded-2xl overflow-hidden cursor-pointer bg-[#223949] border border-slate-700/50 border-dashed flex flex-col shadow-sm">
+      <div onClick={onOpen} className="group relative rounded-lg overflow-hidden cursor-pointer bg-[#223949] border border-slate-700/50 border-dashed flex flex-col shadow-sm">
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center relative z-10">
-          <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 group-hover:bg-[#ff6a00]/20 group-hover:scale-110 transition-all duration-300">
+          <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 group-hover:bg-[#ff6a00]/20 transition-all duration-300">
             <Ticket className="text-slate-400 w-8 h-8 group-hover:text-[#ff6a00] transition-colors" />
           </div>
           <p className="text-slate-400 text-xs font-mono tracking-widest uppercase mb-1">Digital Stub</p>
@@ -358,9 +358,9 @@ function MemoryCard({ item, onOpen }) {
 
   if (item.type === 'map') {
     return (
-      <div onClick={onOpen} className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-sm bg-slate-800">
+      <div onClick={onOpen} className="group relative rounded-lg overflow-hidden cursor-pointer shadow-sm bg-slate-800">
         <div className="w-full h-full relative">
-           <Image src={item.image} alt={item.title} fill className="object-cover opacity-60 transition-transform duration-500 group-hover:scale-110" />
+           <Image src={item.image} alt={item.title} fill className="object-cover opacity-60 transition-transform duration-500" />
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
           <div className="w-12 h-12 rounded-full bg-[#ff6a00]/20 flex items-center justify-center mb-2">
@@ -374,8 +374,8 @@ function MemoryCard({ item, onOpen }) {
   }
 
   return (
-    <div onClick={onOpen} className={`group relative rounded-2xl overflow-hidden cursor-pointer shadow-sm ${item.type === 'album' ? 'row-span-2' : ''}`}>
-      <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
+    <div onClick={onOpen} className={`group relative rounded-lg overflow-hidden cursor-pointer shadow-sm ${item.type === 'album' ? 'row-span-2' : ''}`}>
+      <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-500" />
       <div className={overlayClasses.replace('p-6', 'p-4')}>
         <div className="flex justify-end gap-2 translate-y-[-10px] group-hover:translate-y-0 transition-transform duration-300">
           <ActionIcon icon={Share2} />
@@ -391,7 +391,7 @@ function MemoryCard({ item, onOpen }) {
 
 function ActionIcon({ icon: Icon }) {
   return (
-    <button className="p-2 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-white/20 transition-colors">
+    <button className="p-2 bg-white/10 rounded-full text-white hover:bg-white/20 transition-colors">
       <Icon className="w-4 h-4" />
     </button>
   );

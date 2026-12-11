@@ -50,14 +50,14 @@ export default function PollSelectionModal({ isOpen, onClose, onSelect, eventId 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050505]/90 backdrop-blur-md p-4 animate-in fade-in duration-200">
-      <div className="w-full max-w-lg bg-[#101b22] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050505]/90 p-4 animate-in fade-in duration-200">
+      <div className="w-full max-w-lg bg-[#101b22] border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col">
 
         {}
         <div className="p-6 border-b border-white/5 flex justify-between items-center bg-[#15232d]">
           <div>
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <BarChart2 className="w-5 h-5 text-purple-400" />
+              <BarChart2 className="w-5 h-5 text-amber-300" />
               Select Poll to Trigger
             </h2>
             <p className="text-slate-400 text-xs mt-1">Choose a configured poll to push to the audience.</p>
@@ -73,25 +73,25 @@ export default function PollSelectionModal({ isOpen, onClose, onSelect, eventId 
             <button
               key={poll.id}
               onClick={() => onSelect(poll)}
-              className="group flex items-center justify-between p-4 rounded-xl bg-[#0a1116] border border-white/5 hover:border-purple-500/50 hover:bg-[#1a1a2e] transition-all text-left"
+              className="group flex items-center justify-between p-4 rounded-xl bg-[#0a1116] border border-white/5 hover:border-amber-500/50 hover:bg-[#1a1a2e] transition-all text-left"
             >
               <div className="flex items-start gap-4">
-                <div className={`mt-1 w-3 h-3 rounded-full ${poll.type === 'Ready' ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]' : 'bg-amber-500/50'}`}></div>
+                <div className={`mt-1 w-3 h-3 rounded-full ${poll.type === 'Ready' ? 'bg-emerald-400' : 'bg-amber-500/50'}`}></div>
                 <div>
-                  <h3 className="text-white font-bold text-base group-hover:text-purple-300 transition-colors">{poll.title}</h3>
+                  <h3 className="text-white font-bold text-base group-hover:text-amber-300 transition-colors">{poll.title}</h3>
                   <div className="flex items-center gap-3 mt-1">
                     <span className="text-xs text-slate-400 font-mono bg-white/5 px-1.5 py-0.5 rounded">{poll.options} Options</span>
                     <span className="text-xs text-slate-400">Trigger: {poll.trigger}</span>
                   </div>
                 </div>
               </div>
-              <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-purple-400 group-hover:translate-x-1 transition-all" />
+              <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-amber-300 group-hover:translate-x-1 transition-all" />
             </button>
           ))}
         </div>
 
         <div className="p-4 bg-[#0a1116] border-t border-white/5 text-center">
-          <p className="text-xs text-slate-400 uppercase tracking-widest">StageVerse Live Control</p>
+          <p className="text-xs text-slate-400">StageVerse Live Control</p>
         </div>
       </div>
     </div>

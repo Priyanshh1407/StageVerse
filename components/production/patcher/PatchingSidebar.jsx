@@ -179,7 +179,7 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
       <div className="flex-none p-6 border-b border-[#2c3e50] bg-[#16202a]">
         <h1 className="text-white font-bold text-xl tracking-tight leading-none">Intelligent Patch Studio</h1>
         <div className="flex items-center gap-2 mt-2">
-          <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] animate-pulse"></span>
+          <span className="w-2 h-2 rounded-full bg-[#ffb000]"></span>
           <p className="text-xs text-[#90b2cb] font-mono uppercase tracking-wide truncate">
             {showName || 'Active Show'}
           </p>
@@ -189,17 +189,17 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
       {}
       <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8 min-h-0">
         <div>
-          <h2 className="text-white font-bold text-xs uppercase tracking-[0.2em] text-[#90b2cb] border-b border-[#2c3e50] pb-3 mb-6 flex items-center gap-2">
+          <h2 className="text-white font-bold text-xs text-[#90b2cb] border-b border-[#2c3e50] pb-3 mb-6 flex items-center gap-2">
             <Settings2 className="w-4 h-4" /> Patching Controls
           </h2>
 
           <div className="space-y-5 mb-6">
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-bold text-[#90b2cb] uppercase tracking-wide">Fixture Profile</label>
+                <label className="block text-xs font-bold text-[#90b2cb] tracking-wide">Fixture Profile</label>
                 <button
                   onClick={() => setShowModal(true)}
-                  className="text-xs text-orange-400 hover:text-orange-300 flex items-center gap-1 font-bold uppercase tracking-wider"
+                  className="text-xs text-orange-400 hover:text-orange-300 flex items-center gap-1 font-bold"
                 >
                   <PlusCircle className="w-3 h-3" /> New Profile
                 </button>
@@ -210,7 +210,7 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
                   value={selectedProfileId}
                   onChange={(e) => setSelectedProfileId(e.target.value)}
                   disabled={isLoadingProfiles}
-                  className="w-full bg-[#0b1219] border border-[#2c3e50] text-white rounded-lg pl-4 pr-10 py-3 appearance-none focus:outline-none focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] text-sm font-medium transition-all hover:border-[#4a6f8a] cursor-pointer disabled:opacity-50"
+                  className="w-full bg-[#0b1219] border border-[#2c3e50] text-white rounded-lg pl-4 pr-10 py-3 appearance-none focus:outline-none focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] text-sm font-medium transition-all hover:border-[#4a6f8a] cursor-pointer disabled:opacity-50"
                 >
                   {isLoadingProfiles ? <option>Loading...</option> : (
                     profiles.length > 0 ? (
@@ -237,17 +237,17 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#ffb000] mb-2 uppercase tracking-wide flex items-center gap-1.5">
+            <label className="block text-xs font-bold text-[#ffb000] mb-2 tracking-wide flex items-center gap-1.5">
               <Wand2 className="w-4 h-4" /> AI Logic / Constraints
             </label>
             <div className="relative">
               <textarea
                 value={logic}
                 onChange={(e) => setLogic(e.target.value)}
-                className="w-full h-40 bg-[#0b1219] border border-[#2c3e50] rounded-lg p-4 text-sm text-gray-300 focus:outline-none focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] placeholder:text-gray-600 resize-none font-mono leading-relaxed shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)]"
+                className="w-full h-40 bg-[#0b1219] border border-[#2c3e50] rounded-lg p-4 text-sm text-slate-300 focus:outline-none focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] placeholder:text-slate-600 resize-none font-mono leading-relaxed shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)]"
                 placeholder="Patch these fixtures sequentially, but skip channels 50-60 due to a bad dimmer."
                aria-label="Patch these fixtures sequentially, but skip channels 50-60 due to a bad dimmer"></textarea>
-              <div className="absolute bottom-3 right-3 text-xs text-gray-400 font-mono">AI-ENABLED</div>
+              <div className="absolute bottom-3 right-3 text-xs text-slate-400 font-mono">AI-ENABLED</div>
             </div>
           </div>
         </div>
@@ -258,7 +258,7 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
         <button
           onClick={handleCalculate}
           disabled={isGenerating}
-          className="w-full py-4 bg-gradient-to-r from-[#ffb000] to-[#ff3d7a] hover:from-[#ffb000] hover:to-[#ff3d7a] text-black font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-orange-900/20 transition-all flex items-center justify-center gap-2 text-sm transform active:scale-[0.98] border border-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
+          className="w-full py-4 bg-[#ffb000] text-black font-bold rounded-lg shadow-lg transition-all flex items-center justify-center gap-2 text-sm transform active:scale-[0.98] border border-amber-500/30 disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
          aria-label="Ask the AI" title="Ask the AI">
           {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : <Wand2 className="w-5 h-5 fill-none" />}
           {isGenerating ? 'Thinking...' : 'Calculate & Append'}
@@ -267,26 +267,26 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
 
       {}
       {showModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
           <div className="bg-[#16202a] border border-[#2c3e50] rounded-xl shadow-2xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between p-4 border-b border-[#2c3e50] bg-[#111]">
               <h3 className="text-white font-bold">Create New Fixture</h3>
-              <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Close" title="Close"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Close" title="Close"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={handleCreateProfile} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-gray-400 mb-1">Manufacturer</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">Manufacturer</label>
                 <input
-                  className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                  className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                   placeholder="e.g. Clay Paky"
                   value={newManufacturer}
                   onChange={e => setNewManufacturer(e.target.value)}
                   required aria-label="Clay Paky" />
               </div>
               <div>
-                <label className="block text-xs font-bold text-gray-400 mb-1">Model Name</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">Model Name</label>
                 <input
-                  className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                  className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                   placeholder="e.g. Sharpy"
                   value={newModel}
                   onChange={e => setNewModel(e.target.value)}
@@ -294,18 +294,18 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-400 mb-1">Mode Name</label>
+                  <label className="block text-xs font-bold text-slate-400 mb-1">Mode Name</label>
                   <input
-                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                     value={newModeName}
                     onChange={e => setNewModeName(e.target.value)}
                     required aria-label="Mode Name" />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-400 mb-1">Channels</label>
+                  <label className="block text-xs font-bold text-slate-400 mb-1">Channels</label>
                   <input
                     type="number"
-                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                    className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                     value={newChannels}
                     onChange={e => setNewChannels(e.target.value)}
                     min={1}
@@ -316,7 +316,7 @@ export default function PatchingSidebar({ showName, onAddFixtures, onReplaceFixt
               <button
                 type="submit"
                 disabled={isCreating}
-                className="w-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
+                className="w-full bg-[#ffb000] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
               >
                 {isCreating ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlusCircle className="w-4 h-4" />}
                 Create Profile
@@ -339,8 +339,8 @@ function NumberControl({ label, value, onChange, max }) {
 
   return (
     <div>
-      <label className="block text-xs font-bold text-[#90b2cb] mb-1.5 uppercase tracking-wide">{label}</label>
-      <div className="flex items-center w-full bg-[#0b1219] border border-[#2c3e50] rounded-lg overflow-hidden focus-within:ring-1 focus-within:ring-[#a855f7] focus-within:border-[#a855f7] hover:border-[#4a6f8a] transition-all h-11">
+      <label className="block text-xs font-bold text-[#90b2cb] mb-1.5 tracking-wide">{label}</label>
+      <div className="flex items-center w-full bg-[#0b1219] border border-[#2c3e50] rounded-lg overflow-hidden focus-within:ring-1 focus-within:ring-[#ffb000] focus-within:border-[#ffb000] hover:border-[#4a6f8a] transition-all h-11">
         <button
           type="button"
           onClick={handleDec}

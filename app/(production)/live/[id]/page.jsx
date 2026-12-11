@@ -240,7 +240,7 @@ export default function LiveShowPage(props) {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#ff6a00]/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 flex flex-col items-center max-w-sm">
-          <div className="w-20 h-20 bg-[#1F1F22] rounded-2xl flex items-center justify-center mb-6 border border-white/10 shadow-xl">
+          <div className="w-20 h-20 bg-[#1F1F22] rounded-lg flex items-center justify-center mb-6 border border-white/10 shadow-xl">
             <Monitor className="w-10 h-10 text-[#ff6a00]" />
           </div>
 

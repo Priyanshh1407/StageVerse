@@ -89,7 +89,7 @@ export default function CreateVenueModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex h-screen w-screen overflow-hidden bg-black/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[100] flex h-screen w-screen overflow-hidden bg-black/90">
 
       {}
       <style jsx global>{`
@@ -128,7 +128,7 @@ export default function CreateVenueModal({
           {}
           <div className="flex items-center justify-between px-5 py-4 md:px-6 md:py-5 border-b border-[#314368] bg-[#101622] shrink-0 z-10">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] shadow-lg shadow-[#ff6a00]/20 flex items-center justify-center text-black shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#ffb000] shadow-lg flex items-center justify-center text-black shrink-0">
                 <Landmark className="w-6 h-6" />
               </div>
               <div>
@@ -163,7 +163,7 @@ export default function CreateVenueModal({
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none transition-all"
+                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none transition-all"
                     placeholder="e.g., Hollywood Bowl" aria-label="Hollywood Bowl" />
                 </div>
 
@@ -175,7 +175,7 @@ export default function CreateVenueModal({
                       name="type"
                       value={formData.type}
                       onChange={handleChange}
-                      className="w-full appearance-none rounded-lg border border-[#314368] bg-[#182234] h-12 pl-4 pr-10 text-white focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none cursor-pointer"
+                      className="w-full appearance-none rounded-lg border border-[#314368] bg-[#182234] h-12 pl-4 pr-10 text-white focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none cursor-pointer"
                      aria-label="Venue Type">
                       <option value="" disabled>Select a type...</option>
                       <option value="amphitheater">Outdoor Amphitheater</option>
@@ -197,7 +197,7 @@ export default function CreateVenueModal({
                       type="text"
                       value={formData.capacity}
                       onChange={handleChange}
-                      className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 pl-4 pr-10 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none transition-all"
+                      className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 pl-4 pr-10 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none transition-all"
                       placeholder="e.g., 17,500" aria-label="17,500" />
                     <Users className="absolute right-3 top-1/2 -translate-y-1/2 text-[#90a4cb] w-5 h-5 pointer-events-none" />
                   </div>
@@ -221,7 +221,7 @@ export default function CreateVenueModal({
                     type="text"
                     value={formData.address}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none transition-all"
+                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none transition-all"
                     placeholder="e.g., 2301 N Highland Ave" aria-label="2301 N Highland Ave" />
                 </div>
 
@@ -233,7 +233,7 @@ export default function CreateVenueModal({
                     type="text"
                     value={formData.city}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none transition-all"
+                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-12 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none transition-all"
                     placeholder="e.g., Los Angeles" aria-label="Los Angeles" />
                 </div>
 
@@ -246,7 +246,7 @@ export default function CreateVenueModal({
                   <div className="absolute inset-0 flex items-center justify-center">
                     <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([formData?.name, formData?.address, formData?.city].filter(Boolean).join(', '))}`}
                       target="_blank" rel="noopener noreferrer"
-                      className="bg-[#182234]/80 backdrop-blur px-3 py-1.5 rounded-full text-xs font-medium text-white border border-[#314368] hover:bg-[#182234] flex items-center gap-1.5">
+                      className="bg-[#182234]/90 px-3 py-1.5 rounded-full text-xs font-medium text-white border border-[#314368] hover:bg-[#182234] flex items-center gap-1.5">
                       <MapIcon className="w-3.5 h-3.5" aria-hidden />
                       Check on a map
                     </a>
@@ -273,7 +273,7 @@ export default function CreateVenueModal({
                     <span className="text-[#90a4cb] text-xs">Can attendees park on-site?</span>
                   </div>
                   {}
-                  <div className={`w-11 h-6 rounded-full relative transition-colors ${formData.hasParking ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]' : 'bg-gray-700'}`}>
+                  <div className={`w-11 h-6 rounded-full relative transition-colors ${formData.hasParking ? 'bg-[#ffb000]' : 'bg-slate-700'}`}>
                     <div className={`absolute top-[2px] left-[2px] bg-white w-5 h-5 rounded-full transition-transform ${formData.hasParking ? 'translate-x-full' : ''}`}></div>
                   </div>
                 </div>
@@ -286,7 +286,7 @@ export default function CreateVenueModal({
                     type="text"
                     value={formData.bagPolicy}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-20 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none transition-all"
+                    className="w-full rounded-lg border border-[#314368] bg-[#182234] h-20 px-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none transition-all"
                     placeholder="e.g., Clear Bags Only" aria-label="Clear Bags Only" />
                 </div>
 
@@ -297,7 +297,7 @@ export default function CreateVenueModal({
                     name="description"
                     value={formData.description}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-[#314368] bg-[#182234] min-h-[140px] p-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#a855f7] focus:border-transparent outline-none transition-all resize-y custom-scrollbar text-sm"
+                    className="w-full rounded-lg border border-[#314368] bg-[#182234] min-h-[140px] p-4 text-white placeholder-[#90a4cb] focus:ring-2 focus:ring-[#ffb000] focus:border-transparent outline-none transition-all resize-y custom-scrollbar text-sm"
                     placeholder="Describe the venue, its history, acoustics, and what makes it unique for events..."
                    aria-label="Describe the venue, its history, acoustics, and what makes it unique for events"></textarea>
                 </div>
@@ -313,9 +313,9 @@ export default function CreateVenueModal({
 
               <div className="flex flex-col gap-2">
                 <label className="text-white text-sm font-medium">Venue Photo</label>
-                <div className="w-full h-48 md:h-56 border-2 border-dashed border-[#314368] rounded-xl bg-[#182234]/30 hover:bg-[#182234] hover:border-[#a855f7]/50 transition-all flex flex-col items-center justify-center cursor-pointer group relative overflow-hidden">
+                <div className="w-full h-48 md:h-56 border-2 border-dashed border-[#314368] rounded-xl bg-[#182234]/30 hover:bg-[#182234] hover:border-[#ffb000]/50 transition-all flex flex-col items-center justify-center cursor-pointer group relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#ffb000]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#182234] border border-[#314368] flex items-center justify-center mb-4 group-hover:scale-110 group-hover:border-[#a855f7] group-hover:text-[#ff6a00] transition-all z-10 shadow-lg">
+                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#182234] border border-[#314368] flex items-center justify-center mb-4 group-hover:border-[#ffb000] group-hover:text-[#ff6a00] transition-all z-10 shadow-lg">
                     <CloudUpload className="text-[#90a4cb] group-hover:text-[#ff6a00] w-6 h-6 md:w-8 md:h-8" />
                   </div>
                   <p className="text-white text-sm font-medium z-10 group-hover:text-[#ff6a00] transition-colors">Click to upload or drag and drop</p>
@@ -327,17 +327,17 @@ export default function CreateVenueModal({
           </div>
 
           {}
-          <div className="flex items-center justify-end gap-3 px-5 py-4 md:px-6 md:py-5 border-t border-[#314368] bg-[#182234]/50 backdrop-blur rounded-b-xl shrink-0 z-10">
+          <div className="flex items-center justify-end gap-3 px-5 py-4 md:px-6 md:py-5 border-t border-[#314368] bg-[#182234]/90 rounded-b-xl shrink-0 z-10">
             <button
               onClick={onClose}
-              className="px-4 md:px-6 h-10 md:h-12 rounded-lg border border-[#314368] text-[#90a4cb] hover:text-white hover:bg-[#182234] hover:border-gray-500 font-medium transition-all text-sm md:text-base"
+              className="px-4 md:px-6 h-10 md:h-12 rounded-lg border border-[#314368] text-[#90a4cb] hover:text-white hover:bg-[#182234] hover:border-slate-500 font-medium transition-all text-sm md:text-base"
             >
               Cancel
             </button>
             <button
               onClick={handleSaveVenue}
               disabled={isSubmitting}
-              className="px-6 md:px-8 h-10 md:h-12 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold shadow-lg shadow-[#ff6a00]/25 hover:shadow-[#ff6a00]/40 active:scale-95 transition-all flex items-center gap-2 text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
+              className="px-6 md:px-8 h-10 md:h-12 rounded-lg bg-[#ffb000] hover:brightness-110 text-black font-bold shadow-lg active:scale-95 transition-all flex items-center gap-2 text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
              aria-label="Save" title="Save">
               {isSubmitting ? (
                 <>

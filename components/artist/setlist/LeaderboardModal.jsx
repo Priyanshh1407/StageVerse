@@ -26,14 +26,14 @@ export default function LeaderboardModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onClick={onClose} />
+            <div className="absolute inset-0 bg-black/90 transition-opacity" onClick={onClose} />
 
-            <div className="relative w-full max-w-lg bg-[#101b23] rounded-2xl border border-[#315168] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="relative w-full max-w-lg bg-[#101b23] rounded-lg border border-[#315168] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
 
                 {}
-                <div className="bg-gradient-to-r from-amber-500 to-orange-600 p-6 text-center relative overflow-hidden">
+                <div className="bg-amber-500 p-6 text-center relative overflow-hidden">
                     <div className="relative z-10">
-                        <h2 className="text-white text-2xl font-black uppercase tracking-wider flex items-center justify-center gap-2">
+                        <h2 className="text-white text-2xl font-black flex items-center justify-center gap-2">
                             <Trophy className="w-6 h-6 text-white" />
                             Setlist Winners
                         </h2>
@@ -51,7 +51,7 @@ export default function LeaderboardModal({
                     {}
                     {guestlistUser ? (
                         <div className="bg-[#182934] p-6 rounded-xl border border-[#315168] text-center animate-in fade-in zoom-in-95">
-                            <div className="w-16 h-16 bg-[#ff6a00]/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#a855f7]/20">
+                            <div className="w-16 h-16 bg-[#ff6a00]/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#ffb000]/20">
                                 <Medal className="w-8 h-8 text-[#ff6a00]" />
                             </div>
                             <h3 className="text-xl font-bold text-white mb-2">Add {guestlistUser.name} to Guestlist?</h3>
@@ -84,7 +84,7 @@ export default function LeaderboardModal({
                                 <button
                                     onClick={onConfirmGuestlist}
                                     disabled={guestlistLoading}
-                                    className="flex-1 py-3 px-4 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold transition-colors disabled:opacity-50"
+                                    className="flex-1 py-3 px-4 rounded-lg bg-[#ffb000] hover:brightness-110 text-black font-bold transition-colors disabled:opacity-50"
                                 >
                                     {guestlistLoading ? "Adding..." : "Confirm Add"}
                                 </button>
@@ -94,7 +94,7 @@ export default function LeaderboardModal({
                         
                         loading ? (
                             <div className="text-center py-8 text-[#90b2cb]">
-                                <div className="animate-spin w-8 h-8 border-2 border-[#a855f7] border-t-transparent rounded-full mx-auto mb-2" />
+                                <div className="animate-spin w-8 h-8 border-2 border-[#ffb000] border-t-transparent rounded-full mx-auto mb-2" />
                                 Calculating Scores...
                             </div>
                         ) : winners.length > 0 ? (
@@ -118,13 +118,13 @@ export default function LeaderboardModal({
                                         {}
                                         <div className="text-right">
                                             <p className="text-[#ff6a00] font-black text-xl">{winner.score}</p>
-                                            <p className="text-[#90b2cb] text-xs uppercase font-bold tracking-wider">PTS</p>
+                                            <p className="text-[#90b2cb] text-xs font-bold">PTS</p>
                                         </div>
 
                                         {}
                                         <button
                                             onClick={() => onAddToGuestlist && onAddToGuestlist(winner.userId)}
-                                            className="ml-2 p-2 bg-[#ff6a00]/10 hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] text-[#ff6a00] hover:text-white rounded-lg transition-colors"
+                                            className="ml-2 p-2 bg-[#ff6a00]/10 text-[#ff6a00] hover:text-white rounded-lg transition-colors"
                                             title="Add to Guestlist"
                                         >
                                             <Medal className="w-5 h-5" />

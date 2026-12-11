@@ -65,7 +65,7 @@ export default function AIContentPreview({ content, onRequestAI }) {
 
         {}
         <div className="border-b border-slate-200 dark:border-[#2c3b47] p-4 flex items-center justify-between bg-slate-50 dark:bg-[#101b22]/50">
-          <h4 className="text-xs font-bold text-slate-500 dark:text-[#90b2cb] uppercase tracking-wider flex items-center gap-2">
+          <h4 className="text-xs font-bold text-slate-500 dark:text-[#90b2cb] flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
             Generated Result
           </h4>
@@ -129,7 +129,7 @@ export default function AIContentPreview({ content, onRequestAI }) {
         <SuggestionCard
           icon={Edit3}
           color="text-purple-500"
-          bg="bg-purple-500/10"
+          bg="bg-amber-500/10"
           title="Add SEO Keywords"
           desc="Optimize for search engines automatically."
           onClick={() => onRequestAI && onRequestAI('seo')}
@@ -167,7 +167,7 @@ function SuggestionCard({ icon: Icon, color, bg, title, desc, onClick }) {
       className="bg-white dark:bg-[#192734] p-4 rounded-lg border border-slate-200 dark:border-[#2c3b47] flex gap-3 items-start cursor-pointer hover:border-primary/50 transition-all group"
     >
       <div className={`w-8 h-8 rounded-full ${bg} flex items-center justify-center shrink-0`}>
-        <Icon className={`${color} w-5 h-5 group-hover:scale-110 transition-transform`} />
+        <Icon className={`${color} w-5 h-5 transition-transform`} />
       </div>
       <div>
         <h5 className="text-sm font-bold text-slate-900 dark:text-white">{title}</h5>

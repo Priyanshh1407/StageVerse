@@ -95,18 +95,18 @@ export default function ScorecardModal({ isOpen, onClose, artistName = "Artist",
         .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #315168; border-radius: 20px; }
       `}</style>
 
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/90 transition-opacity" onClick={onClose} />
 
-      <div className="relative w-full max-w-2xl bg-[#101b23] rounded-2xl border border-[#315168] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-[#101b23] rounded-lg border border-[#315168] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 flex flex-col max-h-[90vh]">
 
         {}
-        <div className="bg-gradient-to-r from-[#ffb000] to-pink-700 p-8 text-center relative overflow-hidden flex-none">
+        <div className="bg-[#ffb000] p-8 text-center relative overflow-hidden flex-none">
           <div className="relative z-10">
-            <div className="inline-flex p-3 bg-white/10 rounded-full mb-3 backdrop-blur-md border border-white/20">
+            <div className="inline-flex p-3 bg-white/10 rounded-full mb-3 border border-white/20">
               <Trophy className="w-8 h-8 text-yellow-300" />
             </div>
             <h2 className="text-white text-3xl font-bold tracking-tight mb-1">Prediction Results</h2>
-            <p className="text-orange-100 text-sm font-medium uppercase tracking-widest">{artistName}</p>
+            <p className="text-orange-100 text-sm font-medium">{artistName}</p>
 
             <div className="mt-6 inline-block">
               <span className="text-5xl font-black text-white drop-shadow-md">+{totalScore}</span>
@@ -125,7 +125,7 @@ export default function ScorecardModal({ isOpen, onClose, artistName = "Artist",
 
         {}
         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
-          <div className="grid grid-cols-12 text-xs font-bold text-[#90b2cb] uppercase tracking-wider mb-4 px-4">
+          <div className="grid grid-cols-12 text-xs font-bold text-[#90b2cb] mb-4 px-4">
             <div className="col-span-1 text-center">#</div>
             <div className="col-span-10 sm:col-span-5">Your Prediction</div>
             <div className="hidden sm:block sm:col-span-5">Actual Setlist</div>

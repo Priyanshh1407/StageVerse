@@ -361,7 +361,7 @@ export function createScreenContent(content = { kind: 'brand' }, { events = [], 
             ruleW = px * 5.2;
         }
         small.ctx.fillRect(W / 2 - ruleW / 2, ruleY, ruleW, 5);
-        line('THE ENTIRE CONCERT ECOSYSTEM', ruleY + 60, 46, 700, 0.35);
+        line('FANS · ARTISTS · ORGANIZERS · CREW', ruleY + 60, 46, 700, 0.35);
         const upcoming = events.slice(0, 2);
         if (upcoming.length) {
             line('UP NEXT', 660, 40, 800, 0.5);

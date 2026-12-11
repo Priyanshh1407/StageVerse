@@ -22,7 +22,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
     <>
       <div 
         onClick={onClose}
-        className={`fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-black/90 z-40 lg:hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       ></div>
 
       <aside 
@@ -32,7 +32,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
           ${isOpen ? 'translate-x-0' : 'translate-x-full'}
         `}
       >
-        <div className="lg:sticky lg:top-24 lg:rounded-xl lg:border lg:border-white/10 lg:bg-[#121212]/60 lg:backdrop-blur-md lg:p-6">
+        <div className="lg:sticky lg:top-24 lg:rounded-xl lg:border lg:border-white/10 lg:bg-[#121212]/90 lg:p-6">
           
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">Filters</h2>
@@ -61,7 +61,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
                       aria-pressed={isSelected}
                       className={`w-full min-h-11 flex items-center justify-between px-3 py-2 rounded-lg text-sm border transition-all ${
                         isSelected 
-                          ? 'bg-[#ff6a00]/10 border-[#a855f7] text-[#ffb000]' 
+                          ? 'bg-[#ff6a00]/10 border-[#ffb000] text-[#ffb000]' 
                           : 'bg-[#1e1e1e] border-transparent text-slate-400 hover:border-white/20 hover:text-white'
                       }`}
                     >
@@ -81,7 +81,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
               <select 
                 value={filters.city}
                 onChange={(e) => update('city', e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#1e1e1e] px-3 py-2 text-sm text-white focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#1e1e1e] px-3 py-2 text-sm text-white focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] outline-none"
                aria-label="City">
                 <option value="All">All Cities</option>
                 <option value="New York">New York, NY</option>
@@ -100,7 +100,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
                 type="date" 
                 value={filters.date}
                 onChange={(e) => update('date', e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#1e1e1e] px-3 py-2 text-sm text-white focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] outline-none [color-scheme:dark]" aria-label="Date" />
+                className="w-full rounded-lg border border-white/10 bg-[#1e1e1e] px-3 py-2 text-sm text-white focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] outline-none [color-scheme:dark]" aria-label="Date" />
             </div>
 
             {}
@@ -115,7 +115,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
                 max="300" 
                 value={filters.maxPrice}
                 onChange={(e) => update('maxPrice', Number(e.target.value))}
-                className="h-1 w-full cursor-pointer appearance-none rounded-lg bg-gray-700 accent-[#ff6a00]" 
+                className="h-1 w-full cursor-pointer appearance-none rounded-lg bg-slate-700 accent-[#ff6a00]" 
               />
               <div className="mt-1 flex justify-between text-xs text-slate-400">
                 <span>Free</span>
@@ -135,7 +135,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
                       onClick={() => toggleArrayItem('vibes', vibe)}
                       className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                         isActive 
-                          ? 'border-[#a855f7] bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black font-bold' 
+                          ? 'border-[#ffb000] bg-[#ffb000] text-black font-bold' 
                           : 'border-white/10 bg-[#1e1e1e] text-slate-400 hover:border-[#a855f7]/50 hover:text-white'
                       }`}
                     >
@@ -149,7 +149,7 @@ export default function EventsFilter({ filters, setFilters, onReset, isOpen, onC
             <div className="lg:hidden pt-4">
               <button 
                 onClick={onClose}
-                className="w-full py-3 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black font-bold hover:bg-white hover:bg-none transition-colors"
+                className="w-full py-3 rounded-lg bg-[#ffb000] text-black font-bold hover:bg-white hover:bg-none transition-colors"
               >
                 Show Results
               </button>

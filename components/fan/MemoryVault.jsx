@@ -48,7 +48,7 @@ export default function MemoryVault() {
       {}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
-          <h3 className="text-2xl font-bold tracking-tight uppercase flex items-center gap-2 text-slate-900 dark:text-white">
+          <h3 className="text-2xl font-bold tracking-tight flex items-center gap-2 text-slate-900 dark:text-white">
             <ImageIcon className="w-6 h-6 text-orange-500" />
             Memory Vault
           </h3>
@@ -56,7 +56,7 @@ export default function MemoryVault() {
             Your curated collection of moments.
           </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black rounded-lg text-sm font-bold transition-colors">
+        <button className="flex items-center gap-2 px-4 py-2 bg-[#ffb000] hover:brightness-110 text-black rounded-lg text-sm font-bold transition-colors">
           <Camera className="w-4 h-4" />
           Upload Media
         </button>
@@ -92,7 +92,7 @@ function MemoryCard({ memory }) {
   const currentSpan = spanClasses[memory.size] || spanClasses.standard;
   if (memory.type === 'ticket') {
     return (
-      <div className={`group relative rounded-xl overflow-hidden cursor-pointer bg-[#223949] flex flex-col items-center justify-center p-4 border border-slate-700 border-dashed transition-transform hover:scale-[1.02] ${currentSpan}`}>
+      <div className={`group relative rounded-xl overflow-hidden cursor-pointer bg-[#223949] flex flex-col items-center justify-center p-4 border border-slate-700 border-dashed transition-transform ${currentSpan}`}>
         <TicketIcon className="text-slate-400 w-10 h-10 mb-2" />
         <p className="text-slate-300 text-center text-xs font-mono tracking-widest uppercase">Ticket Stub</p>
         <p className="text-white font-bold text-center mt-1 text-lg">{memory.title}</p>
@@ -107,7 +107,7 @@ function MemoryCard({ memory }) {
           src={memory.image}
           alt={memory.title || 'Memory'}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-700"
         />
         
         {}
@@ -123,7 +123,7 @@ function MemoryCard({ memory }) {
         {}
         {memory.type === 'video' && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="bg-black/30 backdrop-blur-sm rounded-full p-3 group-hover:scale-110 transition-transform duration-300">
+            <div className="bg-black/90 rounded-full p-3 transition-transform duration-300">
               <PlayCircle className="w-8 h-8 text-white" />
             </div>
           </div>

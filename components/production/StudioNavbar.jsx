@@ -164,19 +164,19 @@ export default function StudioNavbar({ projectId }) {
           <div className="relative" ref={projectDropdownRef}>
             <button
               onClick={() => setIsProjectDropdownOpen(!isProjectDropdownOpen)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#2c3e50] bg-[#0b1219] hover:bg-[#182234] hover:border-gray-500 transition-all group"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#2c3e50] bg-[#0b1219] hover:bg-[#182234] hover:border-slate-500 transition-all group"
             >
-              <Folder className={`w-4 h-4 ${currentId ? 'text-[#ffb000]' : 'text-gray-400'}`} />
-              <span className={`text-sm font-bold max-w-[140px] truncate ${currentId ? 'text-white' : 'text-gray-400'}`}>
+              <Folder className={`w-4 h-4 ${currentId ? 'text-[#ffb000]' : 'text-slate-400'}`} />
+              <span className={`text-sm font-bold max-w-[140px] truncate ${currentId ? 'text-white' : 'text-slate-400'}`}>
                 {projectTitle}
               </span>
-              <ChevronDown className={`w-3 h-3 text-gray-400 transition-transform ${isProjectDropdownOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform ${isProjectDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {isProjectDropdownOpen && (
               <div className="absolute left-0 top-full mt-2 w-64 bg-[#18181B] border border-[#2c3e50] rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-100 z-50">
                 <div className="p-2 border-b border-[#2c3e50] bg-[#1d2b36]">
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider px-2">Switch show</p>
+                  <p className="text-xs font-bold text-slate-400 px-2">Switch show</p>
                 </div>
                 <div className="max-h-[300px] overflow-y-auto p-1">
                   {projects.length > 0 ? projects.map(p => (
@@ -186,13 +186,13 @@ export default function StudioNavbar({ projectId }) {
                       className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors mb-1
                                 ${((p.id || p.eventId) == currentId)
                           ? 'bg-[#ff6a00]/10 text-[#ffb000]'
-                          : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
+                          : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}
                     >
                       <span className="truncate">{p.title}</span>
                       {((p.id || p.eventId) == currentId) && <Check className="w-3 h-3 flex-shrink-0" />}
                     </button>
                   )) : (
-                    <div className="p-4 text-center text-xs text-gray-400">No projects found</div>
+                    <div className="p-4 text-center text-xs text-slate-400">No projects found</div>
                   )}
                   <Link href="/prod-dashboard" className="w-full flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-[#90b2cb] hover:text-white hover:bg-white/5 transition-colors border-t border-[#2c3e50] mt-1">
                     All your shows
@@ -210,7 +210,7 @@ export default function StudioNavbar({ projectId }) {
           {}
           <div
             onClick={() => setIsSearchOpen(true)}
-            className="hidden md:flex items-center bg-[#0b1219] border border-[#2c3e50] rounded-full px-3 py-1.5 gap-2 group cursor-pointer hover:border-gray-500 transition-colors"
+            className="hidden md:flex items-center bg-[#0b1219] border border-[#2c3e50] rounded-full px-3 py-1.5 gap-2 group cursor-pointer hover:border-slate-500 transition-colors"
           >
             <Search className="w-4 h-4 text-[#90b2cb] group-hover:text-[#ffb000] transition-colors" />
             <span className="text-xs text-[#90b2cb] font-mono group-hover:text-white uppercase">Search (Ctrl+K)</span>
@@ -248,7 +248,7 @@ export default function StudioNavbar({ projectId }) {
                   </div>
                   <div className="max-h-[300px] overflow-y-auto">
                     {notifications.length === 0 ? (
-                      <div className="p-6 text-center text-gray-400 text-xs">No new alerts</div>
+                      <div className="p-6 text-center text-slate-400 text-xs">No new alerts</div>
                     ) : (
                       notifications.map(note => (
                         <div key={note._id} className="p-3 border-b border-[#2c3e50] hover:bg-white/5 transition-colors cursor-pointer group flex justify-between items-start">
@@ -256,7 +256,7 @@ export default function StudioNavbar({ projectId }) {
                             <div className="mt-1 w-2 h-2 rounded-full bg-[#e74c3c] flex-shrink-0"></div>
                             <div>
                               <p className="text-white text-sm font-medium leading-tight">{note.title}</p>
-                              <p className="text-xs text-gray-400 mt-1">{note.priority} Priority • {new Date(note.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                              <p className="text-xs text-slate-400 mt-1">{note.priority} Priority • {new Date(note.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                             </div>
                           </div>
                           <button onClick={(e) => handleMarkDone(e, note._id)} className="text-green-500 hover:text-green-400 transition-opacity p-1 flex-shrink-0" title="Mark as Done"><div className="border border-green-500 rounded p-0.5"><div className="w-3 h-3 bg-green-500 rounded-[1px]"></div></div></button>
@@ -278,10 +278,10 @@ export default function StudioNavbar({ projectId }) {
                   <p className="text-sm font-bold leading-none text-white group-hover:text-[#ffb000] transition-colors">{me?.name ?? ''}</p>
                   <p className="text-xs text-[#90b2cb] leading-none mt-1">Crew</p>
                 </div>
-                <div className={`w-9 h-9 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 border flex items-center justify-center text-xs font-bold text-white shadow-lg transition-all ${isProfileOpen ? 'border-[#a855f7] ring-2 ring-[#a855f7]/20' : 'border-gray-500 group-hover:border-[#a855f7]'}`}>
+                <div className={`w-9 h-9 rounded-full bg-slate-700 border flex items-center justify-center text-xs font-bold text-white shadow-lg transition-all ${isProfileOpen ? 'border-[#ffb000] ring-2 ring-[#ffb000]/20' : 'border-slate-500 group-hover:border-[#ffb000]'}`}>
                   {initials(me?.name)}
                 </div>
-                <ChevronDown className={`hidden sm:block w-3 h-3 text-gray-400 transition-transform duration-200 ${isProfileOpen ? 'rotate-180 text-white' : ''}`} />
+                <ChevronDown className={`hidden sm:block w-3 h-3 text-slate-400 transition-transform duration-200 ${isProfileOpen ? 'rotate-180 text-white' : ''}`} />
               </button>
 
               {}
@@ -290,7 +290,7 @@ export default function StudioNavbar({ projectId }) {
                   {}
                   <div className="p-4 border-b border-[#2c3e50] bg-[#1d2b36] sm:hidden">
                     <p className="text-white font-bold text-sm">{me?.name ?? ''}</p>
-                    <p className="text-xs text-gray-400 mt-0.5 truncate">Crew</p>
+                    <p className="text-xs text-slate-400 mt-0.5 truncate">Crew</p>
                   </div>
 
                   <div className="p-2 bg-[#0b1219]">
@@ -315,7 +315,7 @@ export default function StudioNavbar({ projectId }) {
 
         {}
         {isMsgModalOpen && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setIsMsgModalOpen(false)}>
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/90" onClick={() => setIsMsgModalOpen(false)}>
             <div className="bg-[#18181B] border border-[#2c3e50] rounded-xl p-6 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
               <h3 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-[#ffb000]" />
@@ -325,13 +325,13 @@ export default function StudioNavbar({ projectId }) {
                 value={msgContent}
                 onChange={(e) => setMsgContent(e.target.value)}
                 placeholder="Enter urgent message for the artist..."
-                className="w-full h-32 bg-[#0d131a] border border-[#2c3e50] rounded-lg p-3 text-white focus:border-[#a855f7] focus:outline-none resize-none mb-4" aria-label="Enter urgent message for the artist" />
+                className="w-full h-32 bg-[#0d131a] border border-[#2c3e50] rounded-lg p-3 text-white focus:border-[#ffb000] focus:outline-none resize-none mb-4" aria-label="Enter urgent message for the artist" />
               <div className="flex justify-end gap-3">
-                <button onClick={() => setIsMsgModalOpen(false)} className="px-4 py-2 text-gray-400 hover:text-white text-sm font-bold">Cancel</button>
+                <button onClick={() => setIsMsgModalOpen(false)} className="px-4 py-2 text-slate-400 hover:text-white text-sm font-bold">Cancel</button>
                 <button
                   onClick={handleSendMessage}
                   disabled={msgStatus === 'sending' || !msgContent.trim()}
-                  className="px-6 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/80 hover:bg-none disabled:opacity-50 text-black font-bold rounded-lg text-sm transition-colors"
+                  className="px-6 py-2 bg-[#ffb000] hover:bg-[#ff6a00]/80 hover:bg-none disabled:opacity-50 text-black font-bold rounded-lg text-sm transition-colors"
                 >
                   {msgStatus === 'sending' ? 'Sending...' : msgStatus === 'success' ? 'Sent!' : 'Send Message'}
                 </button>

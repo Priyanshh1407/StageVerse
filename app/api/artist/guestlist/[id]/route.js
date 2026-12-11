@@ -58,7 +58,7 @@ export async function DELETE(req, { params }) {
             await Notification.create({
                 userId: targetUserId,
                 type: 'system', // or 'alert'
-                title: 'Guestlist Access Revoked ⚠️',
+                title: 'Guestlist access removed',
                 message: `Update regarding your guestlist status. Your access has been revoked by the organizer.`,
                 link: '/dashboard', // Nowhere specific to go if ticket is gone
                 metadata: {

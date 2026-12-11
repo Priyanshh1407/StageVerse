@@ -23,10 +23,10 @@ const DESCRIPTION = "Discover live shows, vote on the setlist, and run productio
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "StageVerse: the entire concert ecosystem",
+  title: "StageVerse: concerts for fans, artists, organizers and crew",
   // the card shown when the site's link is pasted into LinkedIn, WhatsApp, X and others (the picture is app/opengraph-image.jpg)
-  openGraph: { title: "StageVerse: the entire concert ecosystem", description: DESCRIPTION, url: "/", siteName: "StageVerse", type: "website" },
-  twitter: { card: "summary_large_image", title: "StageVerse: the entire concert ecosystem", description: DESCRIPTION },
+  openGraph: { title: "StageVerse: concerts for fans, artists, organizers and crew", description: DESCRIPTION, url: "/", siteName: "StageVerse", type: "website" },
+  twitter: { card: "summary_large_image", title: "StageVerse: concerts for fans, artists, organizers and crew", description: DESCRIPTION },
   // the author: StageVerse is designed and built by Priyansh Waghela
   authors: [{ name: "Priyansh Waghela", url: "https://www.linkedin.com/in/priyansh-waghela-3b754b282/" }],
   creator: "Priyansh Waghela",

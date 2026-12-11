@@ -23,8 +23,8 @@ export default function VenueInfoModal({ isOpen, onClose, venue }) {
   if (!isOpen || !venue) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-3xl bg-white dark:bg-[#1a2632] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[90vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-3xl bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[90vh] overflow-hidden">
 
         {}
         <div className="relative h-48 sm:h-64 shrink-0">
@@ -46,7 +46,7 @@ export default function VenueInfoModal({ isOpen, onClose, venue }) {
 
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 bg-black/40 hover:bg-black/60 backdrop-blur-md rounded-full text-white transition-colors min-h-11 min-w-11 inline-grid place-items-center"
+            className="absolute top-4 right-4 p-2 bg-black/90 hover:bg-black/90 rounded-full text-white transition-colors min-h-11 min-w-11 inline-grid place-items-center"
            aria-label="Close" title="Close">
             <X className="w-5 h-5" />
           </button>
@@ -99,7 +99,7 @@ export default function VenueInfoModal({ isOpen, onClose, venue }) {
                     className="object-cover opacity-60 group-hover:opacity-40 transition-opacity"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <button className="px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-xs font-bold rounded-lg shadow-lg transform transition-transform group-hover:scale-105">
+                    <button className="px-4 py-2 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-xs font-bold rounded-lg shadow-lg transform transition-transform">
                       Get Directions
                     </button>
                   </div>
@@ -121,7 +121,7 @@ export default function VenueInfoModal({ isOpen, onClose, venue }) {
           <button onClick={onClose} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
             Close
           </button>
-          <button className="px-5 py-2.5 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-sm font-bold rounded-lg shadow-lg shadow-[#ff6a00]/25 transition-all">
+          <button className="px-5 py-2.5 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none text-black text-sm font-bold rounded-lg shadow-lg transition-all">
             Visit Official Site
           </button>
         </div>
@@ -134,7 +134,7 @@ function StatItem({ icon: Icon, label, value }) {
   return (
     <div className="p-3 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-700 rounded-xl flex flex-col items-center text-center shadow-sm">
       <Icon className="w-5 h-5 text-slate-400 mb-1" />
-      <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">{label}</span>
+      <span className="text-xs font-bold text-slate-400">{label}</span>
       <span className="text-sm font-bold text-slate-900 dark:text-white">{value}</span>
     </div>
   );

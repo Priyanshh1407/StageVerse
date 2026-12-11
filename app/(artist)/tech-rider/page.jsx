@@ -245,7 +245,7 @@ export default function TechRiderPage() {
                     </h2>
                     <button
                       onClick={() => setIsModalOpen(true)}
-                      className="text-xs text-[#ff6a00] font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1"
+                      className="text-xs text-[#ff6a00] font-bold hover:text-white transition-colors flex items-center gap-1"
                     >
                       <PlusCircle className="w-4 h-4" /> Add Custom Fixture
                     </button>
@@ -264,9 +264,9 @@ export default function TechRiderPage() {
                     {}
                     <button
                       onClick={() => setIsModalOpen(true)}
-                      className="border border-dashed border-[#223949] rounded-xl p-4 flex flex-col items-center justify-center gap-2 hover:border-[#a855f7]/50 hover:bg-[#ff6a00]/5 transition-all group min-h-[140px]"
+                      className="border border-dashed border-[#223949] rounded-xl p-4 flex flex-col items-center justify-center gap-2 hover:border-[#ffb000]/50 hover:bg-[#ff6a00]/5 transition-all group min-h-[140px]"
                     >
-                      <div className="p-3 rounded-full bg-[#1a2632] group-hover:bg-gradient-to-r group-hover:from-[#ffb000] group-hover:via-[#ff6a00] group-hover:to-[#ff3d7a] transition-colors text-white/50 group-hover:text-white">
+                      <div className="p-3 rounded-full bg-[#1a2632] group-hover:bg-[#ffb000] transition-colors text-white/50 group-hover:text-white">
                         <PlusCircle className="w-6 h-6" />
                       </div>
                       <span className="text-sm font-bold text-white/50 group-hover:text-white">Add New Fixture</span>

@@ -623,3 +623,25 @@ crowd starts 0.2 m behind the barrier, so the camera reached through it. Now `wa
   three stages in the last run on the Iris Xe).
 
 `npm test`: **544 passing** (46 files) · lint: **0 errors**.
+
+## A calmer look, the smaller song panel and the opening shot (2026-12-11)
+A friend said the site looked AI-generated. A scan found the usual signs: the same three-colour gradient on 200
+buttons, frosted glass on about 100 panels, glows, purple mixed into the amber, capitals with wide letter spacing,
+two greys, hover zooms, emoji in toasts and stock copy ("the digital heartbeat of the live music ecosystem").
+- A one-off script (kept out of the repo) rewrote the Tailwind classes across 135 files: gradients to solid amber
+  (the logo and the main Play buttons keep theirs), frosted glass to solid panels, glows and hover zooms removed,
+  `rounded-2xl/3xl` to `rounded-lg`, padded pills to `rounded-md`, sentence case, `gray` to `slate`, purple to amber
+  (category colours such as VIP or Festival tags keep theirs). The 3D stage, the lighting desk's console look and
+  the black fades over photos were left alone. The stock photos stay.
+- Two bugs in the script, caught by the lint and the screenshots: a gradient at the end of a quoted string inside a
+  template literal lost its closing quote (6 files, parse errors); a gradient text on the About page became a solid
+  amber box. Both fixed and checked page by page against the before screenshots.
+- Copy: the About page, the homepage promo, the page title and social card, the LED wall line and the "Generate
+  Magic" button rewritten; the invented reviews and an unused component with fill-in text removed; emoji replaced
+  with plain text.
+- Song panel: two slim rows, the rest behind "More", fades when idle.
+- Opening shot: starts behind all three stages with them playing, and the welcome card waits for it to land
+  (`control.onIntroDone`; at once when there is no 3D).
+- Warehouse walls: three options built behind `?walls=a|b|c`, waiting for the developer's choice (brick stays).
+
+`npm test`: **544 passing** (46 files) · lint: **0 errors**.

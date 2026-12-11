@@ -31,7 +31,7 @@ export default function TicketSelection({ eventId, tiers = [] }) {
           eventId,
           ticketTierId: selectedTierId,
           quantity,
-          buyerName // 👈 Sending the name
+          buyerName // the buyer's name
         })
       });
 
@@ -93,7 +93,7 @@ export default function TicketSelection({ eventId, tiers = [] }) {
                     ${isSoldOut
                       ? 'opacity-50 cursor-not-allowed bg-slate-100 dark:bg-[#101b22] border-slate-200 dark:border-[#2c3b47]'
                       : isSelected
-                        ? 'border-[#a855f7] bg-[#ff6a00]/10 ring-1 ring-[#a855f7]'
+                        ? 'border-[#ffb000] bg-[#ff6a00]/10 ring-1 ring-[#ffb000]'
                         : 'border-slate-200 dark:border-[#2c3b47] bg-white dark:bg-[#101b22] hover:border-[#a855f7]/50'}
                   `}
                 >
@@ -131,7 +131,7 @@ export default function TicketSelection({ eventId, tiers = [] }) {
           <button
             onClick={handleProceed}
             disabled={!selectedTierId}
-            className="w-full py-3.5 rounded-xl font-bold text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="w-full py-3.5 rounded-xl font-bold text-black bg-[#ffb000] hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           >
             Continue
           </button>
@@ -158,13 +158,13 @@ export default function TicketSelection({ eventId, tiers = [] }) {
           {}
           <div className="space-y-4 mb-6">
             <div>
-              <label className="block text-xs font-bold text-slate-500 dark:text-[#90b2cb] uppercase mb-1.5">Booking Name</label>
+              <label className="block text-xs font-bold text-slate-500 dark:text-[#90b2cb] mb-1.5">Booking Name</label>
               <div className="relative">
                 <User className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
                 <input
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
-                  className="w-full pl-10 p-2.5 bg-slate-50 dark:bg-[#101b22] border border-slate-200 dark:border-[#2c3b47] rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#a855f7]"
+                  className="w-full pl-10 p-2.5 bg-slate-50 dark:bg-[#101b22] border border-slate-200 dark:border-[#2c3b47] rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#ffb000]"
                   placeholder="Who is this ticket for?" aria-label="Who is this ticket for?" />
               </div>
               <p className="text-xs text-slate-400 mt-1">This name will appear on the ticket.</p>
@@ -172,7 +172,7 @@ export default function TicketSelection({ eventId, tiers = [] }) {
 
             {}
             <div>
-              <label className="block text-xs font-bold text-slate-500 dark:text-[#90b2cb] uppercase mb-1.5">Payment Method</label>
+              <label className="block text-xs font-bold text-slate-500 dark:text-[#90b2cb] mb-1.5">Payment Method</label>
               <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-[#101b22] border border-slate-200 dark:border-[#2c3b47] rounded-lg opacity-80">
                 <CreditCard className="w-4 h-4 text-slate-900 dark:text-white" />
                 <span className="text-sm text-slate-900 dark:text-white">•••• •••• •••• 4242</span>
@@ -183,7 +183,7 @@ export default function TicketSelection({ eventId, tiers = [] }) {
           <button
             onClick={handleBuy}
             disabled={isBuying || !buyerName}
-            className="w-full py-3.5 rounded-xl font-bold text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ff6a00]/20"
+            className="w-full py-3.5 rounded-xl font-bold text-black bg-[#ffb000] hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-lg"
           >
             {isBuying ? <Loader2 className="w-5 h-5 animate-spin" /> : `Pay $${totalPrice}`}
           </button>

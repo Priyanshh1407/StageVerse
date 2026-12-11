@@ -176,7 +176,7 @@ export default function Timeline({ initialSchedule, onUpdate }) {
 
       { }
       {isModalOpen && (
-        <div className="mb-6 p-6 rounded-xl border border-[#a855f7] bg-[#131d24] shadow-[0_0_50px_rgba(0,0,0,0.5)] animate-in fade-in slide-in-from-top-4 relative z-50">
+        <div className="mb-6 p-6 rounded-xl border border-[#ffb000] bg-[#131d24] animate-in fade-in slide-in-from-top-4 relative z-50">
           <h4 className="text-white font-bold mb-4 flex justify-between items-center">
             {editingItem ? 'Edit Event' : 'Add New Event'}
             <button onClick={() => setIsModalOpen(false)} className="min-h-11 min-w-11 inline-grid place-items-center" aria-label="Close" title="Close"><X className="w-5 h-5 text-slate-400 hover:text-white" /></button>
@@ -189,7 +189,7 @@ export default function Timeline({ initialSchedule, onUpdate }) {
                 placeholder="05:00 PM"
                 value={formData.time}
                 onChange={e => setFormData({ ...formData, time: e.target.value })}
-                className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#a855f7] outline-none" aria-label="05:00 PM" />
+                className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#ffb000] outline-none" aria-label="05:00 PM" />
             </div>
             <div className="lg:col-span-2">
               <label className="text-xs text-slate-400 mb-1 block">Title</label>
@@ -197,14 +197,14 @@ export default function Timeline({ initialSchedule, onUpdate }) {
                 placeholder="Event Title"
                 value={formData.title}
                 onChange={e => setFormData({ ...formData, title: e.target.value })}
-                className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#a855f7] outline-none" aria-label="Event Title" />
+                className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#ffb000] outline-none" aria-label="Event Title" />
             </div>
             <div>
               <label className="text-xs text-slate-400 mb-1 block">Type</label>
               <select
                 value={formData.type}
                 onChange={e => setFormData({ ...formData, type: e.target.value })}
-                className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#a855f7] outline-none"
+                className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#ffb000] outline-none"
                aria-label="Type">
                 <option value="other">General</option>
                 <option value="sound">Sound</option>
@@ -222,12 +222,12 @@ export default function Timeline({ initialSchedule, onUpdate }) {
               placeholder="Location, notes, or team details..."
               value={formData.sub}
               onChange={e => setFormData({ ...formData, sub: e.target.value })}
-              className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#a855f7] outline-none" aria-label="Location, notes, or team details" />
+              className="w-full bg-[#0b1219] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-[#ffb000] outline-none" aria-label="Location, notes, or team details" />
           </div>
 
           { }
           <div className="mb-6 p-4 bg-[#0b1219] rounded-lg border border-slate-800">
-            <label className="text-xs text-[#ff6a00] font-bold mb-2 block uppercase tracking-wider">Checklist Items (Optional)</label>
+            <label className="text-xs text-[#ff6a00] font-bold mb-2 block">Checklist Items (Optional)</label>
 
             { }
             {formData.tasks && formData.tasks.length > 0 && (
@@ -248,7 +248,7 @@ export default function Timeline({ initialSchedule, onUpdate }) {
                 value={tempTask}
                 onChange={e => setTempTask(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && addTempTask()}
-                className="flex-1 bg-[#131d24] border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:border-[#a855f7] outline-none" aria-label="Add subtask ('Line Check')" />
+                className="flex-1 bg-[#131d24] border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:border-[#ffb000] outline-none" aria-label="Add subtask ('Line Check')" />
               <button onClick={addTempTask} className="px-3 py-1 bg-[#223949] hover:bg-[#315168] text-white text-xs font-bold rounded-lg transition-colors">Add</button>
             </div>
           </div>
@@ -259,7 +259,7 @@ export default function Timeline({ initialSchedule, onUpdate }) {
                 Delete
               </button>
             )}
-            <button onClick={handleSubmit} className="flex-[2] bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold py-2 rounded-lg text-sm transition-colors shadow-lg shadow-orange-500/20">
+            <button onClick={handleSubmit} className="flex-[2] bg-[#ffb000] hover:brightness-110 text-black font-bold py-2 rounded-lg text-sm transition-colors shadow-lg">
               {editingItem ? 'Save Changes' : 'Add to Schedule'}
             </button>
           </div>
@@ -270,7 +270,7 @@ export default function Timeline({ initialSchedule, onUpdate }) {
         { }
         { }
         { }
-        <div className="absolute left-[24px] top-4 bottom-12 w-[2px] bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] opacity-30 shadow-[0_0_15px_#ff6a00]"></div>
+        <div className="absolute left-[24px] top-4 bottom-12 w-[2px] bg-[#ffb000] opacity-30"></div>
 
         <div className="flex flex-col gap-6">
           {schedule.map((item, index) => {
@@ -317,13 +317,13 @@ function TimelineItem({ item, isActive, isCompleted, isExpanded, onToggleExpand,
   const showDetails = isActive || isExpanded;
 
   const containerClasses = isActive
-    ? 'bg-[#1c2a35] border-[#a855f7] shadow-[0_0_20px_rgba(255,106,0,0.15)] opacity-100'
+    ? 'bg-[#1c2a35] border-[#ffb000] opacity-100'
     : isCompleted
       ? 'bg-[#101b22] border-[#223949] opacity-60'
       : 'bg-[#131d24] border-[#223949] opacity-100';
 
   const iconClasses = isActive
-    ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black border-[#a855f7] shadow-lg scale-110'
+    ? 'bg-[#ffb000] text-black border-[#ffb000] shadow-lg scale-110'
     : isCompleted
       ? 'bg-[#101b22] text-[#587386] border-[#223949]'
       : 'bg-[#101b22] text-white border-[#223949] group-hover:border-[#a855f7]';
@@ -376,7 +376,7 @@ function TimelineItem({ item, isActive, isCompleted, isExpanded, onToggleExpand,
 
             <button
               onClick={onMarkDone}
-              className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded transition-colors ${isCompleted ? 'text-green-500 hover:text-green-400' : 'text-slate-400 hover:text-white hover:bg-white/10'} min-h-11 min-w-11`}
+              className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded transition-colors ${isCompleted ? 'text-green-500 hover:text-green-400' : 'text-slate-400 hover:text-white hover:bg-white/10'} min-h-11 min-w-11`}
              aria-label="Mark as done" title="Mark as done">
               {isCompleted ? (<>DONE <CheckCircle2 className="w-4 h-4" /></>) : (<>MARK DONE</>)}
             </button>
@@ -402,7 +402,7 @@ function TimelineItem({ item, isActive, isCompleted, isExpanded, onToggleExpand,
                     className={`flex items-center gap-3 p-2 rounded transition-all cursor-pointer group/task ${task.done ? 'bg-[#223949]/20' : 'hover:bg-[#223949]/50'}`}
                   >
                     { }
-                    <div className={`w-5 h-5 border rounded flex items-center justify-center transition-colors ${task.done ? 'border-green-500 bg-green-500/10' : 'border-slate-600 group-hover/task:border-[#a855f7]'}`}>
+                    <div className={`w-5 h-5 border rounded flex items-center justify-center transition-colors ${task.done ? 'border-green-500 bg-green-500/10' : 'border-slate-600 group-hover/task:border-[#ffb000]'}`}>
                       {task.done && <Check className="w-3 h-3 text-green-500" />}
                     </div>
                     { }

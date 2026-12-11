@@ -28,7 +28,7 @@ export default function BuilderHeader({ event, allEvents = [], onSwitchEvent, on
               className="flex items-center gap-2 text-[#90b2cb] hover:text-white transition-colors group"
             >
               <span className="text-base font-normal">Building set for:</span>
-              <span className="text-white font-bold flex items-center gap-2 bg-[#223949]/50 hover:bg-[#223949] px-3 py-1 rounded-full border border-transparent hover:border-[#a855f7]/30 transition-all">
+              <span className="text-white font-bold flex items-center gap-2 bg-[#223949]/50 hover:bg-[#223949] px-3 py-1 rounded-full border border-transparent hover:border-[#ffb000]/30 transition-all">
                 {event.venue?.name || event.city}
                 {allEvents.length > 1 && <ChevronDown className={`w-4 h-4 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />}
               </span>
@@ -37,7 +37,7 @@ export default function BuilderHeader({ event, allEvents = [], onSwitchEvent, on
             {}
             {isDropdownOpen && allEvents.length > 0 && (
               <div className="absolute top-full left-0 mt-2 w-72 bg-[#182934] border border-[#315168] rounded-xl shadow-2xl overflow-hidden py-1 z-50">
-                <div className="px-3 py-2 text-xs uppercase font-bold text-[#5a7c96] tracking-wider border-b border-[#223949] mb-1">Switch Event</div>
+                <div className="px-3 py-2 text-xs font-bold text-[#5a7c96] border-b border-[#223949] mb-1">Switch Event</div>
                 <div className="max-h-64 overflow-y-auto custom-scrollbar">
                   {allEvents.map((evt) => (
                     <button
@@ -71,7 +71,7 @@ export default function BuilderHeader({ event, allEvents = [], onSwitchEvent, on
         <button
           onClick={onSave}
           disabled={!event}
-          className="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none disabled:opacity-50 disabled:cursor-not-allowed text-black text-sm font-bold tracking-[0.015em] transition-colors shadow-lg shadow-[#ff6a00]/20"
+          className="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none disabled:opacity-50 disabled:cursor-not-allowed text-black text-sm font-bold transition-colors shadow-lg"
         >
           <Save className="w-4 h-4" />
           Save Setlist
@@ -79,7 +79,7 @@ export default function BuilderHeader({ event, allEvents = [], onSwitchEvent, on
         <button
           onClick={onDeclareResults}
           disabled={!event}
-          className="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold tracking-[0.015em] transition-colors shadow-lg shadow-purple-500/20"
+          className="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-amber-500 hover:bg-amber-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold transition-colors shadow-lg"
         >
           <Sparkles className="w-4 h-4" />
           Show the vote results

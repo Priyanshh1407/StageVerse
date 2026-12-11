@@ -37,14 +37,8 @@ const TREND_DATA_POST = [
   { time: 'Day 6', value: 10, type: 'positive' },
   { time: 'Day 7', value: 5, type: 'positive' },
 ];
-// Placeholder content for the planned sentiment feature; not real attendee reviews (BUG-10)
-const REVIEWS = [
-  { id: 1, user: "Sarah Jenkins", ticket: "Ticket #8492 • VIP Pass", text: "Honestly one of the best nights of my life. The transition between the opening act and the main event was seamless. The VIP area was worth every penny.", sentiment: "positive" },
-  { id: 2, user: "Mike T.", ticket: "Ticket #1120 • GA Pass", text: "Missed the first 30 mins because the gates were a mess. No clear signage anywhere.", sentiment: "negative" },
-  { id: 3, user: "Jessica Alverez", ticket: "Ticket #3391 • GA Pass", text: "The sound quality was insane! Could feel the bass in my chest. Lighting crew deserves a raise.", sentiment: "positive" },
-  { id: 4, user: "David Chen", ticket: "Ticket #9910 • GA Pass", text: "Bar lines were way too long. Missed half a set just getting water.", sentiment: "negative" },
-  { id: 5, user: "Emily R.", ticket: "Ticket #2210 • VIP Pass", text: "Loved the energy! Can't wait for next year.", sentiment: "positive" },
-];
+// attendee reviews: none yet (the review feature is planned; no invented reviews are shown, BUG-10)
+const REVIEWS = [];
 
 const KEYWORDS = [
   { label: "#Atmosphere", type: "positive", size: "text-lg" },
@@ -94,8 +88,8 @@ export default function AnalysisPage() {
 
       {}
       {IS_COMING_SOON && (
-        <div className="absolute inset-0 z-[100] bg-[#101b22]/80 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 animate-in fade-in duration-500">
-          <div className="bg-[#192734] p-8 rounded-2xl border border-[#2c3b47] shadow-2xl max-w-md w-full relative overflow-hidden group">
+        <div className="absolute inset-0 z-[100] bg-[#101b22]/90 flex flex-col items-center justify-center text-center p-6 animate-in fade-in duration-500">
+          <div className="bg-[#192734] p-8 rounded-lg border border-[#2c3b47] shadow-2xl max-w-md w-full relative overflow-hidden group">
 
             {}
             <div className="absolute top-0 right-0 p-12 bg-[#ff6a00]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
@@ -112,7 +106,7 @@ export default function AnalysisPage() {
 
               <button
                 onClick={() => router.push('/manage/dashboard')}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold transition-all shadow-lg shadow-[#ff6a00]/20"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ffb000] hover:brightness-110 text-black font-bold transition-all shadow-lg"
               >
                 <ArrowLeft className="w-4 h-4" /> Return to Dashboard
               </button>
@@ -153,7 +147,7 @@ export default function AnalysisPage() {
 
                 {}
                 <div className="relative h-3 w-full bg-[#315168]/30 rounded-full overflow-hidden z-10">
-                  <div className="absolute h-full bg-gradient-to-r from-amber-500 to-[#ff3d7a] w-[84%] rounded-full shadow-[0_0_10px_rgba(255,106,0,0.5)]"></div>
+                  <div className="absolute h-full bg-amber-500 w-[84%] rounded-full"></div>
                 </div>
                 <div className="flex justify-between mt-3 text-xs text-[#90b2cb] z-10">
                   <span>Based on 1,240 verified reviews</span>
@@ -162,7 +156,7 @@ export default function AnalysisPage() {
               </div>
 
               {}
-              <div className="lg:col-span-2 bg-gradient-to-br from-[#18242e] to-[#1c2a35] rounded-xl border border-[#2c3b47] p-6 relative overflow-hidden group">
+              <div className="lg:col-span-2 bg-[#18242e] rounded-xl border border-[#2c3b47] p-6 relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                   <Sparkles className="w-32 h-32 text-[#ff6a00]" />
                 </div>
@@ -186,15 +180,15 @@ export default function AnalysisPage() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between px-2">
                   <h3 className="text-white text-xl font-bold flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#ffb000]"></span>
                     What they loved
                   </h3>
-                  <span className="text-xs text-[#90b2cb] uppercase tracking-wider font-bold">Positive Sentiment</span>
+                  <span className="text-xs text-[#90b2cb] font-bold">Positive Sentiment</span>
                 </div>
 
                 <TopicCard
                   icon={Lightbulb} title="LIGHTING & VISUALS" score="92%"
-                  quote="Spectacular laser show" subtext='Mentioned 214 times • "Immersive", "Stunning"'
+                  quote="Spectacular laser show" subtext='Mentioned 214 times • "Lasers", "Stunning"'
                   type="positive"
                 />
                 <TopicCard
@@ -211,7 +205,7 @@ export default function AnalysisPage() {
                     <span className="w-2 h-2 rounded-full bg-red-500"></span>
                     Areas for improvement
                   </h3>
-                  <span className="text-xs text-[#90b2cb] uppercase tracking-wider font-bold">Negative Sentiment</span>
+                  <span className="text-xs text-[#90b2cb] font-bold">Negative Sentiment</span>
                 </div>
 
                 <TopicCard
@@ -237,13 +231,13 @@ export default function AnalysisPage() {
                   <div className="flex bg-white/5 rounded-lg p-0.5">
                     <button
                       onClick={() => setChartView('event')}
-                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'event' ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
+                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'event' ? 'bg-[#ffb000] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
                     >
                       Event Day
                     </button>
                     <button
                       onClick={() => setChartView('post')}
-                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'post' ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
+                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${chartView === 'post' ? 'bg-[#ffb000] text-black shadow' : 'text-[#90b2cb] hover:text-white'}`}
                     >
                       Post-Event
                     </button>
@@ -279,7 +273,7 @@ export default function AnalysisPage() {
                       key={i}
                       className={`
                         px-3 py-1.5 rounded-lg border font-bold ${tag.size} cursor-default transition-transform hover:scale-105
-                        ${tag.type === 'positive' ? 'bg-[#ff6a00]/20 text-[#ff6a00] border-[#a855f7]/30' :
+                        ${tag.type === 'positive' ? 'bg-[#ff6a00]/20 text-[#ff6a00] border-[#ffb000]/30' :
                           tag.type === 'negative' ? 'bg-red-500/20 text-red-500 border-red-500/30' :
                             'bg-white/5 text-white/80 border-white/10'}
                       `}
@@ -301,7 +295,7 @@ export default function AnalysisPage() {
             <div className="bg-[#192734] rounded-xl border border-[#2c3b47] overflow-hidden">
               <div className="p-4 border-b border-[#2c3b47] flex justify-between items-center bg-white/5">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-white text-sm font-bold uppercase tracking-wider">Sample Reviews (demo data)</h3>
+                  <h3 className="text-white text-sm font-bold">Reviews</h3>
                   <span className="text-xs text-[#90b2cb] font-normal lowercase bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
                     Filter: {reviewFilter}
                   </span>
@@ -342,7 +336,7 @@ export default function AnalysisPage() {
                   ))
                 ) : (
                   <div className="p-8 text-center text-[#90b2cb]">
-                    <p>No reviews found matching filter: <span className="font-bold capitalize">{reviewFilter}</span></p>
+                    <p>{REVIEWS.length ? <>No reviews match the filter: <span className="font-bold capitalize">{reviewFilter}</span></> : "No reviews yet. Attendee reviews will show here after the event."}</p>
                   </div>
                 )}
               </div>
@@ -357,7 +351,7 @@ export default function AnalysisPage() {
 
 function Header({ onMenuClick, isGenerating, onGenerate }) {
   return (
-    <header className="flex-shrink-0 border-b border-[#2c3b47] px-4 md:px-8 py-6 bg-[#101b22]/95 backdrop-blur-sm sticky top-0 z-10">
+    <header className="flex-shrink-0 border-b border-[#2c3b47] px-4 md:px-8 py-6 bg-[#101b22]/95 sticky top-0 z-10">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex flex-col gap-1 w-full md:w-auto">
           <div className="flex items-center gap-4 mb-2 md:mb-0">
@@ -383,8 +377,8 @@ function Header({ onMenuClick, isGenerating, onGenerate }) {
             disabled={isGenerating}
             className={`
               flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg 
-              bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] text-white text-sm font-bold shadow-lg shadow-[#ff6a00]/20 
-              transition-all hover:translate-y-[-1px] disabled:opacity-70 disabled:cursor-wait
+              bg-[#ffb000] hover:bg-[#ffc233] text-black text-sm font-bold 
+              transition-colors disabled:opacity-70 disabled:cursor-wait
              min-h-11 min-w-11`}
            aria-label="Download" title="Download">
             {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : <Download className="w-5 h-5" />}
@@ -392,7 +386,7 @@ function Header({ onMenuClick, isGenerating, onGenerate }) {
           </button>
 
           <div className="hidden md:flex items-center gap-3 pl-4 border-l border-[#2c3b47]">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#ffb000] to-purple-500 p-[1px]">
+            <div className="w-9 h-9 rounded-full bg-[#ffb000] p-[1px]">
               <div className="w-full h-full rounded-full bg-[#101b22] relative overflow-hidden">
                 <Image src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" alt="Profile" fill className="object-cover" />
               </div>
@@ -405,7 +399,7 @@ function Header({ onMenuClick, isGenerating, onGenerate }) {
 }
 
 function TopicCard({ icon: Icon, title, score, quote, subtext, type }) {
-  const borderColor = type === 'positive' ? 'border-[#a855f7]' : 'border-red-500';
+  const borderColor = type === 'positive' ? 'border-[#ffb000]' : 'border-red-500';
   const textColor = type === 'positive' ? 'text-[#ff6a00]' : 'text-red-500';
   const hoverColor = type === 'positive' ? 'group-hover:text-[#ff6a00]' : 'group-hover:text-red-500';
 

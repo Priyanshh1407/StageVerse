@@ -29,12 +29,12 @@ export default function LogisticsSidebar({ crew = [], docs = [] }) {
           ))}
         </div>
 
-        <div className="mt-8 p-4 rounded-xl bg-gradient-to-br from-amber-500/10 to-transparent border border-purple-500/20">
+        <div className="mt-8 p-4 rounded-xl bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-500/20">
           <div className="flex items-start gap-3">
             <Lightbulb className="text-orange-500 w-6 h-6 shrink-0" />
             <div>
               <p className="text-white text-sm font-bold mb-1">Tip of the day</p>
-              <p className="text-gray-400 text-xs leading-relaxed">Use &quot;Group Mode&quot; to assign tasks to multiple electricians at once during load-in.</p>
+              <p className="text-slate-400 text-xs leading-relaxed">Use &quot;Group Mode&quot; to assign tasks to multiple electricians at once during load-in.</p>
             </div>
           </div>
         </div>
@@ -54,13 +54,13 @@ function DocItem({ title, type, url }) {
   if (type === 'Grid') { Icon = Grid; color = "text-green-400"; bgColor = "bg-green-500/10"; }
 
   return (
-    <a className="group flex items-center p-3 rounded-lg bg-[#18181B] border border-transparent hover:border-purple-500/50 transition-all" href={url || '#'}>
+    <a className="group flex items-center p-3 rounded-lg bg-[#18181B] border border-transparent hover:border-amber-500/50 transition-all" href={url || '#'}>
       <div className={`size-10 rounded ${bgColor} flex items-center justify-center ${color} mr-3 group-hover:text-white transition-colors`}>
         <Icon className="w-5 h-5" />
       </div>
       <div className="flex-1">
         <p className="text-white text-sm font-bold group-hover:text-orange-400 transition-colors">{title}</p>
-        <p className="text-gray-400 text-xs">{type}</p>
+        <p className="text-slate-400 text-xs">{type}</p>
       </div>
     </a>
   );
@@ -75,7 +75,7 @@ function CrewItem({ name, status, color }) {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-white text-sm font-medium truncate">{name}</p>
-        <p className="text-gray-400 text-xs truncate">{status}</p>
+        <p className="text-slate-400 text-xs truncate">{status}</p>
       </div>
     </div>
   );

@@ -42,7 +42,7 @@ export default function RiderHeader({
       </div>
       <div className="mt-4 md:mt-0 flex flex-wrap gap-3 items-center">
 
-        <span className="flex items-center gap-2 px-3 py-1 bg-green-500/10 text-green-400 rounded-full border border-green-500/20 text-xs font-bold uppercase tracking-wider">
+        <span className="flex items-center gap-2 px-3 py-1 bg-green-500/10 text-green-400 rounded-full border border-green-500/20 text-xs font-bold">
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
           Live Draft
         </span>
@@ -50,7 +50,7 @@ export default function RiderHeader({
         <button
           onClick={onSave}
           disabled={isSaving}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:bg-[#ff6a00]/90 hover:bg-none disabled:opacity-50 disabled:cursor-not-allowed text-black text-sm font-bold rounded-lg transition-all shadow-lg shadow-[#ff6a00]/20 min-h-11 min-w-11"
+          className="flex items-center gap-2 px-4 py-2 bg-[#ffb000] hover:bg-[#ff6a00]/90 hover:bg-none disabled:opacity-50 disabled:cursor-not-allowed text-black text-sm font-bold rounded-lg transition-all shadow-lg min-h-11 min-w-11"
          aria-label="Send" title="Send">
           {isSaving ? (
             <>Saving...</>

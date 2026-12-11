@@ -31,11 +31,11 @@ export default function DaySheetListPage() {
       <main className="w-full max-w-7xl mx-auto px-4 lg:px-10 py-12">
 
         {}
-        <div className="relative mb-16 rounded-3xl overflow-hidden bg-gradient-to-r from-[#ffb000]/10 to-transparent border border-[#a855f7]/10 p-8 md:p-12">
+        <div className="relative mb-16 rounded-lg overflow-hidden bg-gradient-to-r from-[#ffb000]/10 to-transparent border border-[#ffb000]/10 p-8 md:p-12">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1493225255756-d9584f8606e9?q=80&w=2600&auto=format&fit=crop')] bg-cover bg-center opacity-10 mix-blend-overlay pointer-events-none"></div>
           <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
-              <h5 className="text-[#ff6a00] font-bold uppercase tracking-widest text-sm mb-2">StageVerse Tour Manager</h5>
+              <h5 className="text-[#ff6a00] font-bold text-sm mb-2">StageVerse Tour Manager</h5>
               <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
                 Tour Itineraries
               </h1>
@@ -43,7 +43,7 @@ export default function DaySheetListPage() {
                 Access detailed day sheets, production schedules, and logistical data for your upcoming run.
               </p>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff6a00]/10 border border-[#a855f7]/20 text-[#ff6a00] text-sm font-bold">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-md bg-[#ff6a00]/10 border border-[#ffb000]/20 text-[#ff6a00] text-sm font-bold">
               <Star className="w-4 h-4 fill-current" />
               <span>Next Show: Chicago</span>
             </div>
@@ -57,7 +57,7 @@ export default function DaySheetListPage() {
             <p className="text-sm font-mono text-[#ff6a00] uppercase tracking-widest">Syncing Tour Data...</p>
           </div>
         ) : events.length === 0 ? (
-          <div className="text-center py-32 rounded-3xl border border-dashed border-[#223949] bg-[#101b22]">
+          <div className="text-center py-32 rounded-lg border border-dashed border-[#223949] bg-[#101b22]">
             <p className="text-slate-400 font-medium">No upcoming shows found.</p>
           </div>
         ) : (
@@ -66,10 +66,10 @@ export default function DaySheetListPage() {
               <Link
                 key={event._id}
                 href={`/day-sheet/${event._id}`}
-                className="group relative flex flex-col bg-[#131d24] rounded-2xl border border-[#223949] overflow-hidden hover:border-[#a855f7] hover:shadow-[0_0_30px_rgba(255,106,0,0.1)] transition-all duration-300"
+                className="group relative flex flex-col bg-[#131d24] rounded-lg border border-[#223949] overflow-hidden hover:border-[#ffb000] transition-all duration-300"
               >
                 {}
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#223949] to-[#101b22] group-hover:from-[#ffb000] group-hover:to-[#ff3d7a] transition-all duration-500"></div>
+                <div className="h-1.5 w-full bg-[#223949] group- group- transition-all duration-500"></div>
 
                 <div className="p-6 flex flex-col h-full relative">
                   {}
@@ -78,7 +78,7 @@ export default function DaySheetListPage() {
                   </span>
 
                   <div className="relative z-10">
-                    <span className={`inline-block px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider mb-4 ${index === 0 ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow-lg shadow-orange-500/20' : 'bg-[#223949] text-slate-400'}`}>
+                    <span className={`inline-block px-2.5 py-1 rounded text-xs font-bold mb-4 ${index === 0 ? 'bg-[#ffb000] text-black shadow-lg' : 'bg-[#223949] text-slate-400'}`}>
                       {index === 0 ? 'Next Up' : 'Scheduled'}
                     </span>
 

@@ -42,10 +42,10 @@ export default function ShowHeader({ city, venue, date }) {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10 pb-6 border-b border-[#315168]/30">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
-            <h1 className="text-3xl md:text-5xl font-black leading-tight tracking-tighter uppercase text-slate-900 dark:text-white">
+            <h1 className="text-3xl md:text-5xl font-black leading-tight tracking-tighter text-slate-900 dark:text-white">
               {city}
             </h1>
-            <span className="px-3 py-1 rounded-full bg-[#ff6a00]/20 text-[#ff6a00] text-xs font-bold uppercase tracking-wider border border-[#a855f7]/30 animate-pulse">
+            <span className="px-3 py-1 rounded-full bg-[#ff6a00]/20 text-[#ff6a00] text-xs font-bold border border-[#ffb000]/30">
               Live Sync
             </span>
           </div>
@@ -65,8 +65,8 @@ export default function ShowHeader({ city, venue, date }) {
 
       {}
       {isCalendarOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-[#131d24] border border-[#315168] rounded-2xl shadow-2xl p-6">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 animate-in fade-in">
+          <div className="w-full max-w-md bg-[#131d24] border border-[#315168] rounded-lg shadow-2xl p-6">
 
             {}
             <div className="flex items-center justify-between mb-6">
@@ -79,7 +79,7 @@ export default function ShowHeader({ city, venue, date }) {
             {}
             <div className="flex items-center justify-between mb-4">
               <button onClick={prevMonth} className="p-2 hover:bg-[#223949] rounded-full text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Previous" title="Previous"><ChevronLeft className="w-5 h-5" /></button>
-              <span className="font-bold text-white uppercase tracking-wider">{monthName}</span>
+              <span className="font-bold text-white">{monthName}</span>
               <button onClick={nextMonth} className="p-2 hover:bg-[#223949] rounded-full text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Next" title="Next"><ChevronRight className="w-5 h-5" /></button>
             </div>
 
@@ -106,7 +106,7 @@ export default function ShowHeader({ city, venue, date }) {
                     {eventOnDay ? (
                       <Link
                         href={`/day-sheet/${eventOnDay._id || eventOnDay.eventId}`} // Use correct ID
-                        className="w-full h-full flex items-center justify-center rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black font-bold shadow-lg hover:scale-110 transition-transform cursor-pointer"
+                        className="w-full h-full flex items-center justify-center rounded-full bg-[#ffb000] text-black font-bold shadow-lg transition-transform cursor-pointer"
                       >
                         {dayNum}
                       </Link>
@@ -119,7 +119,7 @@ export default function ShowHeader({ city, venue, date }) {
             </div>
 
             <div className="mt-6 flex items-center gap-2 text-xs text-slate-400">
-              <div className="w-3 h-3 rounded-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]"></div>
+              <div className="w-3 h-3 rounded-full bg-[#ffb000]"></div>
               <span>Show Day</span>
             </div>
 

@@ -19,10 +19,10 @@ export default function SetlistTimeline({ items = [] }) {
 
       <div className="p-4 border-t border-[#223949] bg-[#101b22]">
         <label className="flex items-center justify-between cursor-pointer group">
-          <span className="text-slate-400 font-bold text-sm uppercase group-hover:text-white transition-colors">Manual Override</span>
+          <span className="text-slate-400 font-bold text-sm group-hover:text-white transition-colors">Manual Override</span>
           <div className="relative inline-flex items-center cursor-pointer">
             <input className="sr-only peer" type="checkbox" />
-            <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#ffb000] peer-checked:via-[#ff6a00] peer-checked:to-[#ff3d7a]"></div>
+            <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#ffb000]"></div>
           </div>
         </label>
       </div>
@@ -39,7 +39,7 @@ function TimelineItem({ item, index }) {
           <span className="text-slate-400 font-mono text-sm pt-1">{displayId}</span>
           <div>
             <p className="text-white font-bold text-lg leading-tight">{item.title}</p>
-            <p className="text-slate-400 text-xs font-medium uppercase mt-1">Completed</p>
+            <p className="text-slate-400 text-xs font-medium mt-1">Completed</p>
           </div>
         </div>
       </div>
@@ -48,12 +48,12 @@ function TimelineItem({ item, index }) {
   if (item.status === 'live') {
     return (
       <div className="relative">
-        <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] rounded-r"></div>
-        <div className="flex gap-4 p-3 rounded-lg bg-[#ff6a00]/10 border border-[#a855f7]/30">
+        <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#ffb000] rounded-r"></div>
+        <div className="flex gap-4 p-3 rounded-lg bg-[#ff6a00]/10 border border-[#ffb000]/30">
           <span className="text-[#ff6a00] font-mono text-sm pt-1 animate-pulse">{displayId}</span>
           <div>
             <p className="text-white font-bold text-lg leading-tight">{item.title}</p>
-            <p className="text-[#ff6a00] text-xs font-bold uppercase mt-1">Live Now</p>
+            <p className="text-[#ff6a00] text-xs font-bold mt-1">Live Now</p>
           </div>
         </div>
       </div>
@@ -68,7 +68,7 @@ function TimelineItem({ item, index }) {
             <p className="text-white font-bold text-lg leading-tight group-hover:text-[#ff6a00] transition-colors">{item.title}</p>
             {item.duration && <span className="text-xs font-mono bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">{item.duration}</span>}
           </div>
-          <p className="text-slate-400 text-xs font-medium uppercase mt-1">{item.notes}</p>
+          <p className="text-slate-400 text-xs font-medium mt-1">{item.notes}</p>
         </div>
       </div>
     </div>

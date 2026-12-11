@@ -23,9 +23,9 @@ export async function GET(request, { params }) {
         const columns = [
             { id: 'preprod', title: 'Pre-Production', dotColor: 'bg-slate-400', cards: [] },
             { id: 'loadin', title: 'Load-In', dotColor: 'bg-amber-400', cards: [] },
-            { id: 'show', title: 'Show', dotColor: 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]', cards: [] }, // "Focus" in mock? Let's use Show
+            { id: 'show', title: 'Show', dotColor: 'bg-[#ffb000]', cards: [] }, // "Focus" in mock? Let's use Show
             { id: 'loadout', title: 'Load-Out', dotColor: 'bg-red-400', cards: [], isGhost: true },
-            { id: 'other', title: 'Other / Backlog', dotColor: 'bg-gray-500', cards: [] }
+            { id: 'other', title: 'Other / Backlog', dotColor: 'bg-slate-500', cards: [] }
         ];
         tasks.forEach(task => {
             const col = columns.find(c => c.id === task.columnId) || columns.find(c => c.id === 'other');
@@ -35,7 +35,7 @@ export async function GET(request, { params }) {
                     id: task._id.toString(),
                     title: task.title,
                     tag: task.tag || 'General',
-                    tagColor: task.tagColor || 'bg-gray-500/10 text-gray-400',
+                    tagColor: task.tagColor || 'bg-slate-500/10 text-slate-400',
                     date: task.dueDate || 'No Date',
                     urgent: task.urgent,
                     status: task.status,

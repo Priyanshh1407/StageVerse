@@ -46,13 +46,13 @@ export default function StageView({ open, onClose, title, subtitle, lookAt, rig 
     const settings = TIER_SETTINGS[tier === 0 || tier === null ? 1 : tier];
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 sm:p-6" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-            <div className="relative flex h-full max-h-[52rem] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#010208]" onClick={(e) => e.stopPropagation()}>
+            <div className="relative flex h-full max-h-[52rem] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-white/10 bg-[#010208]" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3 text-white">
                     <div className="min-w-0">
                         <h2 className="truncate text-base font-bold">{title}</h2>
-                        {subtitle && <p className="truncate text-xs text-gray-400">{subtitle}</p>}
+                        {subtitle && <p className="truncate text-xs text-slate-400">{subtitle}</p>}
                     </div>
-                    <button type="button" onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-gray-300 hover:bg-white/10 hover:text-white"><X className="h-5 w-5" /></button>
+                    <button type="button" onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white"><X className="h-5 w-5" /></button>
                 </div>
                 <div className="relative min-h-0 flex-1">
                     {tier === null ? null : (

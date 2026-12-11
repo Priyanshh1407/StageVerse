@@ -123,7 +123,7 @@ export default function GlobalTasksPage() {
             <div className='mb-2'>
               <Link
                 href="/prod-dashboard"
-                className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-orange-500 transition-colors'
+                className='inline-flex items-center gap-2 text-sm text-slate-500 hover:text-orange-500 transition-colors'
               >
                 <ArrowLeft className='w-4 h-4' />
                 Back to Dashboard
@@ -132,11 +132,11 @@ export default function GlobalTasksPage() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
                 <h1 className="text-3xl font-bold text-white tracking-tight">Tasks</h1>
-                <p className="text-gray-400 text-sm mt-1">Manage deliverables across all active productions.</p>
+                <p className="text-slate-400 text-sm mt-1">Manage deliverables across all active productions.</p>
               </div>
               <button
                 onClick={openCreateModal}
-                className="flex items-center gap-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black px-4 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg shadow-orange-600/20"
+                className="flex items-center gap-2 bg-[#ffb000] hover:brightness-110 text-black px-4 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg"
               >
                 <Plus className="w-4 h-4" />
                 Create Task
@@ -150,7 +150,7 @@ export default function GlobalTasksPage() {
                   <button
                     key={f}
                     onClick={() => setFilter(f)}
-                    className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all capitalize ${filter === f ? 'bg-[#27272A] text-white shadow-sm' : 'text-gray-400 hover:text-white'}`}
+                    className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all capitalize ${filter === f ? 'bg-[#27272A] text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}
                   >
                     {f}
                   </button>
@@ -159,13 +159,13 @@ export default function GlobalTasksPage() {
 
               <div className="flex items-center gap-3 w-full lg:w-auto">
                 <div className="relative flex-1 lg:w-64">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <input
                     type="text"
                     placeholder="Search tasks or shows..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-[#18181B] border border-[#27272A] rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:ring-1 focus:ring-purple-500 focus:border-purple-500 placeholder:text-gray-600 outline-none" aria-label="Search tasks or shows" />
+                    className="w-full bg-[#18181B] border border-[#27272A] rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:ring-1 focus:ring-amber-500 focus:border-amber-500 placeholder:text-slate-600 outline-none" aria-label="Search tasks or shows" />
                 </div>
               </div>
             </div>
@@ -191,7 +191,7 @@ export default function GlobalTasksPage() {
                   ))}
 
                   {filteredTasks.length === 0 && (
-                    <div className="text-center py-20 text-gray-400">
+                    <div className="text-center py-20 text-slate-400">
                       <p>No tasks found.</p>
                     </div>
                   )}
@@ -237,29 +237,29 @@ function TaskRow({ task, onToggle, onDelete, onEdit }) {
   };
 
   return (
-    <div className="group flex items-center gap-4 bg-[#18181B] border border-[#27272A] p-4 rounded-xl hover:border-purple-500/30 transition-all shadow-sm relative">
+    <div className="group flex items-center gap-4 bg-[#18181B] border border-[#27272A] p-4 rounded-xl hover:border-amber-500/30 transition-all shadow-sm relative">
 
       {}
       <button
         onClick={onToggle}
-        className={`shrink-0 transition-colors ${task.status === 'completed' ? 'text-green-500' : 'text-gray-400 hover:text-orange-500'} min-h-11 min-w-11 inline-grid place-items-center`}
+        className={`shrink-0 transition-colors ${task.status === 'completed' ? 'text-green-500' : 'text-slate-400 hover:text-orange-500'} min-h-11 min-w-11 inline-grid place-items-center`}
        aria-label="Mark as done" title="Mark as done">
         {task.status === 'completed' ? <CheckCircle2 className="w-6 h-6" /> : <Circle className="w-6 h-6" />}
       </button>
 
       {}
-      <button type="button" onClick={onEdit} aria-label={`Open task: ${task.title}`} className="flex-1 min-w-0 flex flex-col gap-1 text-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]">
+      <button type="button" onClick={onEdit} aria-label={`Open task: ${task.title}`} className="flex-1 min-w-0 flex flex-col gap-1 text-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb000]">
         <div className="flex items-center gap-3">
-          <span className={`text-sm font-medium group-hover:text-[#ffb000] transition-colors ${task.status === 'completed' ? 'text-gray-400 line-through' : 'text-white'}`}>
+          <span className={`text-sm font-medium group-hover:text-[#ffb000] transition-colors ${task.status === 'completed' ? 'text-slate-400 line-through' : 'text-white'}`}>
             {task.title}
           </span>
-          <span className="text-xs font-bold px-2 py-0.5 rounded border border-[#27272A] bg-[#222] text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold px-2 py-0.5 rounded border border-[#27272A] bg-[#222] text-slate-400">
             {task.show}
           </span>
         </div>
-        <div className="flex items-center gap-3 text-xs text-gray-400">
+        <div className="flex items-center gap-3 text-xs text-slate-400">
           <span>{task.venue}</span>
-          <span className={`px-1.5 rounded text-xs font-bold uppercase border ${getPriorityColor(task.priority)}`}>
+          <span className={`px-1.5 rounded text-xs font-bold border ${getPriorityColor(task.priority)}`}>
             {task.priority}
           </span>
         </div>
@@ -267,7 +267,7 @@ function TaskRow({ task, onToggle, onDelete, onEdit }) {
 
       {}
       <div className="flex items-center gap-6">
-        <div className="text-xs font-medium text-right text-gray-400 flex items-center gap-1">
+        <div className="text-xs font-medium text-right text-slate-400 flex items-center gap-1">
           <Calendar className="w-3 h-3" /> {task.dueDate}
         </div>
 
@@ -275,7 +275,7 @@ function TaskRow({ task, onToggle, onDelete, onEdit }) {
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="p-2 rounded-lg hover:bg-[#27272A] text-gray-400 hover:text-white transition-colors min-h-11 min-w-11 inline-grid place-items-center"
+            className="p-2 rounded-lg hover:bg-[#27272A] text-slate-400 hover:text-white transition-colors min-h-11 min-w-11 inline-grid place-items-center"
            aria-label="More options" title="More options">
             <MoreHorizontal className="w-5 h-5" />
           </button>
@@ -286,13 +286,13 @@ function TaskRow({ task, onToggle, onDelete, onEdit }) {
               <div className="flex flex-col p-1">
                 <button
                   onClick={() => { onEdit(); setMenuOpen(false); }}
-                  className="flex items-center gap-2 px-3 py-2 text-xs text-gray-300 hover:text-white hover:bg-[#27272A] rounded-md text-left"
+                  className="flex items-center gap-2 px-3 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#27272A] rounded-md text-left"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit Task
                 </button>
                 <button
                   onClick={() => { onToggle(); setMenuOpen(false); }}
-                  className="flex items-center gap-2 px-3 py-2 text-xs text-gray-300 hover:text-white hover:bg-[#27272A] rounded-md text-left min-h-11 min-w-11"
+                  className="flex items-center gap-2 px-3 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#27272A] rounded-md text-left min-h-11 min-w-11"
                  aria-label="Mark as done" title="Mark as done">
                   {task.status === 'completed' ? (
                     <><Circle className="w-3.5 h-3.5" /> Mark Pending</>
@@ -341,19 +341,19 @@ function TaskModal({ task, shows = [], onClose, onSave }) {
     setSaving(false);
   };
 
-  const field = 'w-full bg-[#0F0F10] border border-[#27272A] rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a855f7] focus:ring-2 focus:ring-[#a855f7]/25';
-  const label = 'block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5';
+  const field = 'w-full bg-[#0F0F10] border border-[#27272A] rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ffb000] focus:ring-2 focus:ring-[#ffb000]/25';
+  const label = 'block text-xs font-bold text-slate-400 mb-1.5';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/90" onClick={onClose} />
       <div className="relative bg-[#18181B] border border-[#27272A] w-full max-w-lg rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="flex justify-between items-start gap-4 p-5 border-b border-[#27272A]">
           <div className="min-w-0">
             <h3 id="task-modal-title" className="text-white font-bold text-lg">{task ? 'Task details' : 'Create new task'}</h3>
-            {task && <p className="mt-0.5 text-xs text-gray-400 truncate">{task.show}{task.venue ? ` · ${task.venue}` : ''} · {task.status === 'completed' ? 'Completed' : 'Open'}</p>}
+            {task && <p className="mt-0.5 text-xs text-slate-400 truncate">{task.show}{task.venue ? ` · ${task.venue}` : ''} · {task.status === 'completed' ? 'Completed' : 'Open'}</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 rounded-full text-gray-400 hover:text-[#ff6a00] hover:bg-white/5"><X className="w-5 h-5" /></button>
+          <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 rounded-full text-slate-400 hover:text-[#ff6a00] hover:bg-white/5"><X className="w-5 h-5" /></button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
@@ -366,7 +366,7 @@ function TaskModal({ task, shows = [], onClose, onSave }) {
           <div>
             <label htmlFor="task-show" className={label}>Show</label>
             {task ? (
-              <p id="task-show" className="px-4 py-2.5 rounded-lg bg-[#0F0F10] border border-[#27272A] text-sm text-gray-300">{task.show}</p>
+              <p id="task-show" className="px-4 py-2.5 rounded-lg bg-[#0F0F10] border border-[#27272A] text-sm text-slate-300">{task.show}</p>
             ) : (
               <select id="task-show" required className={field} value={formData.eventId} onChange={(e) => setFormData({ ...formData, eventId: e.target.value })}>
                 <option value="" disabled>{shows.length ? 'Pick a show' : 'Loading your shows…'}</option>
@@ -399,11 +399,11 @@ function TaskModal({ task, shows = [], onClose, onSave }) {
 
           <div className="mt-2 pt-4 border-t border-[#27272A] flex justify-end gap-3">
             <button type="button" onClick={onClose}
-              className="px-5 py-2.5 rounded-lg text-sm font-bold text-gray-300 border border-[#27272A] hover:border-[#ff6a00]/60 hover:text-white transition-colors">
+              className="px-5 py-2.5 rounded-lg text-sm font-bold text-slate-300 border border-[#27272A] hover:border-[#ff6a00]/60 hover:text-white transition-colors">
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              className="px-6 py-2.5 rounded-lg text-sm font-bold text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 disabled:opacity-60 shadow-lg shadow-orange-600/20 transition-all">
+              className="px-6 py-2.5 rounded-lg text-sm font-bold text-black bg-[#ffb000] hover:brightness-110 disabled:opacity-60 shadow-lg transition-all">
               {saving ? 'Saving…' : task ? 'Save changes' : 'Create task'}
             </button>
           </div>

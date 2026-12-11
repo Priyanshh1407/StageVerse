@@ -16,7 +16,7 @@ export default function ShareButton({ label = 'Share' }) {
     };
     return (
         <button type="button" onClick={share}
-            className="flex min-h-12 items-center gap-2 bg-white/10 text-white border border-white/20 px-8 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-black transition-colors">
+            className="flex min-h-12 items-center gap-2 bg-white/10 text-white border border-white/20 px-8 rounded-md font-bold text-sm hover:bg-white hover:text-black transition-colors">
             {copied ? <><Check className="w-4 h-4" aria-hidden /> Link copied</> : <><Share2 className="w-4 h-4" aria-hidden /> {label}</>}
         </button>
     );

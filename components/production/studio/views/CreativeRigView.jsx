@@ -52,17 +52,17 @@ export default function CreativeRigView({ fixtures, onDeleteGroup }) {
    const groupList = Object.values(groups);
 
    const colorMap = {
-      blue: { bg: 'bg-orange-900/40', text: 'text-orange-400', border: 'border-purple-500/30', dot: 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]', iconHover: 'group-hover:text-orange-500' },
+      blue: { bg: 'bg-orange-900/40', text: 'text-orange-400', border: 'border-purple-500/30', dot: 'bg-[#ffb000]', iconHover: 'group-hover:text-orange-500' },
       orange: { bg: 'bg-orange-900/40', text: 'text-orange-400', border: 'border-orange-500/30', dot: 'bg-orange-500', iconHover: 'group-hover:text-orange-500' },
       red: { bg: 'bg-red-900/40', text: 'text-red-400', border: 'border-red-500/30', dot: 'bg-red-500', iconHover: 'group-hover:text-red-500' },
    };
 
    if (!fixtures || fixtures.length === 0) {
       return (
-         <div className="flex flex-col items-center justify-center h-full text-gray-400 p-12">
+         <div className="flex flex-col items-center justify-center h-full text-slate-400 p-12">
             <Layers className="w-12 h-12 mb-4 opacity-20" />
             <p>No groups defined yet.</p>
-            <p className="text-xs mt-1 text-gray-400">Add fixtures from the sidebar to start creating.</p>
+            <p className="text-xs mt-1 text-slate-400">Add fixtures from the sidebar to start creating.</p>
          </div>
       );
    }
@@ -77,7 +77,7 @@ export default function CreativeRigView({ fixtures, onDeleteGroup }) {
                <div key={group.role} className="flex flex-col gap-3">
                   {}
                   <div className="flex items-center gap-3">
-                     <span className={`${theme.bg} ${theme.text} ${theme.border} border px-3 py-1 rounded text-xs font-bold tracking-widest uppercase flex items-center gap-2`}>
+                     <span className={`${theme.bg} ${theme.text} ${theme.border} border px-3 py-1 rounded text-xs font-bold flex items-center gap-2`}>
                         <span className={`size-2 rounded-full ${theme.dot}`}></span>
                         {group.role}
                      </span>
@@ -100,13 +100,13 @@ export default function CreativeRigView({ fixtures, onDeleteGroup }) {
                               {}
                               <div className="flex items-start justify-between">
                                  <div className="flex items-center gap-4">
-                                    <div className={`size-12 bg-[#27272A] rounded-lg flex items-center justify-center text-gray-400 ${theme.iconHover} transition-colors shrink-0`}>
+                                    <div className={`size-12 bg-[#27272A] rounded-lg flex items-center justify-center text-slate-400 ${theme.iconHover} transition-colors shrink-0`}>
                                        <Target className="w-6 h-6" />
                                     </div>
                                     <div>
                                        <h3 className="text-white text-lg font-bold tracking-tight leading-tight">{count}x {displayName}</h3>
                                        <div className="flex items-center gap-2 mt-1.5">
-                                          <span className="text-gray-400 text-xs font-medium bg-[#27272A] px-2 py-0.5 rounded uppercase tracking-wide">Fixture Batch</span>
+                                          <span className="text-slate-400 text-xs font-medium bg-[#27272A] px-2 py-0.5 rounded tracking-wide">Fixture Batch</span>
                                        </div>
                                     </div>
                                  </div>
@@ -125,7 +125,7 @@ export default function CreativeRigView({ fixtures, onDeleteGroup }) {
                                  <div className="relative action-menu-container">
                                     <button
                                        onClick={(e) => { e.stopPropagation(); toggleMenu(uniqueId); }}
-                                       className={`text-gray-400 hover:text-white transition-colors p-1.5 rounded-md ${isOpen ? 'text-white bg-[#27272A]' : ''} min-h-11 min-w-11 inline-grid place-items-center`}
+                                       className={`text-slate-400 hover:text-white transition-colors p-1.5 rounded-md ${isOpen ? 'text-white bg-[#27272A]' : ''} min-h-11 min-w-11 inline-grid place-items-center`}
                                      aria-label="More options" title="More options">
                                        <MoreVertical className="w-4 h-4" />
                                     </button>
@@ -134,7 +134,7 @@ export default function CreativeRigView({ fixtures, onDeleteGroup }) {
                                     {isOpen && (
                                        <div className="absolute right-0 bottom-8 w-48 bg-[#27272A] border border-[#3F3F46] rounded-lg shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-100 origin-bottom-right">
                                           <div className="flex flex-col py-1">
-                                             <div className="px-3 py-2 text-xs font-bold text-gray-400 uppercase tracking-wider border-b border-[#3F3F46] mb-1">
+                                             <div className="px-3 py-2 text-xs font-bold text-slate-400 border-b border-[#3F3F46] mb-1">
                                                 Manage Group
                                              </div>
                                              {}

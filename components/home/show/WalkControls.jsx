@@ -71,13 +71,13 @@ export default function WalkControls({ control, surface }) {
     return (
         <>
             {hint && (
-                <div className="pointer-events-none absolute left-1/2 top-20 z-20 -translate-x-1/2 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white backdrop-blur">
+                <div className="pointer-events-none absolute left-1/2 top-20 z-20 -translate-x-1/2 rounded-md bg-black/90 px-4 py-2 text-sm font-semibold text-white">
                     {touch ? 'Use the joystick to walk · drag to look round' : 'WASD or the arrow keys to walk · drag to look round'}
                 </div>
             )}
             {touch && (
                 <div ref={pad} role="presentation" aria-hidden
-                    className="absolute bottom-28 left-6 z-20 h-32 w-32 touch-none rounded-full border border-white/25 bg-black/40 backdrop-blur"
+                    className="absolute bottom-28 left-6 z-20 h-32 w-32 touch-none rounded-full border border-white/25 bg-black/90"
                     onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); steer(e); }}
                     onPointerMove={(e) => e.buttons && steer(e)}
                     onPointerUp={letGo} onPointerCancel={letGo}>

@@ -32,14 +32,14 @@ export default function GuestTable({ data, onDelete, onEdit, onCheckIn }) {
           <input
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-11 pl-10 pr-4 rounded-lg bg-white dark:bg-[#182934] border border-slate-200 dark:border-[#315168] text-slate-900 dark:text-white placeholder-slate-400 focus:border-[#a855f7] focus:ring-1 focus:ring-[#a855f7] outline-none transition-all"
+            className="w-full h-11 pl-10 pr-4 rounded-lg bg-white dark:bg-[#182934] border border-slate-200 dark:border-[#315168] text-slate-900 dark:text-white placeholder-slate-400 focus:border-[#ffb000] focus:ring-1 focus:ring-[#ffb000] outline-none transition-all"
             placeholder="Search by name or email..."
             type="text" aria-label="Search by name or email" />
         </div>
         <select
           value={filterTier}
           onChange={(e) => setFilterTier(e.target.value)}
-          className="h-11 px-3 rounded-lg bg-white dark:bg-[#182934] border border-slate-200 dark:border-[#315168] text-slate-700 dark:text-white outline-none focus:border-[#a855f7] cursor-pointer w-full sm:w-auto min-w-[140px]"
+          className="h-11 px-3 rounded-lg bg-white dark:bg-[#182934] border border-slate-200 dark:border-[#315168] text-slate-700 dark:text-white outline-none focus:border-[#ffb000] cursor-pointer w-full sm:w-auto min-w-[140px]"
         >
           <option>All Tiers</option>
           <option>All Access</option>

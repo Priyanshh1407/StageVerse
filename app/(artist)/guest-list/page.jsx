@@ -216,7 +216,7 @@ export default function GuestListPage() {
             >
               {events.map(ev => (
                 <option key={ev._id} value={ev._id}>
-                  {ev.title} — {new Date(ev.date).toLocaleDateString()}
+                  {ev.title}, {new Date(ev.date).toLocaleDateString()}
                 </option>
               ))}
             </select>

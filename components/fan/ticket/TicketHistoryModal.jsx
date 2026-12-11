@@ -32,8 +32,8 @@ export default function TicketHistoryModal({ isOpen, onClose, tickets = [], onSe
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[85vh]">
         
         {}
         <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -51,7 +51,7 @@ export default function TicketHistoryModal({ isOpen, onClose, tickets = [], onSe
           <div className="relative">
             <Search className="absolute left-3 top-2.5 text-slate-400 w-4 h-4" />
             <input 
-              className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-sm focus:ring-2 focus:ring-[#a855f7] outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-sm focus:ring-2 focus:ring-[#ffb000] outline-none transition-all"
               placeholder="Search by artist or venue..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)} aria-label="Search by artist or venue" />

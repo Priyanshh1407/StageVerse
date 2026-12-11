@@ -8,7 +8,7 @@ export default function CoreValues() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">What We Believe</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <p className="text-slate-400 max-w-2xl mx-auto">
             Our core values aren&apos;t just words on a wall. They are the riffs we play on repeat, guiding every feature we build and every partnership we make.
           </p>
         </div>
@@ -40,12 +40,12 @@ export default function CoreValues() {
 
 function ValueCard({ icon: Icon, title, text }) {
   return (
-    <div className="group bg-[#18181B] p-8 rounded-2xl border border-white/5 hover:border-[#a855f7]/50 transition-all duration-300 hover:-translate-y-1">
-      <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gradient-to-r group-hover:from-[#ffb000] group-hover:via-[#ff6a00] group-hover:to-[#ff3d7a] transition-colors duration-300">
+    <div className="group bg-[#18181B] p-8 rounded-lg border border-white/5 hover:border-[#ffb000]/50 transition-all duration-300 hover:-translate-y-1">
+      <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#ffb000] transition-colors duration-300">
         <Icon className="w-8 h-8 text-white group-hover:text-black" />
       </div>
       <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-      <p className="text-gray-400 leading-relaxed">{text}</p>
+      <p className="text-slate-400 leading-relaxed">{text}</p>
     </div>
   );
 }

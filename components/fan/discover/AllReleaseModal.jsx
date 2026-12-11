@@ -22,8 +22,8 @@ export default function AllReleasesModal({ isOpen, onClose, releases }) {
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="relative w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[85vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 animate-in fade-in duration-200">
+            <div className="relative w-full max-w-2xl bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[85vh]">
 
                 {}
                 <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -46,14 +46,14 @@ export default function AllReleasesModal({ isOpen, onClose, releases }) {
                         >
                             {}
                             <div className="w-16 h-16 rounded-lg relative overflow-hidden shrink-0 shadow-sm">
-                                <Image src={item.image} alt={item.artist} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                                <Image src={item.image} alt={item.artist} fill className="object-cover transition-transform duration-500" />
                                 <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
                             </div>
 
                             {}
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className={`px-1.5 py-0.5 rounded text-xs font-bold text-white uppercase ${item.color || 'bg-slate-500'}`}>
+                                    <span className={`px-1.5 py-0.5 rounded text-xs font-bold text-white ${item.color || 'bg-slate-500'}`}>
                                         {item.type}
                                     </span>
                                     <span className="text-xs text-slate-400">• {item.timeAgo || 'Just now'}</span>

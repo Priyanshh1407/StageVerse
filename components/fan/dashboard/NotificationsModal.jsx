@@ -35,9 +35,9 @@ export default function NotificationsModal({ isOpen, onClose }) {
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-end sm:justify-center p-0 sm:p-4">
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onClick={onClose} />
+            <div className="absolute inset-0 bg-black/90 transition-opacity" onClick={onClose} />
 
-            <div className="relative w-full h-full sm:h-auto sm:max-w-md bg-white dark:bg-[#1a2632] sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-right sm:slide-in-from-bottom duration-300">
+            <div className="relative w-full h-full sm:h-auto sm:max-w-md bg-white dark:bg-[#1a2632] sm:rounded-lg shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-right sm:slide-in-from-bottom duration-300">
 
                 { }
                 <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-[#1a2632] z-10">
@@ -59,7 +59,7 @@ export default function NotificationsModal({ isOpen, onClose }) {
                             {notifications.map((note) => (
                                 <div key={note._id} className={`p-4 hover:bg-white dark:hover:bg-[#1a2632] transition-colors ${!note.read ? 'bg-orange-50/50 dark:bg-[#ff6a00]/5' : ''}`}>
                                     <div className="flex gap-3">
-                                        <div className={`mt-1 flex-none w-2 h-2 rounded-full ${!note.read ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]' : 'bg-transparent'}`} />
+                                        <div className={`mt-1 flex-none w-2 h-2 rounded-full ${!note.read ? 'bg-[#ffb000]' : 'bg-transparent'}`} />
                                         <div className="flex-1 space-y-1">
                                             <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">{note.title}</p>
                                             <p className="text-sm text-slate-600 dark:text-slate-400">{note.message}</p>

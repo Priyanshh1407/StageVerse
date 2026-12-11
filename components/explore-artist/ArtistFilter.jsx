@@ -23,7 +23,7 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
       {}
       <div 
         onClick={onClose}
-        className={`fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-black/90 z-40 lg:hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       ></div>
 
       {}
@@ -34,7 +34,7 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
           ${isOpen ? 'translate-x-0' : 'translate-x-full'}
         `}
       >
-        <div className="lg:sticky lg:top-24 bg-[#18181B] p-6 rounded-2xl border border-gray-800 shadow-lg">
+        <div className="lg:sticky lg:top-24 bg-[#18181B] p-6 rounded-lg border border-slate-800 shadow-lg">
           
           {}
           <div className="flex items-center justify-between mb-6">
@@ -43,7 +43,7 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
               <button onClick={onReset} className="text-xs text-[#ffb000] hover:text-white transition-colors flex items-center gap-1">
                 <RotateCcw className="w-3 h-3" /> Reset
               </button>
-              <button onClick={onClose} className="lg:hidden text-gray-400 hover:text-white min-h-11 min-w-11" aria-label="Close" title="Close">
+              <button onClick={onClose} className="lg:hidden text-slate-400 hover:text-white min-h-11 min-w-11" aria-label="Close" title="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -53,15 +53,15 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
             
             {}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wider">Genre</h3>
+              <h3 className="text-xs font-semibold text-slate-400 mb-4">Genre</h3>
               <div className="space-y-3">
                 {GENRES.map(genre => (
                   <label key={genre} className="flex items-center justify-between cursor-pointer group">
-                    <span className={`text-sm transition-colors ${filters.genres.includes(genre) ? 'text-white font-medium' : 'text-gray-400 group-hover:text-[#ffb000]'}`}>
+                    <span className={`text-sm transition-colors ${filters.genres.includes(genre) ? 'text-white font-medium' : 'text-slate-400 group-hover:text-[#ffb000]'}`}>
                       {genre}
                     </span>
                     <div 
-                      className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${filters.genres.includes(genre) ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] border-[#a855f7]' : 'border-gray-600 bg-[#27272A]'}`}
+                      className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${filters.genres.includes(genre) ? 'bg-[#ffb000] border-[#ffb000]' : 'border-slate-600 bg-[#27272A]'}`}
                       onClick={() => toggleArrayItem('genres', genre)}
                     >
                       {filters.genres.includes(genre) && <Check className="w-3 h-3 text-black" />}
@@ -73,14 +73,14 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
 
             {}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wider">Artist Type</h3>
+              <h3 className="text-xs font-semibold text-slate-400 mb-4">Artist Type</h3>
               <div className="space-y-4">
                 {TYPES.map(type => (
                   <div key={type} className="flex items-center justify-between">
-                    <span className="text-gray-300 text-sm">{type}</span>
+                    <span className="text-slate-300 text-sm">{type}</span>
                     <button 
                       onClick={() => toggleArrayItem('types', type)}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${filters.types.includes(type) ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]' : 'bg-gray-700'}`}
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${filters.types.includes(type) ? 'bg-[#ffb000]' : 'bg-slate-700'}`}
                     >
                       <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${filters.types.includes(type) ? 'translate-x-6' : 'translate-x-1'}`} />
                     </button>
@@ -91,7 +91,7 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
 
             {}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wider">Popularity Score</h3>
+              <h3 className="text-xs font-semibold text-slate-400 mb-4">Popularity Score</h3>
               <div className="px-1">
                 <input 
                   type="range" 
@@ -99,9 +99,9 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
                   max="100" 
                   value={filters.popularity}
                   onChange={(e) => update('popularity', parseInt(e.target.value))}
-                  className="w-full h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#ff6a00]" 
+                  className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#ff6a00]" 
                 />
-                <div className="flex justify-between text-xs text-gray-400 mt-2">
+                <div className="flex justify-between text-xs text-slate-400 mt-2">
                   <span>New</span>
                   <span>Rising</span>
                   <span>Star</span>
@@ -111,7 +111,7 @@ export default function ArtistsFilter({ filters, setFilters, onReset, isOpen, on
 
             {}
             <div className="lg:hidden pt-4">
-              <button onClick={onClose} className="w-full py-3 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black font-bold">
+              <button onClick={onClose} className="w-full py-3 rounded-lg bg-[#ffb000] text-black font-bold">
                 Apply Filters
               </button>
             </div>

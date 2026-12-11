@@ -54,13 +54,13 @@ export default function RiderManifest({ gear, hazer, onDownloadPDF }) {
                 {hazer && (
                   <tr>
                     <td className="px-4 py-3 text-white font-medium">Hazer</td>
-                    <td className="px-4 py-3 text-right text-green-400 font-bold text-xs uppercase">Yes</td>
+                    <td className="px-4 py-3 text-right text-green-400 font-bold text-xs">Yes</td>
                   </tr>
                 )}
               </tbody>
               <tfoot className="bg-white/5">
                 <tr>
-                  <td className="px-4 py-3 text-white/60 font-medium text-xs uppercase tracking-wider">Total Items</td>
+                  <td className="px-4 py-3 text-white/60 font-medium text-xs">Total Items</td>
                   <td className="px-4 py-3 text-right text-white font-bold font-mono">{totalItems}</td>
                 </tr>
               </tfoot>
@@ -70,7 +70,7 @@ export default function RiderManifest({ gear, hazer, onDownloadPDF }) {
 
         {}
         <div className="bg-[#1a2632] rounded-xl border border-[#223949] p-5 shadow-lg">
-          <h3 className="text-white text-sm font-bold mb-3 uppercase tracking-wider text-opacity-80">Export Options</h3>
+          <h3 className="text-white text-sm font-bold mb-3 text-opacity-80">Export Options</h3>
           <div className="flex flex-col gap-2">
             <button type="button" onClick={downloadJson}
               className="flex min-h-11 items-center gap-3 w-full p-2 text-left rounded-lg hover:bg-white/5 text-white/80 hover:text-white transition-colors text-sm font-medium">

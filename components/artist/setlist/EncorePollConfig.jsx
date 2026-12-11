@@ -51,7 +51,7 @@ function PollGrid({ polls, loading, hasEvent, onAdd, onPreview }) {
           <p className="text-[#90b2cb] text-sm">Polls you start from the live show console; fans vote on their phones.</p>
         </div>
         <button type="button" onClick={onAdd} disabled={!hasEvent}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-black font-bold text-sm bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 disabled:opacity-40 transition-all">
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-black font-bold text-sm bg-[#ffb000] hover:brightness-110 disabled:opacity-40 transition-all">
           <PlusCircle className="w-5 h-5" />
           Add New Poll
         </button>
@@ -70,7 +70,7 @@ function PollGrid({ polls, loading, hasEvent, onAdd, onPreview }) {
             <div key={poll._id} className="bg-[#101b22] border border-[#223949] hover:border-[#ff6a00]/40 rounded-xl p-5 flex flex-col gap-3 transition-all">
               <div className="flex items-center gap-2">
                 <span className={`inline-block w-2 h-2 rounded-full ${poll.isActive ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]' : 'bg-[#ffb000]'}`} />
-                <span className={`text-xs font-bold uppercase tracking-wider ${poll.isActive ? 'text-emerald-400' : 'text-[#ffb000]'}`}>{poll.isActive ? 'Live now' : 'Ready'}</span>
+                <span className={`text-xs font-bold ${poll.isActive ? 'text-emerald-400' : 'text-[#ffb000]'}`}>{poll.isActive ? 'Live now' : 'Ready'}</span>
                 <span className="ml-auto text-xs text-[#90b2cb]">{votes} vote{votes === 1 ? '' : 's'}</span>
               </div>
               <h4 className="text-white font-bold text-lg leading-snug">{poll.question}</h4>
@@ -169,22 +169,22 @@ function PollEditor({ onSave, onCancel, eventId }) { // Added eventId prop
         <div className="flex flex-col gap-4">
           {}
           <div className="flex flex-col gap-2">
-            <label className="text-white text-sm font-bold uppercase tracking-wider">Poll Question</label>
+            <label className="text-white text-sm font-bold">Poll Question</label>
             <input
-              className="w-full bg-[#101b22] border border-[#223949] text-white text-sm rounded-lg focus:ring-1 focus:ring-[#a855f7] focus:border-[#a855f7] p-2.5"
+              className="w-full bg-[#101b22] border border-[#223949] text-white text-sm rounded-lg focus:ring-1 focus:ring-[#ffb000] focus:border-[#ffb000] p-2.5"
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)} aria-label="Poll Question" />
           </div>
 
-          <h4 className="text-white text-sm font-bold uppercase tracking-wider mt-4">Poll Options</h4>
+          <h4 className="text-white text-sm font-bold mt-4">Poll Options</h4>
           <div className="space-y-3">
             {options.map((opt, index) => (
               <div key={opt.id} className="flex gap-2 items-center animate-in slide-in-from-left-2 duration-200">
                 <span className="text-[#90b2cb] font-mono text-sm w-4">{index + 1}.</span>
                 <div className="relative flex-1">
                   <input
-                    className={`w-full bg-[#101b22] border text-white text-sm rounded-lg focus:ring-1 focus:ring-[#a855f7] focus:border-[#a855f7] p-2.5 placeholder:text-[#90b2cb]/50 ${opt.value === "" ? 'border-dashed border-[#223949] bg-[#223949]/10' : 'border-[#223949]'}`}
+                    className={`w-full bg-[#101b22] border text-white text-sm rounded-lg focus:ring-1 focus:ring-[#ffb000] focus:border-[#ffb000] p-2.5 placeholder:text-[#90b2cb]/50 ${opt.value === "" ? 'border-dashed border-[#223949] bg-[#223949]/10' : 'border-[#223949]'}`}
                     type="text"
                     value={opt.value}
                     onChange={(e) => handleOptionChange(opt.id, e.target.value)}
@@ -221,7 +221,7 @@ function PollEditor({ onSave, onCancel, eventId }) { // Added eventId prop
         <button
           onClick={handleSavePoll}
           disabled={loading}
-          className="px-6 py-2 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black text-sm font-bold rounded-lg shadow-lg flex items-center gap-2 disabled:opacity-50 min-h-11 min-w-11"
+          className="px-6 py-2 bg-[#ffb000] hover:brightness-110 text-black text-sm font-bold rounded-lg shadow-lg flex items-center gap-2 disabled:opacity-50 min-h-11 min-w-11"
          aria-label="Done" title="Done">
           {loading ? 'Saving...' : <><Check className="w-4 h-4" /> Save Poll</>}
         </button>
@@ -238,19 +238,19 @@ function PollPreviewModal({ poll, onClose }) {
   const total = poll.options.reduce((sum, o) => sum + (o.votes || 0), 0);
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Poll preview">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/90" onClick={onClose} />
       <div className="relative flex flex-col items-center gap-4">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffb000] flex items-center gap-2"><Smartphone className="w-4 h-4" /> What fans see</p>
+        <p className="text-xs font-bold text-[#ffb000] flex items-center gap-2"><Smartphone className="w-4 h-4" /> What fans see</p>
         <div className="w-[300px] rounded-[2.2rem] border-[6px] border-[#2a2f3a] bg-[#0b0f14] p-5 shadow-2xl">
           <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-[#2a2f3a]" />
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">● Live poll</span>
+          <span className="text-xs font-bold text-emerald-400">● Live poll</span>
           <h3 className="mt-2 text-white text-lg font-bold leading-snug">{poll.question}</h3>
           <div className="mt-4 flex flex-col gap-2.5">
             {poll.options.map((o) => {
               const pct = total ? Math.round(((o.votes || 0) / total) * 100) : 0;
               return (
                 <div key={o.text} className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 px-3.5 py-3">
-                  <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#ffb000]/35 via-[#ff6a00]/30 to-[#ff3d7a]/25" style={{ width: `${pct}%` }} />
+                  <div className="absolute inset-y-0 left-0 bg-[#ffb000]/35" style={{ width: `${pct}%` }} />
                   <div className="relative flex justify-between text-sm"><span className="text-white font-medium">{o.text}</span><span className="text-[#ffb000] font-bold">{pct}%</span></div>
                 </div>
               );
@@ -259,7 +259,7 @@ function PollPreviewModal({ poll, onClose }) {
           <p className="mt-4 text-center text-xs text-slate-400">{total} vote{total === 1 ? '' : 's'} so far · tap an option to vote</p>
         </div>
         <button type="button" onClick={onClose}
-          className="px-6 py-2.5 rounded-lg font-bold text-black bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110">Close preview</button>
+          className="px-6 py-2.5 rounded-lg font-bold text-black bg-[#ffb000] hover:brightness-110">Close preview</button>
       </div>
     </div>
   );

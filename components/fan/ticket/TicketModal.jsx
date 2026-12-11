@@ -24,11 +24,11 @@ export default function TicketModal({ isOpen, onClose, ticket }) {
   if (!isOpen || !ticket) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-sm bg-white dark:bg-[#1a2632] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col h-[85vh] md:h-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-sm bg-white dark:bg-[#1a2632] rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col h-[85vh] md:h-auto">
         
         {}
-        <div className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] p-6 text-black text-center relative shrink-0">
+        <div className="bg-[#ffb000] p-6 text-black text-center relative shrink-0">
           <h3 className="text-xl font-bold">{ticket.artist}</h3>
           <p className="text-sm opacity-90">{ticket.date} • {ticket.time}</p>
           <p className="text-xs opacity-75 mt-1">{ticket.venue}</p>
@@ -46,15 +46,15 @@ export default function TicketModal({ isOpen, onClose, ticket }) {
           {}
           <div className="flex justify-between w-full mb-8 text-slate-900">
             <div className="text-center">
-              <p className="text-xs uppercase font-bold text-slate-400">Sec</p>
+              <p className="text-xs font-bold text-slate-400">Sec</p>
               <p className="font-black text-xl">TERR</p>
             </div>
             <div className="text-center">
-              <p className="text-xs uppercase font-bold text-slate-400">Row</p>
+              <p className="text-xs font-bold text-slate-400">Row</p>
               <p className="font-black text-xl">4</p>
             </div>
             <div className="text-center">
-              <p className="text-xs uppercase font-bold text-slate-400">Seat</p>
+              <p className="text-xs font-bold text-slate-400">Seat</p>
               <p className="font-black text-xl">22</p>
             </div>
           </div>
@@ -65,10 +65,10 @@ export default function TicketModal({ isOpen, onClose, ticket }) {
             <QrCode className="text-white w-32 h-32 relative z-10" />
             
             {}
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] shadow-[0_0_15px_rgba(255,106,0,0.8)] z-20 animate-scan"></div>
+            <div className="absolute top-0 left-0 w-full h-1 bg-[#ffb000] z-20 animate-scan"></div>
             
             {}
-            <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-purple-500/20 opacity-50"></div>
+            <div className="absolute inset-0 bg-amber-500/20 opacity-50"></div>
           </div>
 
           <p className="text-xs text-slate-400 mt-4 font-mono tracking-widest">
@@ -77,13 +77,13 @@ export default function TicketModal({ isOpen, onClose, ticket }) {
           
           <div className="flex items-center gap-2 mt-2">
              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-             <span className="text-xs font-bold text-slate-400 uppercase">Live Ticket</span>
+             <span className="text-xs font-bold text-slate-400">Live Ticket</span>
           </div>
         </div>
 
         {}
         <div className="bg-slate-50 dark:bg-[#151f28] p-4 border-t border-slate-200 dark:border-slate-800 shrink-0">
-          <button className="w-full mb-3 flex items-center justify-center gap-2 py-3 bg-black text-white rounded-xl font-bold text-sm hover:bg-gray-900 transition-colors">
+          <button className="w-full mb-3 flex items-center justify-center gap-2 py-3 bg-black text-white rounded-xl font-bold text-sm hover:bg-slate-900 transition-colors">
             <Wallet className="w-4 h-4" /> Add to Apple Wallet
           </button>
 

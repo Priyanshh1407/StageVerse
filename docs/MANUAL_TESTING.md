@@ -419,6 +419,26 @@ Production build (`npm run build`, `npm start`). Headphones for the sound checks
 | 10g.9 | Desert side screens | `/lab/desert?look=Peak` | Three beams on each side screen's top (one at the outer corner) firing out at the audience |
 | 10g.10 | Frame rate | Each stage, a peak, FPS on, Full and Light | Note both numbers |
 
+## 10h. A calmer look, the smaller song panel and the opening shot (Dec 11, 2026)
+1. **Opening shot**: open `/` in a fresh tab. The camera starts high behind the grounds with all three stages lit
+   (the mainstage and the desert playing, beams up), sweeps down to the gate, and only then does "Welcome to
+   StageVerse" fade in (about 7 s after the loading screen). Before, the card showed during the flight.
+2. **Arrow keys**: under "Find events" the hint reads "Scroll or press ↑ ↓ to move through the show". Press ↓ and ↑:
+   the sections change. Hover the up and down buttons by the section dots: tooltips "Previous section (↑ key)" and
+   "Next section (↓ key)".
+3. **Song panel**: play any song. The panel at the bottom is two slim rows (title, view chips, time, More, stop; a
+   thin timeline). Leave the mouse still for 4 s: it fades to half. Move the mouse: back to full. "More" opens
+   Effects, Link, Poster, How it works and the CO2/Confetti/Strobe hold buttons above it.
+4. **Style**: open each page (`/about`, `/explore`, an event, the dashboards of every role). Buttons are solid amber
+   (only the logo and the "Start the show" / "Play ... from" buttons keep the gradient); panels are solid, not
+   frosted; no glow around buttons or text; nothing zooms on hover; labels are in sentence case (the lighting desk
+   and mono console labels keep capitals); no purple accents (category tags keep their colours).
+5. **Text**: `/about` has the new copy (no "Rhythm of Life", "heartbeat", "meta-layer"); the homepage promo says
+   "Run your event from one timeline"; the tab title reads "StageVerse: concerts for fans, artists, organizers and
+   crew"; `/analysis` shows "No reviews yet" instead of invented reviews; adding a guest, voting in a poll and the
+   guestlist notifications have no emoji.
+6. **Unchanged on purpose**: the stock photos, the black fades over pictures, live/loading/warning pulses.
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

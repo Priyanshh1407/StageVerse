@@ -138,7 +138,7 @@ export default function RoleSidebar({ role, variant = 'inline', isOpen = false, 
   const railBox = rail ? 'px-4 md:justify-center md:px-0' : 'px-4';
   const name = (text) => <span className={rail ? 'md:sr-only' : ''}>{text}</span>;
   const linkClass = (active) => `flex min-h-11 items-center gap-3 rounded-xl ${railBox} text-sm font-medium transition-all ${active
-    ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black shadow-lg shadow-orange-600/25'
+    ? 'bg-[#ffb000] text-black shadow-lg'
     : 'text-slate-300 hover:bg-white/5 hover:text-white'}`;
 
   const renderItem = (item) => {
@@ -173,7 +173,7 @@ export default function RoleSidebar({ role, variant = 'inline', isOpen = false, 
       <div className={`mb-6 mt-1 flex items-center justify-between px-2 ${rail ? 'md:justify-center md:px-0' : ''}`}>
         <Link href="/" onClick={close} aria-label="StageVerse home" className="flex flex-col gap-1">
           <span className={rail ? 'md:hidden' : ''}><Logo size="sm" theme="auto" /></span>
-          {rail && <span aria-hidden className="hidden h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-sm font-black text-black md:grid">SV</span>}
+          {rail && <span aria-hidden className="hidden h-11 w-11 place-items-center rounded-xl bg-[#ffb000] text-sm font-black text-black md:grid">SV</span>}
           <span className={`text-xs font-semibold text-slate-400 ${rail ? 'md:hidden' : ''}`}>{roleName}{user?.name ? ` · ${user.name.split(' ')[0]}` : ''}</span>
         </Link>
         <button type="button" onClick={close} aria-label="Close the menu" className="grid h-11 w-11 place-items-center rounded-lg text-slate-300 hover:bg-white/10 md:hidden">
@@ -209,7 +209,7 @@ export default function RoleSidebar({ role, variant = 'inline', isOpen = false, 
           </button>
         </div>
       )}
-      <div aria-hidden className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity md:hidden ${drawerOpen ? 'opacity-100' : 'pointer-events-none opacity-0'}`} onClick={close} />
+      <div aria-hidden className={`fixed inset-0 z-40 bg-black/90 transition-opacity md:hidden ${drawerOpen ? 'opacity-100' : 'pointer-events-none opacity-0'}`} onClick={close} />
       {/* (on phones the drawer always shows the names, a rail only on bigger screens) */}
       <aside className={asideClass}>{body}</aside>
       {role === 'fan' && <NotificationsModal isOpen={panel === 'notifications'} onClose={() => setPanel(null)} />}

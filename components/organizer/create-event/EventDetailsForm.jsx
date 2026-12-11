@@ -334,7 +334,7 @@ export default function EventDetailsForm({
             aria-invalid={Boolean(errors.title)}
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
             placeholder="e.g. Neon Skyline Tour: Pune"
-            className={`w-full h-12 bg-[#182234] border rounded-lg px-4 text-white focus:border-[#a855f7] outline-none placeholder-[#5b6b86] ${errors.title ? 'border-red-400' : 'border-[#314368]'}`}
+            className={`w-full h-12 bg-[#182234] border rounded-lg px-4 text-white focus:border-[#ffb000] outline-none placeholder-[#5b6b86] ${errors.title ? 'border-red-400' : 'border-[#314368]'}`}
           />
         {errors.title && <p role="alert" className="text-sm font-medium text-red-300">{errors.title}</p>}
         </div>
@@ -366,7 +366,7 @@ export default function EventDetailsForm({
                 id="event-genre"
                 value={formData.genre}
                 onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
-                className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#a855f7] outline-none appearance-none cursor-pointer"
+                className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#ffb000] outline-none appearance-none cursor-pointer"
               >
                 {GENRES.map((g) => <option key={g} value={g === "Select a Genre" ? "" : g}>{g}</option>)}
               </select>
@@ -380,7 +380,7 @@ export default function EventDetailsForm({
                 id="event-status"
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#a855f7] outline-none appearance-none cursor-pointer"
+                className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#ffb000] outline-none appearance-none cursor-pointer"
               >
                 {STATUS_OPTIONS.map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -409,12 +409,12 @@ export default function EventDetailsForm({
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="event-date" className="text-sm font-medium text-[#90a4cb]">Date <span className="text-red-300">*</span></label>
-          <input id="event-date" type="date" value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })} className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#a855f7] outline-none [color-scheme:dark]" />
+          <input id="event-date" type="date" value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })} className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#ffb000] outline-none [color-scheme:dark]" />
           {errors.date && <p role="alert" className="text-sm font-medium text-red-300">{errors.date}</p>}
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="event-time" className="text-sm font-medium text-[#90a4cb]">Start time <span className="text-red-300">*</span></label>
-          <input id="event-time" type="time" value={formData.time} onChange={(e) => setFormData({ ...formData, time: e.target.value })} className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#a855f7] outline-none [color-scheme:dark]" />
+          <input id="event-time" type="time" value={formData.time} onChange={(e) => setFormData({ ...formData, time: e.target.value })} className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#ffb000] outline-none [color-scheme:dark]" />
           {errors.time && <p role="alert" className="text-sm font-medium text-red-300">{errors.time}</p>}
         </div>
       </div>
@@ -431,7 +431,7 @@ export default function EventDetailsForm({
             setFormData({ ...formData, city: e.target.value });
             if (selectedVenue) checkCityMismatch(selectedVenue.city, e.target.value);
           }}
-          className={`w-full h-12 bg-[#182234] border rounded-lg px-4 text-white focus:border-[#a855f7] outline-none ${cityMismatch ? 'border-yellow-500' : 'border-[#314368]'}`}
+          className={`w-full h-12 bg-[#182234] border rounded-lg px-4 text-white focus:border-[#ffb000] outline-none ${cityMismatch ? 'border-yellow-500' : 'border-[#314368]'}`}
         />
         {cityMismatch && <p className="text-sm text-yellow-300 flex items-center gap-1"><AlertTriangle className="w-4 h-4" aria-hidden /> The venue you picked is in {selectedVenue?.city}.</p>}
         {errors.city && <p role="alert" className="text-sm font-medium text-red-300">{errors.city}</p>}
@@ -452,7 +452,7 @@ export default function EventDetailsForm({
               setShowDropdown(true);
             }}
             onFocus={() => { if (venueSearch) setShowDropdown(true); }}
-            className={`w-full h-12 bg-[#182234] border rounded-lg pl-10 pr-4 text-white focus:border-[#a855f7] outline-none ${selectedVenue ? 'border-green-500/50' : 'border-[#314368]'}`}
+            className={`w-full h-12 bg-[#182234] border rounded-lg pl-10 pr-4 text-white focus:border-[#ffb000] outline-none ${selectedVenue ? 'border-green-500/50' : 'border-[#314368]'}`}
             placeholder="Start typing the venue's name"
           />
           <Search className="absolute left-3 top-3.5 text-[#90a4cb] w-5 h-5" />
@@ -486,13 +486,13 @@ export default function EventDetailsForm({
           <label htmlFor="tickets-at-name" className="text-sm font-medium text-[#90a4cb]">Tickets sold on</label>
           <input id="tickets-at-name" type="text" value={formData.ticketsAt.name} placeholder="e.g. BookMyShow"
             onChange={(e) => setFormData({ ...formData, ticketsAt: { ...formData.ticketsAt, name: e.target.value } })}
-            className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#a855f7] outline-none" />
+            className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#ffb000] outline-none" />
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="tickets-at-url" className="text-sm font-medium text-[#90a4cb]">Link to the tickets (optional)</label>
           <input id="tickets-at-url" type="url" inputMode="url" value={formData.ticketsAt.url} placeholder="https://"
             onChange={(e) => setFormData({ ...formData, ticketsAt: { ...formData.ticketsAt, url: e.target.value } })}
-            className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#a855f7] outline-none" />
+            className="w-full h-12 bg-[#182234] border border-[#314368] rounded-lg px-4 text-white focus:border-[#ffb000] outline-none" />
         </div>
       </div>
 
@@ -507,7 +507,7 @@ export default function EventDetailsForm({
             setFormData({ ...formData, description: e.target.value });
             if (onPreviewUpdate) onPreviewUpdate(e.target.value);
           }}
-          className="w-full h-32 bg-[#182234] border border-[#314368] rounded-lg p-4 text-white focus:border-[#a855f7] outline-none resize-y"
+          className="w-full h-32 bg-[#182234] border border-[#314368] rounded-lg p-4 text-white focus:border-[#ffb000] outline-none resize-y"
         />
         {errors.description && <p role="alert" className="text-sm font-medium text-red-300">{errors.description}</p>}
       </div>
@@ -524,7 +524,7 @@ export default function EventDetailsForm({
         <button
           onClick={handleSubmit}
           disabled={isSubmitting || isGenerating}
-          className={`flex-1 h-12 rounded-lg font-bold text-white hover:shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${editId ? 'bg-gradient-to-r from-emerald-500 to-teal-500 hover:shadow-emerald-500/20' : 'bg-gradient-to-r from-[#ffb000] to-[#ff3d7a] hover:shadow-[#ff6a00]/20'
+          className={`flex-1 h-12 rounded-lg font-bold text-white hover:shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${editId ? 'bg-emerald-500' : 'bg-[#ffb000]'
             }`}
         >
           {isSubmitting ? (editId ? 'Updating...' : 'Publishing...') : (

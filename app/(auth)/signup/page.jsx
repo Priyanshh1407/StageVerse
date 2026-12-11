@@ -78,15 +78,15 @@ function SignupPageForm() {
         <div className="absolute inset-0 bg-black/60" />
       </div>
 
-      <Link href="/" className="absolute left-4 top-4 z-20 flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm font-medium text-white/80 backdrop-blur-md hover:bg-white/10 hover:text-white">
+      <Link href="/" className="absolute left-4 top-4 z-20 flex min-h-11 items-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white">
         <ArrowLeft className="h-5 w-5" aria-hidden /> Home
       </Link>
 
       <main className="relative z-10 flex min-h-[100dvh] items-center justify-center px-4 py-20">
-        <div className="w-full max-w-xl rounded-[2rem] border border-white/10 bg-black/60 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+        <div className="w-full max-w-xl rounded-[2rem] border border-white/10 bg-black/90 p-6 shadow-2xl sm:p-10">
           <div className="mb-6 flex justify-center"><Logo size="lg" /></div>
           <h1 className="mb-1 text-center text-3xl font-bold">Create your account</h1>
-          <p className="mb-6 text-center text-sm text-gray-300">Free, and it takes a minute.</p>
+          <p className="mb-6 text-center text-sm text-slate-300">Free, and it takes a minute.</p>
 
           {failed && <p role="alert" className="mb-4 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">{failed}</p>}
 
@@ -100,10 +100,10 @@ function SignupPageForm() {
                   return (
                     <button key={key} type="button" role="radio" aria-checked={on} onClick={() => setRole(key)}
                       className={`relative flex min-h-12 items-start gap-3 rounded-xl border p-3 text-left transition-colors ${on ? 'border-amber-300 bg-amber-300/10' : 'border-white/15 bg-white/5 hover:border-white/40'}`}>
-                      <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${on ? 'text-amber-300' : 'text-gray-300'}`} aria-hidden />
+                      <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${on ? 'text-amber-300' : 'text-slate-300'}`} aria-hidden />
                       <span>
                         <span className="block font-bold">{ROLE_INFO[key].label}</span>
-                        <span className="block text-sm leading-snug text-gray-300">{ROLE_INFO[key].blurb}</span>
+                        <span className="block text-sm leading-snug text-slate-300">{ROLE_INFO[key].blurb}</span>
                       </span>
                       {on && <Check className="absolute right-3 top-3 h-4 w-4 text-amber-300" aria-hidden />}
                     </button>
@@ -117,12 +117,12 @@ function SignupPageForm() {
             <AuthField label="Password" type="password" icon={Lock} value={form.password} onChange={set('password')} error={errors.password} autoComplete="new-password" hint={`At least ${MIN_PASSWORD} characters.`} />
 
             <button type="submit" disabled={busy}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 text-lg font-bold hover:from-amber-400 hover:to-pink-500 disabled:opacity-60">
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 text-lg font-bold disabled:opacity-60">
               {busy ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Creating your account…</> : 'Create account'}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-gray-300">
+          <p className="mt-6 text-center text-sm text-slate-300">
             Already have an account?{' '}
             <Link href={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} className="font-semibold text-amber-300 hover:underline">Log in</Link>
           </p>

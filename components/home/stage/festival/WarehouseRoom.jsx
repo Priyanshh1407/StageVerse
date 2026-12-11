@@ -27,6 +27,10 @@ const FRAGMENT = /* glsl */ `
     uniform vec3 uShow;         // the show's colours, by how bright it is
     uniform float uFlash;
     uniform float uTime;
+    uniform float uWall;        // the walls: 0 brick, 1 black panels with light-tile strips, 2 black panels, 3 light tiles
+    uniform vec3 uTileA;        // the light tiles' two colours, by how bright the show is
+    uniform vec3 uTileB;
+    uniform float uBeat;
     varying vec2 vMetres;
     varying vec3 vWorld;
 
@@ -34,7 +38,35 @@ const FRAGMENT = /* glsl */ `
 
     void main() {
         vec3 albedo;
-        if (uCeiling > 0.5) {
+        vec3 glow = vec3(0.0);
+        if (uCeiling < 0.5 && uWall > 0.5) {
+            // black panels (2.4 x 1.2 m): matte, each a touch different, the seams between them catching the light
+            vec2 pb = vMetres / vec2(2.4, 1.2);
+            vec2 pc = floor(pb);
+            vec2 pf = fract(pb);
+            vec2 pw = max(fwidth(pb) * 1.5, vec2(0.012, 0.025));
+            vec2 pe = smoothstep(vec2(0.0), pw, pf) * smoothstep(vec2(0.0), pw, 1.0 - pf);
+            float seam = 1.0 - pe.x * pe.y;
+            albedo = mix(vec3(0.022, 0.023, 0.026) * (0.85 + 0.3 * hash(pc)), vec3(0.11, 0.11, 0.12), seam);
+            // light tiles (0.6 m squares with dark gaps): in a strip every fourth panel (1), or the whole wall (3)
+            vec2 tb = vMetres / 0.6;
+            vec2 tc = floor(tb);
+            vec2 tf = fract(tb);
+            float inTile = step(0.08, tf.x) * step(tf.x, 0.92) * step(0.08, tf.y) * step(tf.y, 0.92);
+            float strip = uWall < 1.5 ? step(mod(pc.x, 4.0), 0.5) * step(0.5, pf.x) * step(pf.x, 0.75) : 0.0;
+            float allTiles = uWall > 2.5 ? 1.0 : 0.0;
+            float on = max(strip, allTiles) * inTile;
+            if (on > 0.0) {
+                albedo = vec3(0.03);
+                float beat = fract(uBeat);
+                float pulse = 0.35 + 0.65 * exp(-beat * 4.0);
+                // (the strips: a slow wave of light up each strip; the tiled wall: tiles lighting in a pattern on the beat)
+                float wave = 0.5 + 0.5 * sin(tc.y * 0.9 - uTime * 2.2 + tc.x * 0.3);
+                float pick = step(0.72, hash(tc + floor(uBeat)));
+                float k = allTiles > 0.5 ? mix(0.08, 1.0, pick) * pulse : (0.3 + 0.7 * wave) * pulse;
+                glow = mix(uTileA, uTileB, step(0.5, hash(tc * 1.7))) * k * 1.6;
+            }
+        } else if (uCeiling > 0.5) {
             // corrugated steel: ribs across the hall, a little lighter on their crests
             float rib = 0.5 + 0.5 * sin(vMetres.y * 9.0);
             albedo = vec3(0.07, 0.075, 0.085) * (0.6 + 0.6 * rib);
@@ -57,11 +89,11 @@ const FRAGMENT = /* glsl */ `
         float near = 1.0 - smoothstep(-12.0, 50.0, vWorld.z) * 0.6;
         float patches = 0.35 + 0.9 * smoothstep(0.55, 0.95, 0.5 + 0.5 * sin(vWorld.z * 0.25 + uTime * 0.6) * sin(vWorld.y * 0.35 + vWorld.x * 0.2 - uTime * 0.4));
         vec3 light = vec3(0.22) + uShow * 2.6 * low * near * patches + vec3(1.0, 0.97, 0.9) * uFlash * 0.8;
-        gl_FragColor = vec4(albedo * light, 1.0);
+        gl_FragColor = vec4(albedo * light + glow, 1.0);
     }
 `;
 
-function surfaceMaterial(size, ceiling) {
+function surfaceMaterial(size, ceiling, wall = 0) {
     return new THREE.ShaderMaterial({
         vertexShader: VERTEX,
         fragmentShader: FRAGMENT,
@@ -71,6 +103,10 @@ function surfaceMaterial(size, ceiling) {
             uShow: { value: new THREE.Color(0, 0, 0) },
             uFlash: { value: 0 },
             uTime: { value: 0 },
+            uWall: { value: wall },
+            uTileA: { value: new THREE.Color(0, 0, 0) },
+            uTileB: { value: new THREE.Color(0, 0, 0) },
+            uBeat: { value: 0 },
         },
     });
 }
@@ -97,6 +133,18 @@ function exitTexture() {
     return t;
 }
 
+// the walls (stage.room.walls): 'brick', 'panels-strips' (black panels with light-tile strips), 'panels', 'tiles';
+// on the test page ?walls=a|b|c tries the three options
+const WALLS = { brick: 0, 'panels-strips': 1, panels: 2, tiles: 3 };
+const TRY = { a: 1, b: 2, c: 3 };
+function wallStyle(room) {
+    if (typeof window !== 'undefined') {
+        const asked = new URLSearchParams(window.location.search).get('walls');
+        if (asked && TRY[asked] !== undefined) return TRY[asked];
+    }
+    return WALLS[room.walls ?? 'brick'] ?? 0;
+}
+
 export default function WarehouseRoom({ room, look, blinders = 8 }) {
     const { width, back, front, height } = room;
     const length = front - back;
@@ -109,7 +157,7 @@ export default function WarehouseRoom({ room, look, blinders = 8 }) {
         { key: 'back', size: [width, height], position: [0, height / 2, back + inset], rotation: [0, 0, 0] },
         // the ceiling, facing down, just under the roof beams
         { key: 'ceiling', size: [width, length], position: [0, height + 0.3, (front + back) / 2], rotation: [Math.PI / 2, 0, 0], ceiling: true },
-    ].map((s) => ({ ...s, material: surfaceMaterial(s.size, s.ceiling) })), [width, back, front, height, length]);
+    ].map((s) => ({ ...s, material: surfaceMaterial(s.size, s.ceiling, wallStyle(room)) })), [width, back, front, height, length, room]);
     const exit = useMemo(() => {
         const map = exitTexture();
         // (brighter than white, so the glow picks it up as a lit sign)
@@ -130,11 +178,18 @@ export default function WarehouseRoom({ room, look, blinders = 8 }) {
         st.level += (level - st.level) * Math.min(1, delta * 4);
         st.a.set(target.colorA ?? '#000000').lerp(st.b.set(target.colorB ?? '#000000'), 0.5).multiplyScalar(st.level * 0.5);
         const flash = Math.min(1.5, roomFlash(target, clock.elapsedTime, blinders).total);
+        // (the light tiles: the show's two colours at its level, never quite off)
+        const tiles = 0.12 + 0.88 * Math.min(1, st.level);
+        st.ta = (st.ta ?? new THREE.Color()).set(target.colorA ?? '#000000').multiplyScalar(tiles);
+        st.tb = (st.tb ?? new THREE.Color()).set(target.colorB ?? '#000000').multiplyScalar(tiles);
         for (const mesh of walls.current?.children ?? []) {
             const u = mesh.material.uniforms;
             u.uShow.value.copy(st.a);
             u.uFlash.value = flash;
             u.uTime.value = clock.elapsedTime;
+            u.uTileA.value.copy(st.ta);
+            u.uTileB.value.copy(st.tb);
+            u.uBeat.value = target.beatPos ?? clock.elapsedTime * 2;
         }
     });
 

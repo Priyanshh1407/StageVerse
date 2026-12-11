@@ -66,14 +66,14 @@ export default function LiveStageCard({ eventId, eventTitle }) {
     return (
         <>
             <button type="button" onClick={() => setOpen(true)}
-                className="relative z-10 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-4 py-2.5 text-sm font-bold text-black shadow-lg shadow-[#ff6a00]/30 hover:brightness-110">
+                className="relative z-10 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#ffb000] px-4 py-2.5 text-sm font-bold text-black shadow-lg hover:brightness-110">
                 <Radio className="h-4 w-4" aria-hidden /> Watch the stage live
             </button>
             <StageView open={open} onClose={close} title={eventTitle ? `${eventTitle}: the stage, live` : 'The stage, live'} subtitle="The lights follow the show's console and the encore vote" lookAt={lookAt}>
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <p className="font-mono text-xs tracking-[0.25em] text-amber-300">{(STATUS_TEXT[state.status] ?? state.status).toUpperCase()}{state.warning ? ' · WARNING FROM THE CREW' : ''}</p>
-                        <p className="mt-1 text-sm text-gray-200">
+                        <p className="mt-1 text-sm text-slate-200">
                             {state.poll?.question
                                 ? lead ? <>{lead.decided ? 'The crowd chose' : 'In front'}: <b>{lead.text}</b> ({lead.votes} vote{lead.votes === 1 ? '' : 's'}), so the rig is {color.label.toLowerCase()}.</> : <>Vote open: <b>{state.poll.question}</b> The first vote colours the rig.</>
                                 : 'No vote is open. When the encore vote starts, the option in front colours the rig.'}

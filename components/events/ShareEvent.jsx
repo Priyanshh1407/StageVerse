@@ -21,7 +21,7 @@ export default function ShareEvent({ title }) {
     };
     return (
         <div className="flex items-center justify-between gap-2 border-t border-white/10 mt-4 px-2 pt-2">
-            <span className="text-slate-400 text-sm font-bold uppercase">Share this event</span>
+            <span className="text-slate-400 text-sm font-bold">Share this event</span>
             <div className="flex gap-1">
                 <button type="button" onClick={share} aria-label="Share this event" title="Share"
                     className="grid h-11 w-11 place-items-center rounded-full text-slate-300 hover:bg-white/10 hover:text-[#ffb000]">

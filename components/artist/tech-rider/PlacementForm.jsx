@@ -28,27 +28,27 @@ export default function PlacementForm({ hazer, setHazer, plotData, setPlotData }
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
             <div className="space-y-2">
-              <label className="text-xs font-bold text-white/60 uppercase tracking-wide flex items-center gap-2">
+              <label className="text-xs font-bold text-white/60 tracking-wide flex items-center gap-2">
                 Stage Location
                 <HelpCircle className="w-3 h-3 text-[#ff6a00]" />
               </label>
               <input
                 value={plotData.stageLocation || ''}
                 onChange={(e) => handleChange('stageLocation', e.target.value)}
-                className="w-full bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#a855f7] focus:border-[#a855f7] outline-none placeholder-white/20 transition-all"
+                className="w-full bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#ffb000] focus:border-[#ffb000] outline-none placeholder-white/20 transition-all"
                 placeholder="e.g. Upstage Center Truss"
                 type="text" aria-label="Upstage Center Truss" />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-white/60 uppercase tracking-wide flex items-center gap-2">
+              <label className="text-xs font-bold text-white/60 tracking-wide flex items-center gap-2">
                 Mounting Preference
               </label>
               <div className="relative">
                 <select
                   value={plotData.mountingPreference || 'Standard / Default'}
                   onChange={(e) => handleChange('mountingPreference', e.target.value)}
-                  className="w-full appearance-none bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#a855f7] focus:border-[#a855f7] outline-none transition-all cursor-pointer"
+                  className="w-full appearance-none bg-[#101b23] border border-[#223949] rounded-lg px-4 py-3 text-white text-sm focus:ring-1 focus:ring-[#ffb000] focus:border-[#ffb000] outline-none transition-all cursor-pointer"
                  aria-label="Mounting Preference">
                   <option>Standard / Default</option>
                   <option>Floor Stand</option>
@@ -62,11 +62,11 @@ export default function PlacementForm({ hazer, setHazer, plotData, setPlotData }
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold text-white/60 uppercase tracking-wide">Specific Placement Notes</label>
+            <label className="text-xs font-bold text-white/60 tracking-wide">Specific Placement Notes</label>
             <textarea
               value={plotData.placementNotes || ''}
               onChange={(e) => handleChange('placementNotes', e.target.value)}
-              className="w-full bg-[#101b23] border border-[#223949] rounded-lg p-4 text-white text-sm focus:ring-1 focus:ring-[#a855f7] focus:border-[#a855f7] outline-none h-32 resize-none placeholder-white/30 leading-relaxed transition-all"
+              className="w-full bg-[#101b23] border border-[#223949] rounded-lg p-4 text-white text-sm focus:ring-1 focus:ring-[#ffb000] focus:border-[#ffb000] outline-none h-32 resize-none placeholder-white/30 leading-relaxed transition-all"
               placeholder="Enter detailed instructions here..."
              aria-label="Enter detailed instructions here"></textarea>
           </div>
@@ -76,7 +76,7 @@ export default function PlacementForm({ hazer, setHazer, plotData, setPlotData }
         <div className="flex flex-col gap-4">
 
           {}
-          <label className="relative flex items-center justify-between bg-[#1a2632] p-5 rounded-xl border border-[#223949] cursor-pointer group hover:border-[#a855f7]/50 transition-colors shadow-sm h-min select-none">
+          <label className="relative flex items-center justify-between bg-[#1a2632] p-5 rounded-xl border border-[#223949] cursor-pointer group hover:border-[#ffb000]/50 transition-colors shadow-sm h-min select-none">
             <div className="flex items-center gap-3">
               <div className="bg-[#ff6a00]/10 p-2 rounded-lg text-[#ff6a00]">
                 <CloudFog className="w-5 h-5" />
@@ -87,7 +87,7 @@ export default function PlacementForm({ hazer, setHazer, plotData, setPlotData }
               </div>
             </div>
             <div
-              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${hazer ? 'bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]' : 'bg-[#223949]'}`}
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${hazer ? 'bg-[#ffb000]' : 'bg-[#223949]'}`}
               onClick={(e) => { e.preventDefault(); setHazer(!hazer); }}
             >
               <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${hazer ? 'translate-x-5' : 'translate-x-0'}`}></span>

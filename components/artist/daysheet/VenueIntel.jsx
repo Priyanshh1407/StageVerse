@@ -13,7 +13,7 @@ function Input({ val, field, label, onChange }) {
       <input
         value={val || ''}
         onChange={e => onChange(field, e.target.value)}
-        className="w-full bg-[#101b23] border border-slate-700 rounded px-2 py-1 text-sm text-white focus:border-[#a855f7] outline-none"
+        className="w-full bg-[#101b23] border border-slate-700 rounded px-2 py-1 text-sm text-white focus:border-[#ffb000] outline-none"
       />
     </div>
   );
@@ -61,13 +61,13 @@ export default function VenueIntel({ intel, onUpdate }) {
       </div>
 
       {}
-      <div className="flex flex-col gap-4 rounded-xl border border-[#315168] bg-white dark:bg-[#1c2a35] p-5 shadow-sm hover:border-[#a855f7]/50 transition-colors">
+      <div className="flex flex-col gap-4 rounded-xl border border-[#315168] bg-white dark:bg-[#1c2a35] p-5 shadow-sm hover:border-[#ffb000]/50 transition-colors">
         <div className="flex items-start gap-3">
           <div className="p-2 bg-slate-100 dark:bg-[#101b23] rounded-lg text-[#ff6a00]">
             <Wifi className="w-5 h-5" />
           </div>
           <div className="flex-1">
-            <p className="text-xs uppercase text-[#90b2cb] font-bold tracking-wider">Venue Wifi</p>
+            <p className="text-xs text-[#90b2cb] font-bold">Venue Wifi</p>
             {isEditing ? (
               <Input val={data.wifiName} field="wifiName" label="Network Name" onChange={setField} />
             ) : (
@@ -90,13 +90,13 @@ export default function VenueIntel({ intel, onUpdate }) {
       </div>
 
       {}
-      <div className="flex flex-col gap-4 rounded-xl border border-[#315168] bg-white dark:bg-[#1c2a35] p-5 shadow-sm hover:border-[#a855f7]/50 transition-colors">
+      <div className="flex flex-col gap-4 rounded-xl border border-[#315168] bg-white dark:bg-[#1c2a35] p-5 shadow-sm hover:border-[#ffb000]/50 transition-colors">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-slate-100 dark:bg-[#101b23] rounded-lg text-green-500">
             <Lock className="w-5 h-5" />
           </div>
           <div className="flex-1">
-            <p className="text-xs uppercase text-[#90b2cb] font-bold tracking-wider">Green Room</p>
+            <p className="text-xs text-[#90b2cb] font-bold">Green Room</p>
             <div className="flex justify-between items-baseline mt-1">
               {isEditing ? (
                 <Input val={data.greenRoomCode} field="greenRoomCode" label="Door Code" onChange={setField} />
@@ -127,7 +127,7 @@ export default function VenueIntel({ intel, onUpdate }) {
         <div className="p-5">
           <div className="flex justify-between items-start mb-2">
             <div className="flex-1">
-              <p className="text-xs uppercase text-[#90b2cb] font-bold tracking-wider mb-1">Best Coffee Nearby</p>
+              <p className="text-xs text-[#90b2cb] font-bold mb-1">Best Coffee Nearby</p>
               {isEditing ? (
                 <Input val={data.coffeeName} field="coffeeName" label="Place Name" onChange={setField} />
               ) : (
@@ -147,7 +147,7 @@ export default function VenueIntel({ intel, onUpdate }) {
 
           <button
             onClick={handleGetDirections}
-            className="w-full h-10 rounded-lg bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+            className="w-full h-10 rounded-lg bg-[#ffb000] hover:brightness-110 text-black text-sm font-bold flex items-center justify-center gap-2 transition-colors"
           >
             <Navigation className="w-4 h-4" />
             Get Directions

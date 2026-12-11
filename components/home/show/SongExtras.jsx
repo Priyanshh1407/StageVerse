@@ -120,15 +120,15 @@ export function HowItWorks({ show, control, onClose }) {
     const next = (show.hits ?? []).find((h) => h.t > t && ['drop', 'co2', 'confetti', 'streamers', 'firework'].includes(h.kind));
 
     return (
-        <aside className="absolute left-4 top-20 z-30 w-[19rem] rounded-2xl border border-white/10 bg-black/75 p-4 text-white backdrop-blur-md" aria-label="How the light show works">
+        <aside className="absolute left-4 top-20 z-30 w-[19rem] rounded-lg border border-white/10 bg-black/90 p-4 text-white" aria-label="How the light show works">
             <div className="mb-2 flex items-center justify-between">
                 <h2 className="flex items-center gap-1.5 font-mono text-xs tracking-[0.25em] text-amber-300"><Info className="h-3.5 w-3.5" /> HOW IT WORKS</h2>
                 <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 hover:bg-white/10"><X className="h-4 w-4" /></button>
             </div>
-            <p className="text-xs leading-snug text-gray-300">Before the song played, StageVerse found its tempo, every beat and its sections. The show is programmed from those; nothing is random.</p>
+            <p className="text-xs leading-snug text-slate-300">Before the song played, StageVerse found its tempo, every beat and its sections. The show is programmed from those; nothing is random.</p>
 
             <div className="mt-3 flex items-center justify-between text-xs">
-                <span className="font-mono text-gray-400">{show.bpm} BPM · bar {Math.floor(beat / meter) + 1}</span>
+                <span className="font-mono text-slate-400">{show.bpm} BPM · bar {Math.floor(beat / meter) + 1}</span>
                 <span className="flex gap-1.5" aria-hidden>
                     {Array.from({ length: meter }, (_, i) => (
                         <span key={i} className={`h-2.5 w-2.5 rounded-full ${beat % meter === i ? (i === 0 ? 'bg-amber-300' : 'bg-white') : 'bg-white/20'}`} />
@@ -136,26 +136,26 @@ export function HowItWorks({ show, control, onClose }) {
                 </span>
             </div>
             <div className="mt-2">
-                <div className="flex justify-between text-xs text-gray-400"><span>Loudness</span><span>{Math.round(energy * 100)}%</span></div>
-                <div className="mt-0.5 h-1.5 overflow-hidden rounded bg-white/10"><div className="h-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a]" style={{ width: `${Math.round(energy * 100)}%` }} /></div>
+                <div className="flex justify-between text-xs text-slate-400"><span>Loudness</span><span>{Math.round(energy * 100)}%</span></div>
+                <div className="mt-0.5 h-1.5 overflow-hidden rounded bg-white/10"><div className="h-full bg-[#ffb000]" style={{ width: `${Math.round(energy * 100)}%` }} /></div>
             </div>
 
             {section && (
                 <div className="mt-3">
-                    <div className="text-xs font-bold uppercase tracking-wider">{section.label ?? section.kind} <span className="font-mono font-normal text-gray-400">{fmt(section.start)}–{fmt(section.end)}</span></div>
-                    <p className="text-xs leading-snug text-gray-300">{SECTION_WHY[section.kind] ?? ''}</p>
+                    <div className="text-xs font-bold">{section.label ?? section.kind} <span className="font-mono font-normal text-slate-400">{fmt(section.start)}–{fmt(section.end)}</span></div>
+                    <p className="text-xs leading-snug text-slate-300">{SECTION_WHY[section.kind] ?? ''}</p>
                 </div>
             )}
-            {cue?.name && <p className="mt-2 text-xs text-gray-300"><span className="text-gray-400">Cue now:</span> <b className="text-white">{cue.name}</b> (since {fmt(cue.t)})</p>}
+            {cue?.name && <p className="mt-2 text-xs text-slate-300"><span className="text-slate-400">Cue now:</span> <b className="text-white">{cue.name}</b> (since {fmt(cue.t)})</p>}
 
             <div className="mt-3 min-h-[4.5rem] border-t border-white/10 pt-2">
-                <div className="text-xs uppercase tracking-wider text-gray-400">Just fired</div>
-                {recent.length === 0 && <p className="text-xs text-gray-400">Nothing in the last few seconds.</p>}
+                <div className="text-xs text-slate-400">Just fired</div>
+                {recent.length === 0 && <p className="text-xs text-slate-400">Nothing in the last few seconds.</p>}
                 <ul className="space-y-0.5">
-                    {recent.map((h, i) => <li key={`${h.t}-${h.kind}-${i}`} className="text-xs text-gray-200"><span className="font-mono text-gray-400">{fmt(h.t)}</span> {HIT_WHY[h.kind] ?? h.kind}</li>)}
+                    {recent.map((h, i) => <li key={`${h.t}-${h.kind}-${i}`} className="text-xs text-slate-200"><span className="font-mono text-slate-400">{fmt(h.t)}</span> {HIT_WHY[h.kind] ?? h.kind}</li>)}
                 </ul>
             </div>
-            {next && <p className="mt-2 text-xs text-gray-400">Next effect in <b className="text-white">{Math.max(0, next.t - t).toFixed(1)} s</b>: {(HIT_WHY[next.kind] ?? next.kind).split(':')[0].toLowerCase()}</p>}
+            {next && <p className="mt-2 text-xs text-slate-400">Next effect in <b className="text-white">{Math.max(0, next.t - t).toFixed(1)} s</b>: {(HIT_WHY[next.kind] ?? next.kind).split(':')[0].toLowerCase()}</p>}
         </aside>
     );
 }

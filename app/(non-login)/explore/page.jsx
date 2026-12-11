@@ -139,7 +139,7 @@ export default function EventsPage() {
               <div role="group" aria-label="Genres" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 lg:hidden">
                 {genreOptions.map((g) => (
                   <button key={g} type="button" onClick={() => toggleGenre(g)} aria-pressed={filters.genres.includes(g)}
-                    className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold ${filters.genres.includes(g) ? 'border-[#ffb000] bg-[#ff6a00]/15 text-[#ffb000]' : 'border-white/15 text-slate-200'}`}>
+                    className={`min-h-11 shrink-0 rounded-md border px-4 text-sm font-semibold ${filters.genres.includes(g) ? 'border-[#ffb000] bg-[#ff6a00]/15 text-[#ffb000]' : 'border-white/15 text-slate-200'}`}>
                     {g}
                   </button>
                 ))}

@@ -31,10 +31,17 @@ function dim(own, look, control, key) {
     }
     const role = personaAt(key);
     const base = role && c?.sheet ? sampleCueSheet(c.sheet, role.at + role.hold / 2).look : look.current;
-    own.current = { ...base, ...LOW, master: (base.master ?? 1) * Math.max(STANDBY, level) };
+    // the opening shot from the sky: every stage on the grounds playing its show for real, so the festival shows
+    // (ShowStage's introFrame: control.introLit, fading to 0 as the camera comes down to the gate)
+    const intro = c?.introLit ?? 0;
+    const groups = intro > 0.01 ? mixGroups(LOW, INTRO_LOOK, intro) : LOW;
+    own.current = { ...base, ...groups, master: (base.master ?? 1) * Math.max(STANDBY, level) };
 }
 // every group on, low (the persona looks' own levels), the floor beams allowed to be dim (dimRig), no lasers or strobes
 const LOW = { beams: 0.2, sides: 0.2, floor: 0.2, wash: 0.32, pixel: 0.28, laser: 0, strobe: 0, blinder: 0, strobeRandom: 0, dimRig: 1, house: 0 };
+// the opening shot: the beams up and sweeping the sky, the screens and washes on
+const INTRO_LOOK = { beams: 1, sides: 1, floor: 0.7, wash: 0.7, pixel: 0.9, laser: 0, strobe: 0, blinder: 0, strobeRandom: 0, dimRig: 0, house: 0 };
+const mixGroups = (a, b, k) => Object.fromEntries(Object.keys(a).map((key) => [key, a[key] + (b[key] - a[key]) * k]));
 
 /** Whether the playground is at this stage (it then shows the wordmark): a state change only when it changes. */
 function watchPlay(now, set, control, key) {

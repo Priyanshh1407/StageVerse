@@ -178,10 +178,10 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                <div className="flex flex-col gap-3">
                   <div className="flex flex-col gap-1.5">
                      <div className="flex items-center justify-between mb-0.5">
-                        <label className="text-xs uppercase font-bold text-gray-400 tracking-wider">Fixture Profile</label>
+                        <label className="text-xs font-bold text-slate-400">Fixture Profile</label>
                         <button
                            onClick={() => setShowModal(true)}
-                           className="text-xs text-orange-400 hover:text-orange-300 flex items-center gap-1 font-bold uppercase tracking-wider"
+                           className="text-xs text-orange-400 hover:text-orange-300 flex items-center gap-1 font-bold"
                         >
                            <PlusCircle className="w-3 h-3" /> New
                         </button>
@@ -191,7 +191,7 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                            value={selectedProfileId}
                            onChange={(e) => setSelectedProfileId(e.target.value)}
                            disabled={isLoadingProfiles}
-                           className="w-full bg-[#18181B] border border-[#2c3e50] text-white text-sm rounded-lg focus:ring-1 focus:ring-purple-500 block p-2.5 appearance-none cursor-pointer hover:border-[#3F3F46] transition-colors disabled:opacity-50"
+                           className="w-full bg-[#18181B] border border-[#2c3e50] text-white text-sm rounded-lg focus:ring-1 focus:ring-amber-500 block p-2.5 appearance-none cursor-pointer hover:border-[#3F3F46] transition-colors disabled:opacity-50"
                         >
                            {isLoadingProfiles ? <option>Loading...</option> : (
                               profiles.length > 0 ? (
@@ -205,16 +205,16 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                               )
                            )}
                         </select>
-                        <ChevronDown className="absolute right-2 top-3 w-4 h-4 text-gray-400 pointer-events-none" />
+                        <ChevronDown className="absolute right-2 top-3 w-4 h-4 text-slate-400 pointer-events-none" />
                      </div>
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                     <label className="text-xs uppercase font-bold text-gray-400 tracking-wider">Quantity</label>
+                     <label className="text-xs font-bold text-slate-400">Quantity</label>
                      <input
                         value={quantity}
                         onChange={(e) => setQuantity(e.target.value)}
-                        className="bg-[#18181B] border border-[#27272A] text-white text-sm rounded-lg focus:ring-1 focus:ring-purple-500 block w-full p-2.5 outline-none hover:border-[#3F3F46] transition-colors"
+                        className="bg-[#18181B] border border-[#27272A] text-white text-sm rounded-lg focus:ring-1 focus:ring-amber-500 block w-full p-2.5 outline-none hover:border-[#3F3F46] transition-colors"
                         type="number"
                         min="1"
                         max="512" aria-label="Quantity" />
@@ -222,12 +222,12 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                </div>
 
                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs uppercase font-bold text-gray-400 tracking-wider">What it&apos;s for</label>
+                  <label className="text-xs font-bold text-slate-400">What it&apos;s for</label>
                   <div className="relative">
                      <select
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
-                        className="w-full bg-[#18181B] border border-[#27272A] text-white text-sm rounded-lg focus:ring-1 focus:ring-purple-500 block p-2.5 appearance-none cursor-pointer hover:border-[#3F3F46] transition-colors"
+                        className="w-full bg-[#18181B] border border-[#27272A] text-white text-sm rounded-lg focus:ring-1 focus:ring-amber-500 block p-2.5 appearance-none cursor-pointer hover:border-[#3F3F46] transition-colors"
                       aria-label="What it's for">
                         <option value="Intro Sequence">Intro Sequence</option>
                         <option value="Drum Solo">Drum Solo</option>
@@ -235,17 +235,17 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                         <option value="Audience Blinders">Audience Blinders</option>
                         <option value="Specials">Specials</option>
                      </select>
-                     <ChevronDown className="absolute right-2 top-3 w-4 h-4 text-gray-400 pointer-events-none" />
+                     <ChevronDown className="absolute right-2 top-3 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>
                </div>
 
                <div className="flex flex-col gap-1.5 flex-1 min-h-[160px]">
                   <div className="flex justify-between items-center">
-                     <label className="text-xs uppercase font-bold text-gray-400 tracking-wider">Patching notes</label>
+                     <label className="text-xs font-bold text-slate-400">Patching notes</label>
                      <button
                         onClick={handleAiPatch}
                         disabled={isGenerating}
-                        className="text-xs text-orange-500 hover:text-white hover:bg-gradient-to-r hover:from-[#ffb000] hover:via-[#ff6a00] hover:to-[#ff3d7a] transition-colors flex items-center gap-1 bg-orange-500/10 px-2 py-0.5 rounded border border-purple-500/20 disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
+                        className="text-xs text-orange-500 hover:text-white transition-colors flex items-center gap-1 bg-orange-500/10 px-2 py-0.5 rounded border border-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed min-h-11 min-w-11"
                       aria-label="Ask the AI" title="Ask the AI">
                         {isGenerating ? <Loader2 className="w-3 h-3 animate-spin" /> : <Wand2 className="w-3 h-3" />}
                         {isGenerating ? 'Thinking...' : 'AI Assist'}
@@ -254,14 +254,14 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                   <textarea
                      value={logic}
                      onChange={(e) => setLogic(e.target.value)}
-                     className="flex-1 bg-[#18181B] border border-[#27272A] text-gray-300 text-sm rounded-lg focus:ring-1 focus:ring-purple-500 block w-full p-3 resize-none placeholder:text-gray-600 font-mono leading-relaxed outline-none hover:border-[#3F3F46] transition-colors"
+                     className="flex-1 bg-[#18181B] border border-[#27272A] text-slate-300 text-sm rounded-lg focus:ring-1 focus:ring-amber-500 block w-full p-3 resize-none placeholder:text-slate-600 font-mono leading-relaxed outline-none hover:border-[#3F3F46] transition-colors"
                      placeholder="Patch these sequentially starting from Universe 2..."
                    aria-label="Patch these sequentially starting from Universe 2"></textarea>
                </div>
 
                <button
                   onClick={handleSubmit}
-                  className="bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 shadow-[0_0_15px_rgba(255,106,0,0.3)] w-full text-black font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]"
+                  className="bg-[#ffb000] hover:brightness-110 w-full text-black font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]"
                >
                   <PlusCircle className="w-5 h-5" />
                   Add To Patch
@@ -269,7 +269,7 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
             </div>
 
             <div className="mt-auto pt-6 border-t border-[#27272A]">
-               <div className="flex items-center gap-3 text-xs text-gray-400">
+               <div className="flex items-center gap-3 text-xs text-slate-400">
                   <Info className="w-4 h-4" />
                   <span>Standard Library v24.1</span>
                </div>
@@ -278,26 +278,26 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
 
          {}
          {showModal && (
-            <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
                <div className="bg-[#16202a] border border-[#2c3e50] rounded-xl shadow-2xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                   <div className="flex items-center justify-between p-4 border-b border-[#2c3e50] bg-[#111]">
                      <h3 className="text-white font-bold">Create New Fixture</h3>
-                     <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Close" title="Close"><X className="w-5 h-5" /></button>
+                     <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white min-h-11 min-w-11 inline-grid place-items-center" aria-label="Close" title="Close"><X className="w-5 h-5" /></button>
                   </div>
                   <form onSubmit={handleCreateProfile} className="p-6 space-y-4">
                      <div>
-                        <label className="block text-xs font-bold text-gray-400 mb-1">Manufacturer</label>
+                        <label className="block text-xs font-bold text-slate-400 mb-1">Manufacturer</label>
                         <input
-                           className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                           className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                            placeholder="e.g. Clay Paky"
                            value={newManufacturer}
                            onChange={e => setNewManufacturer(e.target.value)}
                            required aria-label="Clay Paky" />
                      </div>
                      <div>
-                        <label className="block text-xs font-bold text-gray-400 mb-1">Model Name</label>
+                        <label className="block text-xs font-bold text-slate-400 mb-1">Model Name</label>
                         <input
-                           className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                           className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                            placeholder="e.g. Sharpy"
                            value={newModel}
                            onChange={e => setNewModel(e.target.value)}
@@ -305,18 +305,18 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                      </div>
                      <div className="grid grid-cols-2 gap-4">
                         <div>
-                           <label className="block text-xs font-bold text-gray-400 mb-1">Mode Name</label>
+                           <label className="block text-xs font-bold text-slate-400 mb-1">Mode Name</label>
                            <input
-                              className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                              className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                               value={newModeName}
                               onChange={e => setNewModeName(e.target.value)}
                               required aria-label="Mode Name" />
                         </div>
                         <div>
-                           <label className="block text-xs font-bold text-gray-400 mb-1">Channels</label>
+                           <label className="block text-xs font-bold text-slate-400 mb-1">Channels</label>
                            <input
                               type="number"
-                              className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-purple-500 outline-none"
+                              className="w-full bg-[#0b1219] border border-[#2c3e50] rounded p-2 text-white text-sm focus:border-amber-500 outline-none"
                               value={newChannels}
                               onChange={e => setNewChannels(e.target.value)}
                               min={1}
@@ -327,7 +327,7 @@ export default function StudioSidebar({ onAddFixtures, onReplaceFixtures, fixtur
                      <button
                         type="submit"
                         disabled={isCreating}
-                        className="w-full bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
+                        className="w-full bg-[#ffb000] hover:brightness-110 text-black font-bold py-3 rounded-lg mt-2 flex items-center justify-center gap-2"
                      >
                         {isCreating ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlusCircle className="w-4 h-4" />}
                         Create Profile
