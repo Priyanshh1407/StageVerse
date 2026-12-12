@@ -5,6 +5,8 @@
 // without CORS headers would come out of the audio graph silent. Out of the Walk view it sounds as it always did.
 
 let context = null;
+// (the bass peak's gain per dB of the walk's bass)
+const BASS_PEAK = 1.2;
 const attached = new WeakMap();
 
 const local = (audio) => {
@@ -28,25 +30,53 @@ export function spatialFor(audio) {
         const filter = context.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.value = 20000;
-        // (the bass: a low shelf, up right in front of the subwoofers, flat in the middle, down a little at the back)
+        // (the inaudible rumble under 25 Hz out: boosted, it only muddies and makes small speakers distort)
+        const rumble = context.createBiquadFilter();
+        rumble.type = 'highpass';
+        rumble.frequency.value = 25;
+        rumble.Q.value = 0.7;
+        // (the bass: a punch around 60 Hz, the kick's thump, up right in front of the subwoofers, flat in the middle,
+        // down a little at the back; a peak, not a shelf, so the low mids above it don't swell. Its peak is 1.2x the
+        // walk's bass, so with the level trim the thump still comes out ~+6-7 dB over the mix.)
         const bass = context.createBiquadFilter();
-        bass.type = 'lowshelf';
-        bass.frequency.value = 120;
+        bass.type = 'peaking';
+        bass.frequency.value = 60;
+        bass.Q.value = 0.7;
         bass.gain.value = 0;
+        // (with the bass up: the boxy low mids cut and the vocals and attack lifted, so it stays clear)
+        const mud = context.createBiquadFilter();
+        mud.type = 'peaking';
+        mud.frequency.value = 300;
+        mud.Q.value = 1.1;
+        mud.gain.value = 0;
+        const presence = context.createBiquadFilter();
+        presence.type = 'peaking';
+        presence.frequency.value = 3000;
+        presence.Q.value = 0.8;
+        presence.gain.value = 0;
         const panner = context.createStereoPanner();
         const gain = context.createGain();
-        source.connect(bass).connect(filter).connect(panner).connect(gain).connect(context.destination);
+        // (a limiter last: the boost never clips into distortion; it only touches the loudest peaks)
+        const limiter = context.createDynamicsCompressor();
+        limiter.threshold.value = -2;
+        limiter.knee.value = 0;
+        limiter.ratio.value = 20;
+        limiter.attack.value = 0.002;
+        limiter.release.value = 0.12;
+        source.connect(rumble).connect(bass).connect(mud).connect(presence).connect(filter).connect(panner).connect(gain).connect(limiter).connect(context.destination);
         const handle = {
-            /** Glide to how it sounds from here: { gain, pan, cutoff, bass (dB) }. */
-            set({ gain: g = 1, pan: p = 0, cutoff = 20000, bass: lows = 0 }) {
+            /** Glide to how it sounds from here: { gain, pan, cutoff, bass, mud, presence (dB) }. */
+            set({ gain: g = 1, pan: p = 0, cutoff = 20000, bass: lows = 0, mud: mids = 0, presence: lift = 0 }) {
                 const t = context.currentTime;
                 gain.gain.setTargetAtTime(g, t, 0.15);
                 panner.pan.setTargetAtTime(p, t, 0.15);
                 filter.frequency.setTargetAtTime(cutoff, t, 0.2);
-                bass.gain.setTargetAtTime(lows, t, 0.25);
+                bass.gain.setTargetAtTime(lows * BASS_PEAK, t, 0.25);
+                mud.gain.setTargetAtTime(mids, t, 0.25);
+                presence.gain.setTargetAtTime(lift, t, 0.25);
             },
             /** As it always sounds (out of the Walk view). */
-            neutral() { this.set({ gain: 1, pan: 0, cutoff: 20000, bass: 0 }); },
+            neutral() { this.set({ gain: 1, pan: 0, cutoff: 20000, bass: 0, mud: 0, presence: 0 }); },
         };
         attached.set(audio, handle);
         return handle;

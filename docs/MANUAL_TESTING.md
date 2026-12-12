@@ -505,6 +505,15 @@ Open the mainstage test page with only the washes on, so the screens are easy to
    each beat, in step (not the fast ~12-a-second strobe).
 2. Any other song: the same at the end of each 32-beat phrase in its peaks (every demo has them; never on a drop).
 
+## 10n. Screens match the lights, camera keys tip, clear bass up front (Dec 12, 2026)
+1. Mainstage, any song: the fin cues and the screen strobe only use colours the lights are showing (the beams' two,
+   the wash, their blend, and lighter versions of them); no more yellow/green fins under cyan/magenta beams.
+2. Start a song on a computer: about 1.5 s later a tip at the top says "Change the camera: 1 Show 2 Audience
+   3 Artist 4 Walk" for 10 s. Press a number (or ×) and it goes, and doesn't come back on this browser
+   (localStorage `sv-view-keys`; delete it to see it again). The view buttons show their numbers. Not on phones.
+3. Walk view (4), walk right up to the front of the stage with headphones: the kick and bass thump (60 Hz) is
+   strong, but vocals and snares stay clear, no boom and no crackle; walk back to the middle and it goes flat.
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

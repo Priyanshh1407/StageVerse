@@ -53,10 +53,9 @@ const FIN_VISUALS = new Set(['finswap', 'finrandom', 'finoddeven', 'finchase']);
 // On every screen (not only the fins):
 //  27 screenstrobe every screen flashing white on the beat, fading fast between (one flash a beat, kept under 3 a
 //                 second, the usual safe limit for flashing)
-// Colours: not only the show's two. Each song phrase (32 beats) turns every screen's colours round the colour wheel
-// (the show's own, then +120°, then the show's own, then -120°, eased over about a second; whites and the wordmark
-// untouched), and the fin cues and the screen strobe pick from six colours: the show's two and each turned by 120°
-// and 240° (pal6).
+// Colours: the screens only ever show colours the lights are showing, so the rig and the screens match. The fin cues
+// and the screen strobe pick from six (pal6): the beams' two colours, the wash's, the blend of the two, and each of
+// the two lifted toward white. A song's colours change from cue to cue (lights and screens together).
 // Which one plays is chosen from the music (visualFor): by the stage's set, the song's genre and the part of the
 // song, changing on the beat every few bars.
 
@@ -65,14 +64,6 @@ export const MAINSTAGE_VISUALS = ['tunnel', 'kaleido', 'warp', 'horizon', 'spect
     'sunset', 'palms', 'paint', 'mandala', 'rays', 'livefeed', 'finrandom', 'finoddeven', 'finchase', 'screenstrobe'];
 
 const V = Object.fromEntries(MAINSTAGE_VISUALS.map((name, i) => [name, i]));
-// the colour turn per 32-beat phrase (radians round the colour wheel), and how fast it eases there each frame
-const HUE_STEPS = [0, 2.0944, 0, -2.0944];
-const HUE_EASE = 0.04;
-/** How far a look turns the screens' colours now (none outside a song: the desk's own colours stay as set). */
-export function hueTurnFor(look) {
-    if (look?.beatPos === undefined) return 0;
-    return HUE_STEPS[Math.floor(Math.max(0, look.beatPos) / STROBE_EVERY) % HUE_STEPS.length];
-}
 const set = (list, every) => ({ list: list.map((n) => V[n]), every });
 // The visuals each part of a song takes turns with (a new one every `every` beats), by stage and genre. The
 // mainstage's EDM set is the default for any genre it has no set of its own for.
@@ -173,7 +164,7 @@ export const VISUALS_GLSL = /* glsl */ `
     uniform float uScale;
     uniform vec3 uColorA;
     uniform vec3 uColorB;
-    uniform float uHueTurn;    // the colour turn (radians round the wheel, hueTurnFor)
+    uniform vec3 uWash;        // the wash lights' colour (the fin cues' third colour, so they match the rig)
     uniform float uFinScreen;  // 1: drawing the fin screens (the fin cues light them), 0: the wall, a stage without fins
 ${FIN_GLSL}
 
@@ -198,17 +189,16 @@ ${FIN_GLSL}
         float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
         return length(pa - ba * h);
     }
-    // turn a colour round the colour wheel (about the grey axis: greys and whites stay as they are)
-    vec3 hueTurn(vec3 c, float a) {
-        const vec3 k = vec3(0.57735);
-        float ca = cos(a);
-        return c * ca + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - ca);
-    }
-    // six colours from the show's two: A, B, then each turned by 120° and by 240°
+    // six colours, all ones the lights are showing (so the screens always match the rig): the beams' two colours,
+    // the wash's, the blend of the two, and each of the two lifted toward white (as a beam at full looks)
     vec3 pal6(float i) {
         float m = mod(floor(i), 6.0);
-        vec3 base = mod(m, 2.0) < 0.5 ? uColorA : uColorB;
-        return max(hueTurn(base, floor(m / 2.0) * 2.0944), 0.0);
+        if (m < 0.5) return uColorA;
+        if (m < 1.5) return uColorB;
+        if (m < 2.5) return uWash;
+        if (m < 3.5) return mix(uColorA, uColorB, 0.5);
+        if (m < 4.5) return mix(uColorA, vec3(1.0), 0.45);
+        return mix(uColorB, vec3(1.0), 0.45);
     }
     vec3 vpal(float t) { return mix(uColorA, uColorB, 0.5 + 0.5 * sin(6.2832 * t)); }
     float band(float v, float width) { return smoothstep(width, 0.0, abs(fract(v) - 0.5) - (0.5 - width)); }
@@ -558,7 +548,6 @@ ${FIN_GLSL}
         else if (uVis == 25) c = finoddeven(w, kick);
         else if (uVis == 26) c = finchase(w, kick);
         else c = screenstrobe(kick);
-        c = max(hueTurn(c, uHueTurn), 0.0);
         return mix(c, vec3(1.6), uStrobe);
     }
 `;
@@ -569,7 +558,7 @@ export function visualsUniforms(centre, scale) {
         uTime: { value: 0 }, uBeat: { value: 0 }, uPulse: { value: 0 }, uStrobe: { value: 0 }, uEnergy: { value: 0.5 },
         uVis: { value: V.plasma }, uCentre: { value: new THREE.Vector2(...centre) }, uScale: { value: scale },
         uColorA: { value: new THREE.Color('#19d9ff') }, uColorB: { value: new THREE.Color('#ff3df2') },
-        uFinScreen: { value: 0 }, uHueTurn: { value: 0 },
+        uFinScreen: { value: 0 }, uWash: { value: new THREE.Color('#3b5bff') },
     };
 }
 
@@ -580,7 +569,7 @@ export function driveVisuals(u, target, clock, stageSet = 'mainstage', fins = fa
     u.uEnergy.value += (energy - u.uEnergy.value) * 0.05;
     u.uBeat.value = target.beatPos ?? clock * 2;
     u.uPulse.value = target.pulse ?? 0;
-    if (u.uHueTurn) u.uHueTurn.value += (hueTurnFor(target) - u.uHueTurn.value) * HUE_EASE;
+    if (u.uWash) u.uWash.value.set(target.washColor ?? target.colorA ?? '#3b5bff');
     // the wordmark (the wall only): 4 bars in every 8 of a song, always in its quiet parts and when no song plays,
     // never on a drop; fading in and out
     if (u.uLogo) {

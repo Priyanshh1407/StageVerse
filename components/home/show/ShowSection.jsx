@@ -47,6 +47,8 @@ const DESK_EFFECTS = {
 // truss), shift the confetti; each fires while held, at least a short burst
 // the camera views during a song, in key order: 1, 2, 3
 const VIEWS = [['show', 'Show'], ['audience', 'Audience'], ['artist', 'Artist'], ['walk', 'Walk']];
+// (set once the visitor has used the 1-4 camera keys: the tip about them stops showing)
+const VIEW_KEYS_SEEN = 'sv-view-keys';
 // the keys that walk in the Walk view (WASD and the arrows)
 const WALK_KEYS = { KeyW: 'forward', ArrowUp: 'forward', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
 
@@ -235,6 +237,22 @@ function ShowExperience({ events = [], isPhone = false }) {
             c.spatial = spatialFor(c.audio);
         } else c.spatial?.neutral();
     }, []);
+    // The camera keys tip (1-4): shown a moment after a song starts, until the visitor has used a number key once
+    // (remembered on this browser); not on a phone, which has no keys
+    const [keysTip, setKeysTip] = useState(false);
+    const keysUsed = useCallback(() => {
+        setKeysTip(false);
+        try { localStorage.setItem(VIEW_KEYS_SEEN, '1'); } catch { /* private mode: the tip just shows again */ }
+    }, []);
+    useEffect(() => {
+        if (mode !== 'song' || !song.playing || isPhone) return undefined;
+        let seen = false;
+        try { seen = localStorage.getItem(VIEW_KEYS_SEEN) === '1'; } catch { /* no storage: show it */ }
+        if (seen) return undefined;
+        const show = setTimeout(() => setKeysTip(true), 1500);
+        const hide = setTimeout(() => setKeysTip(false), 11500);
+        return () => { clearTimeout(show); clearTimeout(hide); setKeysTip(false); };
+    }, [mode, song.playing, isPhone]);
     // a panel that holds the show still while it is open (the genre help): only the panel scrolls
     const holdScroll = useCallback((on) => { control.current.scrollHeld = on; }, []);
     const [explain, setExplain] = useState(false); // the "how it works" overlay during a song
@@ -734,7 +752,7 @@ function ShowExperience({ events = [], isPhone = false }) {
         const down = (e) => {
             // 1, 2, 3, 4: the show's camera, the audience's view, the artist's view, walking in the crowd
             const n = ['1', '2', '3', '4'].indexOf(e.key);
-            if (n >= 0 && !typing(e) && !e.altKey && !e.ctrlKey && !e.metaKey) { pickView(VIEWS[n][0]); return; }
+            if (n >= 0 && !typing(e) && !e.altKey && !e.ctrlKey && !e.metaKey) { pickView(VIEWS[n][0]); keysUsed(); return; }
             // walking: WASD and the arrows move (S walks back here, the strobe stays on its button)
             if (walkKey(e)) { e.preventDefault(); (control.current.walkInput.keys ??= {})[WALK_KEYS[e.code]] = true; return; }
             const w = which(e);
@@ -763,7 +781,7 @@ function ShowExperience({ events = [], isPhone = false }) {
             window.removeEventListener('blur', release);
             release();
         };
-    }, [mode, song.playing, liveHold, pickView]);
+    }, [mode, song.playing, liveHold, pickView, keysUsed]);
 
     // the now-playing panel wakes on any move, touch or key, and fades again 4 s later
     useEffect(() => {
@@ -1151,6 +1169,18 @@ function ShowExperience({ events = [], isPhone = false }) {
                 {/* walking in the crowd: drag to look, the joystick on a touch screen, a hint */}
                 {mode === 'song' && song.playing && view === 'walk' && <WalkControls control={control} surface={stage} />}
                 {FEATURES.howItWorks && explain && mode !== 'scroll' && song.playing && now && <HowItWorks show={now} control={control} onClose={() => setExplain(false)} />}
+                {/* the camera keys tip, once a song is playing (until the visitor has used them) */}
+                {keysTip && mode === 'song' && song.playing && (
+                    <div role="status" className="absolute left-1/2 top-20 z-30 flex -translate-x-1/2 items-center gap-2 rounded-lg border border-white/10 bg-black/85 px-3 py-2 text-xs text-white shadow-lg">
+                        <span className="text-slate-300">Change the camera:</span>
+                        {VIEWS.map(([v, label], i) => (
+                            <span key={v} className="flex items-center gap-1">
+                                <kbd className="rounded bg-white/15 px-1.5 font-mono text-[11px]">{i + 1}</kbd>{label}
+                            </span>
+                        ))}
+                        <button type="button" onClick={keysUsed} aria-label="Hide the camera keys tip" className="ml-1 rounded px-1 text-slate-400 hover:bg-white/10 hover:text-white">×</button>
+                    </div>
+                )}
                 {/* Opened from a shared link: one click starts that song at that moment */}
                 {linkedDemo && !song.playing && (
                     <div className="absolute left-1/2 top-24 z-30 -translate-x-1/2 rounded-lg border border-white/10 bg-black/90 p-4 text-center text-white">
@@ -1202,7 +1232,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                                     {VIEWS.map(([v, label], i) => (
                                         <button key={v} type="button" onClick={() => pickView(v)} aria-pressed={view === v} aria-keyshortcuts={String(i + 1)} title={`${label} (${i + 1})`}
                                             className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${view === v ? 'bg-[#ffb000] text-black' : 'text-slate-300 hover:bg-white/10'}`}>
-                                            {label}
+                                            {label}{!isPhone && <span className="ml-1 font-mono text-[9px] font-normal opacity-60">{i + 1}</span>}
                                         </button>
                                     ))}
                                 </div>

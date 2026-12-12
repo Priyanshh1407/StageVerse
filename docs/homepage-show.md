@@ -921,3 +921,12 @@ one by hand (`look.screenVisual`; null hands it back to the song). God rays stre
   floor read `roomFlash`, so they all flash on the beat together. Checked frame by frame on all 12 demo songs
   (tests/unit/screenStrobe.test.js).
 
+### Screen colours, camera keys tip, clear walk bass (Dec 2026)
+
+- Screens: the per-phrase colour turn (screens only) is gone, since the lights never followed it. `pal6` is now
+  colorA, colorB, washColor (uWash, set in driveVisuals), their blend and each lifted toward white.
+- Camera keys tip in ShowSection (`sv-view-keys` once used), and the 1-4 numbers on the view buttons.
+- Walk sound (spatialAudio.js, walk.js walkClarity): 25 Hz high-pass, a 60 Hz peak (1.2x the walk bass) in place of
+  the 120 Hz shelf, a 300 Hz cut (-0.45 dB per dB of bass), a 3 kHz lift (+0.3x), a level trim (-0.3x dB) and a
+  limiter (-2 dB, 20:1). At the front: about +6-7 dB at 50-65 Hz, -5 dB at 300 Hz.
+

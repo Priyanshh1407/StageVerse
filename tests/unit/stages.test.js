@@ -388,13 +388,14 @@ describe('the mainstage fin cues', async () => {
             expect(at(set, { crowd: 1 })).not.toBe('screenstrobe');
         }
     });
-    it('turns the screen colours round the wheel each 32-beat phrase in a song, not outside one', async () => {
-        const { hueTurnFor } = await import('@/components/home/stage/festival/mainstageVisuals');
-        expect(hueTurnFor({})).toBe(0);
-        expect(hueTurnFor({ beatPos: 10 })).toBe(0);
-        expect(hueTurnFor({ beatPos: 40 })).toBeCloseTo(2.0944);
-        expect(hueTurnFor({ beatPos: 70 })).toBe(0);
-        expect(hueTurnFor({ beatPos: 100 })).toBeCloseTo(-2.0944);
+    it('the screens take only colours the lights are showing (no colour turn of their own)', async () => {
+        const mod = await import('@/components/home/stage/festival/mainstageVisuals');
+        expect(mod.hueTurnFor).toBeUndefined();
+        const u = mod.visualsUniforms([0, 0], 1);
+        mod.driveVisuals(u, { colorA: '#19d9ff', colorB: '#ff3df2', washColor: '#ff8800', beatPos: 40, crowd: 1 }, 0);
+        expect('#' + u.uWash.value.getHexString()).toBe('#ff8800');
+        const glsl = Object.values(mod).filter((v) => typeof v === 'string').join('\n');
+        expect(glsl).not.toMatch(/hueTurn/);
     });
     it('never on the desert', () => {
         for (const genre of ['pop', 'bollywood', 'edm']) {

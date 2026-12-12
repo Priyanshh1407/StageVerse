@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EYE, FLIGHT, SPEED, startWalk, stepWalk, walkBass, walkBounds, walkFlight, walkNear, walkSound, walkView } from '@/lib/show/walk';
+import { EYE, FLIGHT, SPEED, startWalk, stepWalk, walkBass, walkClarity, walkBounds, walkFlight, walkNear, walkSound, walkView } from '@/lib/show/walk';
 
 const AREA = { x: 30, z0: 4.4, z1: 26 };
 
@@ -94,6 +94,19 @@ describe('walking in the crowd', () => {
         expect(walkSound({ x: 0, z: 20, yaw: Math.PI, pitch: 0 }).cutoff).toBeLessThan(walkSound({ x: 0, z: 20, yaw: 0, pitch: 0 }).cutoff);
         // facing right, the stage (ahead of where it was) is now on the left
         expect(walkSound({ x: 0, z: 20, yaw: -Math.PI / 2, pitch: 0 }).pan).toBeLessThan(-0.5);
+    });
+
+    it('keeps the bass clear in front of the subwoofers: low mids cut, presence lifted, room to boost', () => {
+        const front = walkSound({ x: 0, z: 6, yaw: 0, pitch: 0 }, 0);
+        expect(front.bass).toBe(8);
+        expect(front.mud).toBeLessThan(-3);
+        expect(front.presence).toBeGreaterThan(2);
+        // trimmed for the boost, still louder than the back of the field
+        expect(front.gain).toBeLessThan(1);
+        expect(front.gain).toBeGreaterThan(walkSound({ x: 0, z: 70, yaw: 0, pitch: 0 }, 0).gain);
+        // nothing changes where the bass isn't boosted
+        expect(walkClarity(0)).toEqual({ mud: 0, presence: 0, trim: 1 });
+        expect(walkClarity(-3)).toEqual({ mud: 0, presence: 0, trim: 1 });
     });
 
     it('thumps right in front of the subwoofers, as mixed in the middle, a little thinner at the back', () => {
