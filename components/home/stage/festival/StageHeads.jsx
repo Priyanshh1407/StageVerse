@@ -4,6 +4,7 @@
 // the only difference is that the heads come from the stage definition (`heads`, from lib/show/stages/rig.js) and the drop focuses on the stage's own centre (`focus`).
 
 import { useLayoutEffect, useMemo, useRef } from 'react';
+import { floorOffInCircle } from '@/lib/show/stages/rig';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
@@ -259,7 +260,9 @@ function driveRole(u, role, target, state, delta) {
         if (side === 5) { u.uWipeAxis.value = 1; u.uWipeMode.value = 1; }
         if (side === 6) { u.uWipeAxis.value = 2; u.uWipeMode.value = 1 + (Math.floor((target.beatPos ?? state.clock * 2) / 4) % 2); }
     }
-    const wanted = intensity * (target.master ?? 1) * level * extra * houseOff * state.gain;
+    // (tune.circleFloorOff, the desert: the floor beams fade out while a circle plays, and back after it)
+    const floorOut = role === ROLES.floor && floorOffInCircle(state.tune, target) ? 0 : 1;
+    const wanted = intensity * (target.master ?? 1) * level * extra * houseOff * state.gain * floorOut;
     state.level += (wanted - state.level) * ease;
     const strobe = role === ROLES.wash ? 0 : target.strobe ?? 0; // strobing is the strobes' job; beams flicker with them
     const flash = (u.uTime.value * 12.5) % 1 < 0.3 ? 1.6 : 0.15;

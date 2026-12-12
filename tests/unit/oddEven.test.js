@@ -92,3 +92,73 @@ describe('the desert: the rectangle chaser in every song, the aerials kept stead
         expect(STAGES.warehouse.headTune.aerialWave).toBeUndefined();
     });
 });
+
+describe('the desert: the floor beams off while a circle plays', () => {
+    it('in every demo song (an upload plays through the same cues), only during the circles; never on the other stages', async () => {
+        const fs = await import('node:fs');
+        const path = await import('node:path');
+        const { prepareSongShow, sampleSongShow } = await import('@/lib/show/timeline');
+        const { withOwn } = await import('@/lib/show/stages/mainstageCues');
+        const { festivalColours } = await import('@/lib/show/stages/palettes');
+        const { floorOffInCircle } = await import('@/lib/show/stages/rig');
+        const DIR = path.join(process.cwd(), 'public/shows');
+        let songsWithCircles = 0;
+        for (const f of fs.readdirSync(DIR).filter((n) => n.endsWith('.show.json'))) {
+            const base = prepareSongShow(JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')));
+            const show = { ...base, sheet: festivalColours(base.sheet, Math.round(base.duration)) };
+            const plans = Object.fromEntries(Object.entries(STAGES).map(([k, st]) => [k, st.cuePlan?.(show.sheet.cues)]));
+            let circles = 0;
+            for (let t = 0; t < show.duration; t += 0.25) {
+                const s = sampleSongShow(show, t);
+                for (const [k, st] of Object.entries(STAGES)) {
+                    const look = withOwn(s.look, plans[k]?.[s.index]);
+                    const circle = (look.circle ?? 0) > 0.5;
+                    expect(floorOffInCircle(st.headTune, look), `${f} ${k} ${t}`).toBe(k === 'desert' && circle);
+                    if (k === 'desert' && circle) circles++;
+                }
+            }
+            if (circles) songsWithCircles++;
+        }
+        // (the circles do come up in the songs, so the rule is really exercised)
+        expect(songsWithCircles).toBeGreaterThan(6);
+        expect(floorOffInCircle(STAGES.desert.headTune, { circle: 1 })).toBe(true);
+        expect(floorOffInCircle(STAGES.desert.headTune, { circle: 0 })).toBe(false);
+        expect(STAGES.mainstage.headTune.circleFloorOff).toBeUndefined();
+    });
+});
+
+describe('the desert floor beams point out at the crowd', () => {
+    it('rest between about 25 and 40 degrees above level, the beams under the side screens too (not 52)', () => {
+        const floor = rigHeads(STAGES.desert, Infinity).filter((f) => f.role === 'floor');
+        for (const f of floor) {
+            const up = ((f.tilt - Math.PI / 2) * 180) / Math.PI;
+            expect(up, `${f.position}`).toBeGreaterThan(20);
+            expect(up, `${f.position}`).toBeLessThan(40);
+        }
+    });
+    it('the floor solo fans out and in on the beat with odd/even, never a circle, in every song that has it', async () => {
+        const fs = await import('node:fs');
+        const path = await import('node:path');
+        const { withOwn } = await import('@/lib/show/stages/mainstageCues');
+        const DIR = path.join(process.cwd(), 'public/shows');
+        let solos = 0;
+        for (const f of fs.readdirSync(DIR).filter((n) => n.endsWith('.show.json'))) {
+            const show = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
+            const plan = STAGES.desert.cuePlan(show.cues);
+            show.cues.forEach((c, i) => {
+                if (c.name !== 'Solo · floor') return;
+                solos++;
+                const look = withOwn(c.look, plan[i]);
+                expect(look.fanBreathe).toBe(1);
+                expect(look.alternate).toBe(1);
+                expect(look.circle).toBe(0);
+                expect(look.floor).toBe(1);
+            });
+        }
+        expect(solos).toBeGreaterThan(6);
+        // the mainstage's floor solo as it was
+        const main = JSON.parse(fs.readFileSync(path.join(DIR, 'goosebumps.show.json'), 'utf8'));
+        const i = main.cues.findIndex((c) => c.name === 'Solo · floor');
+        expect(STAGES.mainstage.cuePlan(main.cues)[i]?.look?.fanBreathe).toBeUndefined();
+    });
+});

@@ -526,6 +526,15 @@ Open the mainstage test page with only the washes on, so the screens are easy to
    8 bars each. To look at it on its own: `/lab/desert?look=Peak&ledMove=5&view=house` (6: the effects).
 4. The screen strobe on every stage: the strobe lights flash with it (checked through each stage's own cues).
 
+## 10p. Desert floor beams: off in circles, out at the crowd, a new floor solo (Dec 12, 2026)
+1. Desert, any song with a circle (the "all in" peaks and the held circle; Goosebumps at 3:26): the floor beams
+   fade out while it circles and come back after; only the aerials and side towers draw the circles.
+2. Desert, every cue, the finale too: the floor beams point out over the crowd (from the artist view,
+   `/lab/desert?look=Peak&only=floor&view=artist`), the beams under the side screens included (they used to
+   rest 52 degrees up and reach the sky).
+3. Desert, a song's floor solo ("Solo · floor"): the floor beams fan out and close in on the beat, odd and even
+   taking turns, instead of the chase that read as circling. The mainstage is unchanged.
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

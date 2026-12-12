@@ -939,4 +939,7 @@ one by hand (`look.screenVisual`; null hands it back to the song). God rays stre
 - Desert `headTune.aerialWave: 0.5` (StageHeads): the aerials' tilt wave halved outside a circle.
 - ledShow.js: a stage with rectangles (the desert) plays moves 5 and 6 in turn in every peak (`RECT_PEAK`);
   StageBuild's chaser head brighter with a tail; lab `?ledMove=` holds a move.
+- Desert `headTune.circleFloorOff` (rig.js `floorOffInCircle`, StageHeads): the floor beams off while look.circle
+  plays. The side-screen floor beams rest about 37 degrees up (were 52). DESERT_PATCHES `Solo · floor`: fan
+  breathe with odd/even, no circle.
 
