@@ -499,6 +499,12 @@ Open the mainstage test page with only the washes on, so the screens are easy to
    At a peak, the last 2 beats of each 32-beat phrase strobe the screens (on every stage).
 5. **Desk**: Lighting desk → SCREENS · MAINSTAGE FINS: Auto, Random, Odd / even, Swap, Chase, Strobe.
 
+## 10m. The strobe lights fire with the screen strobe (Dec 12, 2026)
+1. Play Goosebumps on the mainstage (or `/lab/mainstage?song=goosebumps&t=55&view=house`). At 0:58, 1:12, 1:27,
+   2:26, 2:40, 3:24 and 3:39 the screens strobe for about a second: the strobe lights flash with them, once on
+   each beat, in step (not the fast ~12-a-second strobe).
+2. Any other song: the same at the end of each 32-beat phrase in its peaks (every demo has them; never on a drop).
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

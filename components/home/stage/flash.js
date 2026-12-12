@@ -1,3 +1,4 @@
+import { beatFlash } from '@/lib/show/screenStrobe';
 // Strobes and blinders light the whole room, not just themselves. Everything that reacts (the
 // strobe panels, blinders, steel, floor, haze and the camera's exposure) reads the flash from here,
 // on the same clock, so every surface flashes in sync.
@@ -19,7 +20,10 @@ export const strobeGate = (t) => ((t * RATE) % 1 < DUTY ? 1 : 0);
  */
 export function roomFlash(look, t, blinderCount = REFERENCE_BLINDERS) {
     const master = look.master ?? 1;
-    const strobe = (look.strobe ?? 0) * strobeGate(t) * master * FLASH_BRIGHTNESS;
+    // (the fast strobe, ~12 flashes a second; or, with the screen strobe in a song, one flash on each beat)
+    const fast = (look.strobe ?? 0) * strobeGate(t);
+    const onBeat = (look.strobeBeat ?? 0) * beatFlash(look.beatPos);
+    const strobe = Math.max(fast, onBeat) * master * FLASH_BRIGHTNESS;
     const blinder = (look.blinder ?? 0) * master * Math.min(2.5, blinderCount / REFERENCE_BLINDERS) * FLASH_BRIGHTNESS;
     return { strobe, blinder, total: Math.min(2.2, strobe + blinder * 0.8) };
 }

@@ -915,4 +915,9 @@ one by hand (`look.screenVisual`; null hands it back to the song). God rays stre
   (0, +120°, 0, -120°, eased). Outside a song the colours stay as set.
 - Coverage: every genre (uploads use the genre picked for them) has all the fin cues in its peaks and the chaser in
   its builds and grooves; none in breakdowns and quiet parts. A stage without fins skips them.
+- The strobe lights fire with the screen strobe (lib/show/screenStrobe.js): in those moments the song's look turns
+  its fast strobe off and sets `strobeBeat`, and `roomFlash` (components/home/stage/flash.js) gives one flash on
+  each beat, fading like the screens' (exp(-fract(beat) * 9)). Every strobe panel, the room light, haze, crowd and
+  floor read `roomFlash`, so they all flash on the beat together. Checked frame by frame on all 12 demo songs
+  (tests/unit/screenStrobe.test.js).
 

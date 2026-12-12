@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import mainstageLayout from '@/lib/show/stages/mainstageLayout.js';
+import { STROBE_EVERY, inScreenStrobe } from '@/lib/show/screenStrobe';
 
 // The fins' real outlines (the right-hand six, inside out, five corners each; the left-hand fins mirror them): the fin
 // cues light whole fins, which lean outward more the further out they stand, so no fixed columns fit them
@@ -64,8 +65,6 @@ export const MAINSTAGE_VISUALS = ['tunnel', 'kaleido', 'warp', 'horizon', 'spect
     'sunset', 'palms', 'paint', 'mandala', 'rays', 'livefeed', 'finrandom', 'finoddeven', 'finchase', 'screenstrobe'];
 
 const V = Object.fromEntries(MAINSTAGE_VISUALS.map((name, i) => [name, i]));
-const STROBE_EVERY = 32;
-const STROBE_BEATS = 2;
 // the colour turn per 32-beat phrase (radians round the colour wheel), and how fast it eases there each frame
 const HUE_STEPS = [0, 2.0944, 0, -2.0944];
 const HUE_EASE = 0.04;
@@ -148,8 +147,9 @@ export function visualFor(look, stageSet = 'mainstage', { fins = true } = {}) {
     if ((look.dropFx ?? 0) > 0.3) return { index: stageSet === 'desert' ? V.paint : V.glitch, energy: 1 };
     const crowd = look.crowd ?? ((look.intensity ?? 1) >= 1.2 ? 1 : (look.intensity ?? 1) >= 0.8 ? 0.4 : 0.12);
     const part = crowd >= 1 ? 'peak' : crowd >= 0.5 ? 'build' : crowd >= 0.25 ? 'groove' : crowd >= 0.15 ? 'breakdown' : 'quiet';
-    // (the screen strobe, on every stage: the last 2 beats of each 32-beat phrase in a song's peaks)
-    if (part === 'peak' && look.beatPos !== undefined && look.beatPos % STROBE_EVERY >= STROBE_EVERY - STROBE_BEATS) return { index: V.screenstrobe, energy: crowd };
+    // (the screen strobe, on every stage: the last 2 beats of each 32-beat phrase in a song's peaks; the strobe
+    // lights fire with it, lib/show/screenStrobe.js)
+    if (part === 'peak' && inScreenStrobe(look)) return { index: V.screenstrobe, energy: crowd };
     const stage = SETS[stageSet] ?? SETS.mainstage;
     const sets = stage[look.songGenre] ?? stage[FALLBACK[stageSet] ?? 'edm'];
     const chosen = sets[part];
