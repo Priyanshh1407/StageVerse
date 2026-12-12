@@ -485,6 +485,20 @@ Production build (`npm run build`, `npm start`). Headphones for the sound checks
    the 4th says "Too many requests".
 4. **Tickets**: as a fan, buy 1 to 10 tickets as before; the order works and the count goes up.
 
+## 10l. Fin chaser, more colours and the screen strobe (Dec 12, 2026)
+Open the mainstage test page with only the washes on, so the screens are easy to see:
+`/lab/mainstage?visual=<name>&look=Calm&view=house&panel=0&only=wash`
+1. `visual=finchase`: one fin at a time runs from the wall outward on both sides, then back in, with a fading tail;
+   a new colour each way.
+2. `visual=finrandom`, `finoddeven`, `finswap`: the fins now use six colours (the show's two and each turned round
+   the colour wheel), not only two; odd/even and the swap move to new colours every turn or bar.
+3. `visual=screenstrobe`: every screen (wall, crown, fins) flashes on the beat, white and the palette's colours in
+   turn, one flash a beat.
+4. **In a song**: play any song (demo or uploaded, any genre) on the mainstage. Peaks use all the fin cues, builds
+   and grooves the chaser, breakdowns and quiet parts none. Every 32 beats the screen colours turn to a new pair.
+   At a peak, the last 2 beats of each 32-beat phrase strobe the screens (on every stage).
+5. **Desk**: Lighting desk → SCREENS · MAINSTAGE FINS: Auto, Random, Odd / even, Swap, Chase, Strobe.
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

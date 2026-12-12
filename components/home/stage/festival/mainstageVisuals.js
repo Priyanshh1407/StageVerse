@@ -11,7 +11,7 @@ const FIN_GLSL = `
     const vec2 FIN_PTS[${FIN_OUTLINES.length * FIN_CORNERS}] = vec2[${FIN_OUTLINES.length * FIN_CORNERS}](${FIN_OUTLINES.flat().map(([x, y]) => `vec2(${x.toFixed(3)}, ${y.toFixed(3)})`).join(', ')});
 `;
 // the visuals that light the fins one by one: only on a stage that has them (stage.visuals.fins)
-const FIN_VISUALS = new Set(['finswap', 'finrandom', 'finoddeven']);
+const FIN_VISUALS = new Set(['finswap', 'finrandom', 'finoddeven', 'finchase']);
 
 // The mainstage's screen content: the LED wall, the twelve fins and the crown play one picture together,
 // centred on the DJ (positions in metres on the stage, so the whole structure is one canvas), the way an EDM
@@ -47,14 +47,33 @@ const FIN_VISUALS = new Set(['finswap', 'finrandom', 'finoddeven']);
 //  24 finrandom   random fins lit, a new pick on the beat: faster and more of them lit as the song gets bigger
 //                 (every 2 beats when calm, every beat in a groove, every half beat at a peak)
 //  25 finoddeven  the odd fins on, then the even ones: turns each bar, each beat at a peak
+//  26 finchase    a chaser: one fin at a time from the wall outward on both sides, then back in, with a fading tail
+//                 (out in the first colour, back in the second; a fin a beat, two a beat at a peak)
+// On every screen (not only the fins):
+//  27 screenstrobe every screen flashing white on the beat, fading fast between (one flash a beat, kept under 3 a
+//                 second, the usual safe limit for flashing)
+// Colours: not only the show's two. Each song phrase (32 beats) turns every screen's colours round the colour wheel
+// (the show's own, then +120°, then the show's own, then -120°, eased over about a second; whites and the wordmark
+// untouched), and the fin cues and the screen strobe pick from six colours: the show's two and each turned by 120°
+// and 240° (pal6).
 // Which one plays is chosen from the music (visualFor): by the stage's set, the song's genre and the part of the
 // song, changing on the beat every few bars.
 
 export const MAINSTAGE_VISUALS = ['tunnel', 'kaleido', 'warp', 'horizon', 'spectrum', 'plasma', 'hexes', 'shockwave', 'glitch', 'chevrons', 'starfield',
     'fire', 'rain', 'lasergrid', 'heartbeat', 'countdown', 'liquid', 'finswap',
-    'sunset', 'palms', 'paint', 'mandala', 'rays', 'livefeed', 'finrandom', 'finoddeven'];
+    'sunset', 'palms', 'paint', 'mandala', 'rays', 'livefeed', 'finrandom', 'finoddeven', 'finchase', 'screenstrobe'];
 
 const V = Object.fromEntries(MAINSTAGE_VISUALS.map((name, i) => [name, i]));
+const STROBE_EVERY = 32;
+const STROBE_BEATS = 2;
+// the colour turn per 32-beat phrase (radians round the colour wheel), and how fast it eases there each frame
+const HUE_STEPS = [0, 2.0944, 0, -2.0944];
+const HUE_EASE = 0.04;
+/** How far a look turns the screens' colours now (none outside a song: the desk's own colours stay as set). */
+export function hueTurnFor(look) {
+    if (look?.beatPos === undefined) return 0;
+    return HUE_STEPS[Math.floor(Math.max(0, look.beatPos) / STROBE_EVERY) % HUE_STEPS.length];
+}
 const set = (list, every) => ({ list: list.map((n) => V[n]), every });
 // The visuals each part of a song takes turns with (a new one every `every` beats), by stage and genre. The
 // mainstage's EDM set is the default for any genre it has no set of its own for.
@@ -62,30 +81,31 @@ const SETS = {
     mainstage: {
         edm: {
             // (the fin cues, the swap, the random fins and odd/even, every other turn in a peak and in grooves)
-            peak: set(['tunnel', 'finswap', 'shockwave', 'fire', 'finrandom', 'kaleido', 'spectrum', 'finoddeven', 'warp', 'lasergrid'], 16),
-            build: set(['chevrons', 'warp', 'heartbeat'], 16),
-            groove: set(['horizon', 'finoddeven', 'hexes', 'lasergrid', 'spectrum', 'finrandom', 'liquid', 'kaleido'], 32),
+            // (every genre: all the fin cues in its peaks, the chaser in its builds and grooves; none when it is quiet)
+            peak: set(['tunnel', 'finswap', 'shockwave', 'finrandom', 'fire', 'finchase', 'kaleido', 'finoddeven', 'spectrum', 'warp', 'lasergrid'], 16),
+            build: set(['chevrons', 'finchase', 'warp', 'heartbeat'], 16),
+            groove: set(['horizon', 'finoddeven', 'hexes', 'finchase', 'lasergrid', 'spectrum', 'finrandom', 'liquid', 'kaleido'], 32),
             breakdown: set(['plasma', 'liquid', 'kaleido', 'rain'], 32),
             quiet: set(['starfield', 'rain', 'plasma'], 64),
         },
         rap: {
-            peak: set(['shockwave', 'finrandom', 'fire', 'spectrum', 'finoddeven', 'lasergrid'], 16),
-            build: set(['chevrons', 'heartbeat', 'warp'], 16),
-            groove: set(['hexes', 'lasergrid', 'liquid', 'spectrum'], 32),
+            peak: set(['shockwave', 'finrandom', 'fire', 'finchase', 'spectrum', 'finoddeven', 'lasergrid', 'finswap'], 16),
+            build: set(['chevrons', 'heartbeat', 'finchase', 'warp'], 16),
+            groove: set(['hexes', 'finchase', 'lasergrid', 'liquid', 'spectrum'], 32),
             breakdown: set(['rain', 'liquid'], 32),
             quiet: set(['starfield', 'rain'], 64),
         },
         pop: {
-            peak: set(['kaleido', 'finoddeven', 'tunnel', 'shockwave', 'finswap', 'spectrum'], 16),
-            build: set(['heartbeat', 'chevrons', 'warp'], 16),
-            groove: set(['horizon', 'liquid', 'kaleido', 'hexes'], 32),
+            peak: set(['kaleido', 'finoddeven', 'tunnel', 'finrandom', 'shockwave', 'finchase', 'spectrum', 'finswap'], 16),
+            build: set(['heartbeat', 'chevrons', 'finchase', 'warp'], 16),
+            groove: set(['horizon', 'finchase', 'liquid', 'kaleido', 'hexes'], 32),
             breakdown: set(['plasma', 'rain'], 32),
             quiet: set(['starfield', 'plasma'], 64),
         },
         bollywood: {
-            peak: set(['mandala', 'finrandom', 'kaleido', 'shockwave', 'finoddeven', 'fire'], 16),
-            build: set(['heartbeat', 'chevrons', 'mandala'], 16),
-            groove: set(['mandala', 'kaleido', 'liquid', 'horizon'], 32),
+            peak: set(['mandala', 'finrandom', 'kaleido', 'finchase', 'shockwave', 'finoddeven', 'fire', 'finswap'], 16),
+            build: set(['heartbeat', 'chevrons', 'finchase', 'mandala'], 16),
+            groove: set(['mandala', 'kaleido', 'finchase', 'liquid', 'horizon'], 32),
             breakdown: set(['mandala', 'plasma'], 32),
             quiet: set(['starfield', 'rays'], 64),
         },
@@ -128,6 +148,8 @@ export function visualFor(look, stageSet = 'mainstage', { fins = true } = {}) {
     if ((look.dropFx ?? 0) > 0.3) return { index: stageSet === 'desert' ? V.paint : V.glitch, energy: 1 };
     const crowd = look.crowd ?? ((look.intensity ?? 1) >= 1.2 ? 1 : (look.intensity ?? 1) >= 0.8 ? 0.4 : 0.12);
     const part = crowd >= 1 ? 'peak' : crowd >= 0.5 ? 'build' : crowd >= 0.25 ? 'groove' : crowd >= 0.15 ? 'breakdown' : 'quiet';
+    // (the screen strobe, on every stage: the last 2 beats of each 32-beat phrase in a song's peaks)
+    if (part === 'peak' && look.beatPos !== undefined && look.beatPos % STROBE_EVERY >= STROBE_EVERY - STROBE_BEATS) return { index: V.screenstrobe, energy: crowd };
     const stage = SETS[stageSet] ?? SETS.mainstage;
     const sets = stage[look.songGenre] ?? stage[FALLBACK[stageSet] ?? 'edm'];
     const chosen = sets[part];
@@ -151,6 +173,7 @@ export const VISUALS_GLSL = /* glsl */ `
     uniform float uScale;
     uniform vec3 uColorA;
     uniform vec3 uColorB;
+    uniform float uHueTurn;    // the colour turn (radians round the wheel, hueTurnFor)
     uniform float uFinScreen;  // 1: drawing the fin screens (the fin cues light them), 0: the wall, a stage without fins
 ${FIN_GLSL}
 
@@ -174,6 +197,18 @@ ${FIN_GLSL}
         vec2 ba = b - a;
         float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
         return length(pa - ba * h);
+    }
+    // turn a colour round the colour wheel (about the grey axis: greys and whites stay as they are)
+    vec3 hueTurn(vec3 c, float a) {
+        const vec3 k = vec3(0.57735);
+        float ca = cos(a);
+        return c * ca + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - ca);
+    }
+    // six colours from the show's two: A, B, then each turned by 120° and by 240°
+    vec3 pal6(float i) {
+        float m = mod(floor(i), 6.0);
+        vec3 base = mod(m, 2.0) < 0.5 ? uColorA : uColorB;
+        return max(hueTurn(base, floor(m / 2.0) * 2.0944), 0.0);
     }
     vec3 vpal(float t) { return mix(uColorA, uColorB, 0.5 + 0.5 * sin(6.2832 * t)); }
     float band(float v, float width) { return smoothstep(width, 0.0, abs(fract(v) - 0.5) - (0.5 - width)); }
@@ -369,7 +404,9 @@ ${FIN_GLSL}
         // odd and even fins swapping the two colours on the beat
         float id = finAt(w);
         if (id < 0.0) return mix(uColorA, uColorB, 0.5) * 0.22 * (0.6 + kick);
-        vec3 c = mod(id + floor(uBeat), 2.0) > 0.5 ? uColorA : uColorB;
+        // (odd and even swap on the beat; the pair moves on to new colours every bar)
+        float pair = floor(uBeat / 4.0) * 2.0;
+        vec3 c = pal6(pair + mod(id + floor(uBeat), 2.0));
         return c * (1.0 + 0.6 * kick);
     }
     vec3 finrandom(vec2 w, float kick) {
@@ -381,7 +418,7 @@ ${FIN_GLSL}
         float tick = floor(uBeat * rate);
         float share = 0.25 + 0.5 * clamp(uEnergy, 0.0, 1.0);
         float on = step(1.0 - share, vh(vec2(id, tick)));
-        vec3 c = vh(vec2(id + 3.1, tick)) > 0.5 ? uColorA : uColorB;
+        vec3 c = pal6(vh(vec2(id + 3.1, tick)) * 6.0);
         float hit = 0.6 + 0.6 * exp(-fract(uBeat * rate) * 3.0);
         return c * (on * hit * (1.0 + 0.4 * kick) + 0.03);
     }
@@ -391,8 +428,32 @@ ${FIN_GLSL}
         float rate = uEnergy > 0.85 ? 1.0 : 0.25;
         float turn = mod(floor(uBeat * rate), 2.0);
         float on = 1.0 - abs(mod(fin, 2.0) - turn);
-        vec3 c = turn > 0.5 ? uColorA : uColorB;
+        vec3 c = pal6(floor(uBeat * rate));
         return c * (on * (1.0 + 0.6 * kick) + 0.03);
+    }
+    // the chaser's lead fin at a step: out from the wall (0 … 5), then back in (4 … 1), over and over
+    float chaseHead(float k) { float m = mod(k, 10.0); return m < 6.0 ? m : 10.0 - m; }
+    vec3 finchase(vec2 w, float kick) {
+        float fin = finAt(w);
+        if (fin < 0.0) return finWall(kick);
+        float rate = uEnergy > 0.85 ? 2.0 : 1.0;
+        float k = floor(uBeat * rate);
+        float age = fract(uBeat * rate);
+        // the lead fin full, the two before it fading behind (the tail)
+        float lit = 0.0;
+        for (int b = 0; b < 3; b++) {
+            if (abs(chaseHead(k - float(b)) - fin) < 0.5) lit = max(lit, (b == 0 ? 1.0 : b == 1 ? 0.4 : 0.15) * (1.0 - 0.35 * age));
+        }
+        // (a new colour each way: out, then back)
+        vec3 c = pal6(floor(k / 10.0) * 2.0 + (mod(k, 10.0) < 6.0 ? 0.0 : 1.0));
+        return c * (lit * (1.0 + 0.5 * kick) + 0.03);
+    }
+    vec3 screenstrobe(float kick) {
+        // (a flash a beat at most: the speed-up the other visuals do at a peak is not done here)
+        float flash = exp(-fract(uBeat) * 9.0);
+        // (white and the palette's colours in turn)
+        vec3 hit = mod(floor(uBeat), 2.0) < 0.5 ? vec3(1.5) : pal6(floor(uBeat / 2.0)) * 1.6;
+        return mix(mix(uColorA, uColorB, 0.5) * 0.04, hit, flash) + mix(uColorA, uColorB, 0.5) * 0.15 * kick * (1.0 - flash);
     }
     vec3 desertSky(vec2 p) { return mix(mix(vec3(1.0, 0.45, 0.15), uColorA, 0.35), uColorB * 0.6, smoothstep(-0.4, 1.0, p.y)); }
     vec3 sunset(vec2 p, float kick) {
@@ -494,7 +555,10 @@ ${FIN_GLSL}
         else if (uVis == 22) c = rays(p);
         else if (uVis == 23) c = livefeed(p, w, kick);
         else if (uVis == 24) c = finrandom(w, kick);
-        else c = finoddeven(w, kick);
+        else if (uVis == 25) c = finoddeven(w, kick);
+        else if (uVis == 26) c = finchase(w, kick);
+        else c = screenstrobe(kick);
+        c = max(hueTurn(c, uHueTurn), 0.0);
         return mix(c, vec3(1.6), uStrobe);
     }
 `;
@@ -505,7 +569,7 @@ export function visualsUniforms(centre, scale) {
         uTime: { value: 0 }, uBeat: { value: 0 }, uPulse: { value: 0 }, uStrobe: { value: 0 }, uEnergy: { value: 0.5 },
         uVis: { value: V.plasma }, uCentre: { value: new THREE.Vector2(...centre) }, uScale: { value: scale },
         uColorA: { value: new THREE.Color('#19d9ff') }, uColorB: { value: new THREE.Color('#ff3df2') },
-        uFinScreen: { value: 0 },
+        uFinScreen: { value: 0 }, uHueTurn: { value: 0 },
     };
 }
 
@@ -516,6 +580,7 @@ export function driveVisuals(u, target, clock, stageSet = 'mainstage', fins = fa
     u.uEnergy.value += (energy - u.uEnergy.value) * 0.05;
     u.uBeat.value = target.beatPos ?? clock * 2;
     u.uPulse.value = target.pulse ?? 0;
+    if (u.uHueTurn) u.uHueTurn.value += (hueTurnFor(target) - u.uHueTurn.value) * HUE_EASE;
     // the wordmark (the wall only): 4 bars in every 8 of a song, always in its quiet parts and when no song plays,
     // never on a drop; fading in and out
     if (u.uLogo) {

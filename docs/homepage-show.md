@@ -905,3 +905,14 @@ even ones (turning each bar, each beat at a peak). The wall between the fins dim
 swap in the mainstage sets' peaks (every genre) and EDM grooves; the lighting desk's MAINSTAGE FINS panel holds
 one by hand (`look.screenVisual`; null hands it back to the song). God rays strength: 0.25.
 
+### More fin cues, colours and the screen strobe (Dec 2026)
+
+- `finchase` (26): a chaser out from the wall and back, mirrored, with a two-fin tail; a fin a beat, two at a peak.
+- `screenstrobe` (27): every screen flashing on the beat (white and palette colours), one flash a beat at most. In
+  songs: the last 2 beats of each 32-beat phrase at a peak, on every stage; also on the desk.
+- Colours: `pal6` gives six colours from the show's two (each turned 120° and 240° round the colour wheel) for the
+  fin cues and the strobe; `hueTurnFor` turns every screen visual's colours each 32-beat phrase during a song
+  (0, +120°, 0, -120°, eased). Outside a song the colours stay as set.
+- Coverage: every genre (uploads use the genre picked for them) has all the fin cues in its peaks and the chaser in
+  its builds and grooves; none in breakdowns and quiet parts. A stage without fins skips them.
+

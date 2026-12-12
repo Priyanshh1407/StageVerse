@@ -360,6 +360,42 @@ describe('the mainstage fin cues', async () => {
         const grooves = over('edm', 0.3, 32);
         expect(grooves.has('finrandom') && grooves.has('finoddeven')).toBe(true);
     });
+    it('every song on the mainstage gets them, any genre (an upload uses the genre picked for it)', () => {
+        expect(MAINSTAGE_VISUALS.indexOf('finchase')).toBe(26);
+        const fins = ['finswap', 'finrandom', 'finoddeven', 'finchase'];
+        for (const genre of ['edm', 'rap', 'pop', 'bollywood', undefined]) {
+            const peaks = over(genre, 1, 16);
+            for (const v of fins) expect(peaks.has(v)).toBe(true);
+            expect(over(genre, 0.5, 16).has('finchase')).toBe(true);   // builds
+            expect(over(genre, 0.3, 32).has('finchase')).toBe(true);   // grooves
+            // (calm parts stay calm: no fin cues in breakdowns and quiet parts)
+            for (const crowd of [0.15, 0.12]) for (const v of fins) expect(over(genre, crowd, 64).has(v)).toBe(false);
+        }
+    });
+    it('has a screen strobe: on the desk on any stage, and in songs only the last 2 beats of each 32-beat phrase at a peak', () => {
+        expect(MAINSTAGE_VISUALS.indexOf('screenstrobe')).toBe(27);
+        const at = (set, look) => MAINSTAGE_VISUALS[visualFor(look, set, { fins: set === 'mainstage' }).index];
+        for (const set of ['mainstage', 'desert']) {
+            expect(at(set, { crowd: 0.3, beatPos: 4, screenVisual: 'screenstrobe' })).toBe('screenstrobe');
+            for (const genre of ['edm', 'rap', 'pop', 'bollywood']) {
+                expect(at(set, { crowd: 1, beatPos: 30, songGenre: genre })).toBe('screenstrobe');
+                expect(at(set, { crowd: 1, beatPos: 31.5, songGenre: genre })).toBe('screenstrobe');
+                expect(at(set, { crowd: 1, beatPos: 29.9, songGenre: genre })).not.toBe('screenstrobe');
+                expect(at(set, { crowd: 1, beatPos: 32, songGenre: genre })).not.toBe('screenstrobe');
+                // (never outside a peak, never without a song)
+                for (const crowd of [0.12, 0.3, 0.5]) expect(at(set, { crowd, beatPos: 30, songGenre: genre })).not.toBe('screenstrobe');
+            }
+            expect(at(set, { crowd: 1 })).not.toBe('screenstrobe');
+        }
+    });
+    it('turns the screen colours round the wheel each 32-beat phrase in a song, not outside one', async () => {
+        const { hueTurnFor } = await import('@/components/home/stage/festival/mainstageVisuals');
+        expect(hueTurnFor({})).toBe(0);
+        expect(hueTurnFor({ beatPos: 10 })).toBe(0);
+        expect(hueTurnFor({ beatPos: 40 })).toBeCloseTo(2.0944);
+        expect(hueTurnFor({ beatPos: 70 })).toBe(0);
+        expect(hueTurnFor({ beatPos: 100 })).toBeCloseTo(-2.0944);
+    });
     it('never on the desert', () => {
         for (const genre of ['pop', 'bollywood', 'edm']) {
             for (const crowd of [0.12, 0.3, 0.5, 1]) {
@@ -380,7 +416,7 @@ describe('the mainstage fin cues', async () => {
         expect(STAGES.warehouse.visuals.fins).toBeUndefined();
     });
     it('are skipped on a stage without fins (the warehouse plays the mainstage set)', () => {
-        const fin = new Set(['finswap', 'finrandom', 'finoddeven']);
+        const fin = new Set(['finswap', 'finrandom', 'finoddeven', 'finchase']);
         for (const genre of ['edm', 'rap', 'pop', 'bollywood']) {
             for (const crowd of [0.3, 1]) {
                 for (let beatPos = 0; beatPos < 512; beatPos += 8) {

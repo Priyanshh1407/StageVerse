@@ -148,12 +148,15 @@ const STAGE_BUTTONS = [
 // Every special effect the desk fires, for the EVERYTHING row
 const ALL_EFFECTS = ['co2', 'co2Truss', 'confetti', 'streamers'];
 
-// the fin cues on the mainstage's LED fins (components/home/stage/festival/mainstageVisuals.js)
+// the screen cues: the fin cues on the mainstage's LED fins, and a strobe on every screen
+// (components/home/stage/festival/mainstageVisuals.js)
 const FIN_CUES = [
     { label: 'Auto', hint: 'from the song', value: null },
     { label: 'Random', hint: 'on the beat', value: 'finrandom' },
     { label: 'Odd / even', hint: 'taking turns', value: 'finoddeven' },
     { label: 'Swap', hint: 'two colours', value: 'finswap' },
+    { label: 'Chase', hint: 'out and back', value: 'finchase' },
+    { label: 'Strobe', hint: 'every screen', value: 'screenstrobe' },
 ];
 
 /**
@@ -284,9 +287,9 @@ export default function LightingDesk({ open, onOpenChange, desk, counts, manual,
                 </Panel>
             </div>
 
-            {/* The mainstage's fins (its twelve LED fins as lights; Auto: the song's own choice) */}
-            <Panel title="MAINSTAGE FINS" className="mt-2">
-                <div className="grid grid-cols-4 gap-1">
+            {/* The screens: the mainstage's twelve LED fins as lights, and a strobe on every screen (Auto: the song's choice) */}
+            <Panel title="SCREENS · MAINSTAGE FINS" className="mt-2">
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1">
                     {FIN_CUES.map((c) => (
                         <Key key={c.label} on={(desk.screenVisual ?? null) === c.value} onClick={() => set({ screenVisual: c.value })}>
                             {c.label}<span className="block text-xs font-normal opacity-70">{c.hint}</span>
