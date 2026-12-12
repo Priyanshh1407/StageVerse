@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import ShowPost, { CameraShake } from './ShowPost';
+import HighPost from './HighPost';
 import Fixtures from './Fixtures';
 import Strobes from './Strobes';
 import LedWall from './LedWall';
@@ -230,7 +231,7 @@ function Warm({ part, children }) {
     return <group ref={group} visible={ready}>{children}</group>;
 }
 
-export default function StageScene({ beams, bloom, look, events = [], lasers = 40, blinders = 8, screen, font, logoFonts, effects = 'low', control }) {
+export default function StageScene({ beams, bloom, high = false, look, events = [], lasers = 40, blinders = 8, screen, font, logoFonts, effects = 'low', control }) {
     const dressed = useAfterFirstFrames();
     const truss = useMemo(() => createTrussGeometry(), []);
     const backdrop = useMemo(() => createBackdropMaterial(), []);
@@ -299,6 +300,8 @@ export default function StageScene({ beams, bloom, look, events = [], lasers = 4
             {/* the glow, grade, vignette, grain and anti-aliasing (ShowPost) */}
             <CameraShake look={look} control={control} />
             {bloom && <ShowPost look={look} blinders={blinders} control={control} />}
+            {/* stronger machines: god rays and the background blur (HighPost) */}
+            {high && !bloom && <HighPost look={look} control={control} />}
         </>
     );
 }

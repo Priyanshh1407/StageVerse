@@ -876,3 +876,23 @@ A UX pass so a first-time visitor (often coming from a social media link) gets t
 
 ### Note on the test pages
 - `r3f-perf` crashed Turbopack's development build ("invalid utf-8 ... source map"); the festival test pages use their own FPS counter instead.
+
+## The cinema finish for stronger machines (Dec 2026)
+
+On the top quality tier (tier 2: a discrete GPU, not a phone) with Effects: Full, the homepage adds a finish
+(components/home/stage/HighPost.jsx, its settings and pure helpers in highFinish.js):
+
+- **Smoother edges**: the canvas renders at 2x with 4x multisampling.
+- **God rays**: a screen-space pass that smears the LED wall's bright light (above a threshold, only inside the
+  wall's outline on screen) outward from the wall's centre, as strong as the wall is lit; off at the stages on the
+  grounds.
+- **Background blur**: depth of field focused on the performer, eased in when the show camera is within about
+  30 m of the stage during a song (full at 18 m), lighter than the first preview; never in Walk or the artist's
+  view.
+- **Colour**: the stage's shaders get a one-line colour fix so the composer keeps their blacks (FIX_LOG BUG-60).
+
+Who gets it: `highCapable(tier)` (tier 2, or `?quality=high`; never with `?quality=off`), then Effects: Full and
+the visitor's choice on the lighting desk ("Cinema finish", RIG panel, kept in localStorage `sv-high`; shown only
+on a capable machine, lib/show/highSetting.js). It turns off with the frame-rate step-down unless forced by
+`?quality=high`. `?fps=1` shows a frame-rate readout.
+

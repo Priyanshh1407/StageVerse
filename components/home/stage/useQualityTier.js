@@ -32,11 +32,35 @@ function hasWebGL() {
     }
 }
 
-/** Decisions that need no measuring: ?tier= override, "reduce motion", no WebGL. */
+/**
+ * The stronger-machine finish (god rays, background blur, smoother edges): on by itself on tier 2 with Effects:
+ * Full. ?quality=high turns it on anywhere (tier 2), ?quality=off turns it off, for testing and comparing.
+ * Returns 'high', 'off' or null (decided by the tier).
+ */
+export function qualityForced() {
+    if (typeof window === 'undefined') return null;
+    const q = new URLSearchParams(window.location.search).get('quality');
+    return q === 'high' || q === 'off' ? q : null;
+}
+
+/** Whether this machine runs the stronger-machine finish at all: the top tier, or ?quality=high (not ?quality=off). */
+export function highCapable(tier) {
+    const forced = qualityForced();
+    if (forced === 'off') return false;
+    return forced === 'high' || tier === 2;
+}
+
+/** Whether the finish runs now: a capable machine, Effects: Full, and not turned off on the lighting desk. */
+export function highQuality(tier, full, wanted = true) {
+    return highCapable(tier) && full && wanted;
+}
+
+/** Decisions that need no measuring: ?tier= override, ?quality=high, "reduce motion", no WebGL. */
 function quickDecision() {
     if (typeof window === 'undefined') return null;
     const forced = new URLSearchParams(window.location.search).get('tier');
     if (['0', '1', '2'].includes(forced)) return Number(forced);
+    if (qualityForced() === 'high' && hasWebGL()) return 2;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !hasWebGL()) return 0;
     return null; // needs the GPU benchmark
 }

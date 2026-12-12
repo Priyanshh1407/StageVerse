@@ -972,20 +972,27 @@ function ShowExperience({ events = [], isPhone = false }) {
                 {showOverlays && (
                     <div className="absolute inset-0 pointer-events-none text-white">
                         {/* Welcome banner, framed in the gate's doorway like a lit sign inside */}
-                        <Fade show={phase === 'outside' && introDone} className="flex-col items-center justify-end text-center px-4 pb-[18vh]">
-                            <div className="relative px-6 sm:px-10 py-4 sm:py-5 bg-[#071226]/90 border-y border-purple-300/50">
-                                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-wide text-amber-100">
-                                    WELCOME TO STAGEVERSE
+                        <Fade show={phase === 'outside' && introDone} className="flex-col items-start justify-end text-left px-6 sm:px-[6vw] pb-[10vh]">
+                            {/* the welcome: a poster corner, bottom left over a dark fade, the gate and the stage left in view */}
+                            <div className="absolute inset-x-0 bottom-0 h-[45vh] bg-gradient-to-t from-black/85 to-transparent" aria-hidden />
+                            <div className="relative max-w-md">
+                                <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#ffb000]">GATES OPEN · 4 STAGES · 12 SHOWS</p>
+                                <h1 className="mt-2 text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.95] text-white">
+                                    Welcome to<br />StageVerse
                                 </h1>
-                                <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-white/90">Find shows, vote on the setlist and run the production: one place for fans, artists, organizers and crew.</p>
+                                <p className="mt-3 max-w-sm text-sm sm:text-base text-slate-200">Pick a song and the lights play to it. Or find a real show, vote on its setlist and follow the crew behind it.</p>
+                                <div className="pointer-events-auto mt-5 flex flex-wrap gap-3">
+                                    <button type="button" onClick={() => control.current.step?.(1)}
+                                        className="min-h-11 rounded-md bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-5 text-sm font-bold text-black hover:brightness-110">
+                                        Walk in
+                                    </button>
+                                    <button type="button" onClick={skipToEvents}
+                                        className="min-h-11 rounded-md border border-white/30 bg-black/50 px-5 text-sm font-bold text-white hover:bg-white/15">
+                                        Find events
+                                    </button>
+                                </div>
+                                <p className="mt-3 flex items-center gap-1.5 text-xs text-white/75">Scroll or press <kbd className="rounded border border-white/30 bg-white/10 px-1.5 font-mono text-[11px] leading-5">↑</kbd><kbd className="rounded border border-white/30 bg-white/10 px-1.5 font-mono text-[11px] leading-5">↓</kbd> to move through the show</p>
                             </div>
-                            <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-3">
-                                <button type="button" onClick={skipToEvents}
-                                    className="min-h-12 rounded-md border border-white/30 bg-black/50 px-6 font-bold text-white hover:bg-white/15">
-                                    Find events
-                                </button>
-                            </div>
-                            <p className="mt-3 flex items-center gap-1.5 text-xs text-white/75">Scroll or press <kbd className="rounded border border-white/30 bg-white/10 px-1.5 font-mono text-[11px] leading-5">↑</kbd><kbd className="rounded border border-white/30 bg-white/10 px-1.5 font-mono text-[11px] leading-5">↓</kbd> to move through the show</p>
                         </Fade>
 
                         <Fade show={phase === 'cues'} className="items-end justify-start p-6 sm:p-12 pb-24">

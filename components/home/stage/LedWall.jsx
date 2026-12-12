@@ -13,6 +13,8 @@ import { DECK_HEIGHT, SCREEN_Z } from './trussGeometry';
 const WALL = { width: 26, bottom: DECK_HEIGHT - 0.08, top: 13 }; // the bottom sits just into the deck, so no seam shows
 const WALL_H = WALL.top - WALL.bottom;
 const WALL_Y = (WALL.top + WALL.bottom) / 2;
+// the main wall's place and size (the god rays on stronger machines start from it: HighPost.jsx)
+export const MAIN_WALL = { position: [0, WALL_Y, SCREEN_Z], size: [WALL.width, WALL_H] };
 const SCREENS = [
     { key: 'main', position: [0, WALL_Y, SCREEN_Z], rotation: [0, 0, 0], size: [WALL.width, WALL_H], grid: [234, 109], text: true, seed: 0 },
     { key: 'left', position: [-14.25, WALL_Y, SCREEN_Z + 0.5], rotation: [0, 0.3, 0], size: [2.3, WALL_H], grid: [21, 105], text: false, seed: 3 },

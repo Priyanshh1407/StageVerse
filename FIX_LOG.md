@@ -654,3 +654,20 @@ two greys, hover zooms, emoji in toasts and stock copy ("the digital heartbeat o
   the other parts of the pass stay.
 - Warehouse walls: black panels with strips of light tiles (`room.walls: 'panels-strips'`).
 - About page numbers: real facts (4 stages, 12 demo shows, 173 lighting cues, 4 roles).
+
+### BUG-60 — The cinema finish washed the colours out (2026-12-12)
+- **Symptom**: with the new post-processing for stronger machines on, the whole stage looked milky: a grey floor,
+  a lilac sky, pale crowd colours.
+- **Wrong leads**: tone mapping (adding ACES in the composer, or leaving it out) and an 8-bit sRGB frame buffer
+  changed nothing. Comparisons from separate page loads also misled, because each landed on a different cue
+  (smoke and haze cues look grey anyway).
+- **Cause**: the stage's own shaders write colours ready for the screen. Drawn straight to the canvas that is
+  right, but inside the composer they are drawn into a buffer that is treated as linear and converted to sRGB at
+  the end, which brightened their darks a second time.
+- **Fix**: each such shader gets one line when the finish runs, `gl_FragColor =
+  linearToOutputTexel(sRGBTransferEOTF(gl_FragColor))`: no change on the screen, and the linear colour the
+  composer expects inside it (`patchShader`, components/home/stage/highFinish.js). Shaders that convert their own
+  colour and raw shaders are left alone.
+- **Proof**: the same moment with the finish on and off, flipped with the new desk switch; unit tests in
+  tests/unit/highFinish.test.js.
+

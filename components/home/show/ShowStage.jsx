@@ -6,7 +6,9 @@ import { PerformanceMonitor } from '@react-three/drei';
 import { easing } from 'maath';
 import * as THREE from 'three';
 import StageScene from '@/components/home/stage/StageScene';
-import { useQualityTier, TIER_SETTINGS } from '@/components/home/stage/useQualityTier';
+import { useQualityTier, TIER_SETTINGS, highQuality, highCapable, qualityForced } from '@/components/home/stage/useQualityTier';
+import { setHighCapable, useHighWanted } from '@/lib/show/highSetting';
+import { useFullEffects } from '@/lib/show/effectsSetting';
 import { ConcertLights } from '@/components/ConcertLights';
 import { AUDIENCE_FRAME, SHOTS } from '@/lib/show/shots';
 import { currentState, songTime } from './director';
@@ -294,13 +296,49 @@ function Director({ control, look }) {
 // once the festival grounds made the frame rate dip left every stage looking soft)
 const MAX_STEP = 1;
 const STEP_DPR = {};
+// smoother edges: the picture drawn at twice the screen's resolution and scaled down
+const HIGH_DPR = 2;
+
+/** ?fps=1 on the address: a small frame-rate readout in the corner (for comparing ?quality=high and off). */
+function showFps() {
+    return typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('fps') === '1';
+}
+
+function FpsReadout({ high }) {
+    const state = useRef({ frames: 0, since: 0, el: null });
+    useEffect(() => {
+        const el = document.createElement('div');
+        el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;background:#000c;color:#ffb000;font:600 12px ui-monospace,monospace;padding:4px 8px;border-radius:4px;pointer-events:none';
+        document.body.appendChild(el);
+        state.current.el = el;
+        return () => el.remove();
+    }, []);
+    useFrame(({ clock, gl }) => {
+        const st = state.current;
+        st.frames += 1;
+        const t = clock.elapsedTime;
+        if (t - st.since >= 0.5) {
+            if (st.el) st.el.textContent = `${Math.round(st.frames / (t - st.since))} FPS · quality ${high ? 'high' : 'normal'} · ${gl.getPixelRatio()}x`;
+            st.frames = 0; st.since = t;
+        }
+    });
+    return null;
+}
 
 function Stage3D({ tier, control, look, visible, counts, events, screen, font, logoFonts }) {
     const [step, setStep] = useState(0);
     const settings = TIER_SETTINGS[tier];
     const beams = counts.beams ?? settings.beams;
     const bloom = settings.bloom && step < 1;
-    const dpr = STEP_DPR[step] ?? settings.dpr;
+    // the stronger-machine finish (HighPost.jsx): god rays, background blur, and twice the resolution with 4x
+    // multisampling for smoother edges; the first thing the step-down drops
+    const full = useFullEffects();
+    const wanted = useHighWanted();
+    // (?quality=high holds even when slow, so it can be seen and compared on any machine)
+    const high = highQuality(tier, full, wanted) && (step < 1 || qualityForced() === 'high');
+    // (the lighting desk shows its switch for the finish only on a machine that runs it)
+    useEffect(() => { setHighCapable(highCapable(tier)); return () => setHighCapable(false); }, [tier]);
+    const dpr = high ? HIGH_DPR : STEP_DPR[step] ?? settings.dpr;
 
     return (
         <Canvas
@@ -315,7 +353,8 @@ function Stage3D({ tier, control, look, visible, counts, events, screen, font, l
         >
             <PerformanceMonitor flipflops={3} onDecline={() => setStep((s) => Math.min(s + 1, MAX_STEP))} />
             <Director control={control} look={look} />
-            <StageScene beams={beams} bloom={bloom} look={look} events={events} lasers={counts.lasers} blinders={counts.blinders} screen={screen} font={font} logoFonts={logoFonts} effects={tier >= 2 ? 'high' : 'low'} control={control} />
+            {showFps() && <FpsReadout high={high} />}
+            <StageScene beams={beams} bloom={bloom} high={high} look={look} events={events} lasers={counts.lasers} blinders={counts.blinders} screen={screen} font={font} logoFonts={logoFonts} effects={tier >= 2 ? 'high' : 'low'} control={control} />
         </Canvas>
     );
 }

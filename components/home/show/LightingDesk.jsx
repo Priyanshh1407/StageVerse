@@ -4,6 +4,7 @@ import { useState } from 'react';
 import DmxMonitor from './DmxMonitor';
 import { FEATURES } from '@/lib/features';
 import { BEAM_COUNTS } from '@/components/home/stage/useQualityTier';
+import { setHighWanted, useHighCapable, useHighWanted } from '@/lib/show/highSetting';
 import { Settings2, Music, Play, Square, RotateCcw, X } from 'lucide-react';
 
 // The basic lighting palette (what a console's colour picker offers), plus a custom picker
@@ -147,6 +148,22 @@ const STAGE_BUTTONS = [
 // Every special effect the desk fires, for the EVERYTHING row
 const ALL_EFFECTS = ['co2', 'co2Truss', 'confetti', 'streamers'];
 
+/**
+ * The stronger-machine finish (god rays, background blur, smoother edges): only on a machine that runs it. Off gives
+ * a smoother frame rate; remembered in the browser.
+ */
+function HighQualitySwitch() {
+    const capable = useHighCapable();
+    const on = useHighWanted();
+    if (!capable) return null;
+    return (
+        <div className="mt-2 border-t border-white/10 pt-2">
+            <Key on={on} onClick={() => setHighWanted(!on)}>Cinema finish: {on ? 'on' : 'off'}</Key>
+            <p className="mt-1 text-[11px] leading-snug text-slate-400">God rays, background blur and smoother edges. For a smoother frame rate, turn this off.</p>
+        </div>
+    );
+}
+
 export default function LightingDesk({ open, onOpenChange, desk, counts, manual, onChange, onCounts, onMomentary, onResume, onDrop, onEffect, onEffectHold, onFirework, onFinale, fwOptions, onFwOptions, song, look }) {
     const [monitor, setMonitor] = useState(false);
     if (!open) {
@@ -255,6 +272,7 @@ export default function LightingDesk({ open, onOpenChange, desk, counts, manual,
                         <Key on={desk.house > 0.05} onClick={() => set({ house: desk.house > 0.05 ? 0 : 1 })}>House lights</Key>
                         <Key on={desk.blinder > 0.05} onClick={() => set({ blinder: desk.blinder > 0.05 ? 0 : 1 })}>Blinders on</Key>
                     </div>
+                    <HighQualitySwitch />
                 </Panel>
             </div>
 

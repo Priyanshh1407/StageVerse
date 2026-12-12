@@ -440,6 +440,30 @@ Production build (`npm run build`, `npm start`). Headphones for the sound checks
    guestlist notifications have no emoji.
 6. **Unchanged on purpose**: the stock photos, the black fades over pictures, live/loading/warning pulses.
 
+## 10i. The cinema finish for stronger machines and the new welcome card (Dec 12, 2026)
+1. **Welcome card**: open `/` in a fresh tab and wait for the opening flight to land. A smaller card sits bottom
+   left over a dark fade: "GATES OPEN · 4 STAGES · 12 SHOWS", "Welcome to StageVerse", one line of text, "Walk in"
+   (moves to the next section) and "Find events", and the arrow-key hint. The gate and the stage stay in view. On a
+   phone the card fills the bottom of the screen.
+2. **Cinema finish (god rays, background blur, smoother edges)**: on by default on the top quality tier (a
+   discrete graphics card, not a phone) with Effects: Full. To see it on any machine, open `/?quality=high&fps=1`;
+   to compare, `/?quality=off&fps=1`. The yellow readout in the bottom-left corner shows the frame rate, the
+   quality (high or normal) and the resolution (2x or 1x).
+   - smoother edges: the truss bracing and thin lines are cleaner at 2x;
+   - god rays: soft shafts spread out from the bright logo and text on the main LED wall, stronger when the wall
+     is lit up, none at the stages on the grounds;
+   - background blur: play a song; when the show camera comes close to the stage (closer than about 30 m) the
+     background softens and the performer stays sharp. None in wide shots, Walk or the artist's view.
+   - colours: the blacks stay black and the colours stay as deep as with the finish off (compare the same moment
+     with the desk switch below).
+3. **The switch on the desk**: with the finish running, open the Lighting desk; in RIG, "Cinema finish: on"
+   with the line "God rays, background blur and smoother edges. For a smoother frame rate, turn this off." Click
+   it: the picture drops to the normal finish at once and the frame rate goes up. Reload: the choice is kept.
+   On a machine that does not run the finish (`/?quality=off`, or a laptop on the normal tier) the switch is not
+   shown at all.
+4. **Slow machines**: without `?quality=high` the finish turns itself off if the frame rate drops (the same
+   step-down as before). `?quality=high` keeps it on even when slow, for testing only.
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.
