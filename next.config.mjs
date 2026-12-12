@@ -2,6 +2,24 @@
 const nextConfig = {
   /* config options here */
   reactCompiler: true,
+  // (no "X-Powered-By: Next.js" banner telling scanners what the site runs on)
+  poweredByHeader: false,
+  // Browser security headers on every page: no framing by other sites (clickjacking), no guessing a file's type,
+  // only the origin sent to other sites, and no camera, microphone or location (the site uses none of them)
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ];
+  },
   experimental: {
     agentUpgrade: "security",
   },
@@ -26,14 +44,8 @@ const nextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'http', // Note: Google user content sometimes uses http or https
+        protocol: 'https', // (https only: Google serves profile pictures over https)
         hostname: '*.googleusercontent.com', // Wildcard handles lh3, lh4, etc.
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https', 
-        hostname: '*.googleusercontent.com', 
         port: '',
         pathname: '/**',
       },

@@ -1,4 +1,17 @@
 import * as THREE from 'three';
+import mainstageLayout from '@/lib/show/stages/mainstageLayout.js';
+
+// The fins' real outlines (the right-hand six, inside out, five corners each; the left-hand fins mirror them): the fin
+// cues light whole fins, which lean outward more the further out they stand, so no fixed columns fit them
+const FIN_OUTLINES = mainstageLayout.meta.finOutlines;
+const FIN_CORNERS = FIN_OUTLINES[0].length;
+const FIN_GLSL = `
+    #define FIN_COUNT ${FIN_OUTLINES.length}
+    #define FIN_CORNERS ${FIN_CORNERS}
+    const vec2 FIN_PTS[${FIN_OUTLINES.length * FIN_CORNERS}] = vec2[${FIN_OUTLINES.length * FIN_CORNERS}](${FIN_OUTLINES.flat().map(([x, y]) => `vec2(${x.toFixed(3)}, ${y.toFixed(3)})`).join(', ')});
+`;
+// the visuals that light the fins one by one: only on a stage that has them (stage.visuals.fins)
+const FIN_VISUALS = new Set(['finswap', 'finrandom', 'finoddeven']);
 
 // The mainstage's screen content: the LED wall, the twelve fins and the crown play one picture together,
 // centred on the DJ (positions in metres on the stage, so the whole structure is one canvas), the way an EDM
@@ -22,7 +35,7 @@ import * as THREE from 'three';
 //  14 heartbeat   a double pulse spreading from the crown on every beat (builds)
 //  15 countdown   4, 3, 2, 1 on the beats of each bar with a ring filling round it (not played: the developer removed it)
 //  16 liquid      a liquid-metal ripple in the show's colours
-//  17 finswap     the fins (columns 4.6 m apart) swapping the show's two colours on every beat
+//  17 finswap     the fins swapping the show's two colours on every beat (odd and even)
 // The desert stage's own (pop and Bollywood; the song title is drawn on its wall as text, StageLedWall):
 //  18 sunset      a desert sun setting over the dunes, the sky in the show's colours
 //  19 palms       palm silhouettes against a sun that pulses on the beat
@@ -108,9 +121,9 @@ const FALLBACK = { mainstage: 'edm', desert: 'pop' };
  * The visual to play for a look (an index into MAINSTAGE_VISUALS), and how energetic it should move (0..1), on a
  * stage's set ('mainstage' or 'desert') for the song's genre (look.songGenre).
  */
-export function visualFor(look, stageSet = 'mainstage') {
+export function visualFor(look, stageSet = 'mainstage', { fins = true } = {}) {
     // (set by hand: the lighting desk's fin buttons, a stage's test page; null: back to the music's choice)
-    if (look.screenVisual != null) return { index: V[look.screenVisual] ?? look.screenVisual, energy: look.crowd ?? 0.5 };
+    if (look.screenVisual != null && (fins || !FIN_VISUALS.has(look.screenVisual))) return { index: V[look.screenVisual] ?? look.screenVisual, energy: look.crowd ?? 0.5 };
     // (the drop: the glitch on the mainstage, the paint wash bursting on the desert)
     if ((look.dropFx ?? 0) > 0.3) return { index: stageSet === 'desert' ? V.paint : V.glitch, energy: 1 };
     const crowd = look.crowd ?? ((look.intensity ?? 1) >= 1.2 ? 1 : (look.intensity ?? 1) >= 0.8 ? 0.4 : 0.12);
@@ -119,7 +132,10 @@ export function visualFor(look, stageSet = 'mainstage') {
     const sets = stage[look.songGenre] ?? stage[FALLBACK[stageSet] ?? 'edm'];
     const chosen = sets[part];
     const beat = look.beatPos ?? 0;
-    return { index: chosen.list[Math.floor(beat / chosen.every) % chosen.list.length], energy: crowd };
+    let turn = Math.floor(beat / chosen.every);
+    // (a stage without fins, the warehouse on the mainstage's set: a fin cue's turn goes to the next visual)
+    if (!fins) for (let k = 0; k < chosen.list.length && FIN_VISUALS.has(MAINSTAGE_VISUALS[chosen.list[turn % chosen.list.length]]); k++) turn++;
+    return { index: chosen.list[turn % chosen.list.length], energy: crowd };
 }
 /** The mainstage's choice (kept for the callers that name it). */
 export const mainstageVisualFor = (look) => visualFor(look, 'mainstage');
@@ -135,6 +151,8 @@ export const VISUALS_GLSL = /* glsl */ `
     uniform float uScale;
     uniform vec3 uColorA;
     uniform vec3 uColorB;
+    uniform float uFinScreen;  // 1: drawing the fin screens (the fin cues light them), 0: the wall, a stage without fins
+${FIN_GLSL}
 
     float vh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float vn(vec2 p) {
@@ -324,20 +342,41 @@ export const VISUALS_GLSL = /* glsl */ `
         vec3 metal = mix(vec3(0.25, 0.27, 0.32), vec3(0.9), 0.5 + 0.5 * sin(v));
         return metal * 0.35 * mix(vec3(1.0), uColorA, 0.5) + mix(uColorA, uColorB, 0.5 + 0.5 * sin(v * 0.7)) * 0.35 + vec3(spec) * 1.2;
     }
-    vec3 finswap(vec2 w, float kick) {
-        // columns 4.6 m apart, as the fins stand (the first centred 16.5 m out), odd and even swapping on the beat
-        float id = floor((abs(w.x) - 14.2) / 4.6);
-        float swap = mod(id + floor(uBeat), 2.0);
-        vec3 c = swap > 0.5 ? uColorA : uColorB;
-        return abs(w.x) < 14.2 ? mix(uColorA, uColorB, 0.5) * 0.22 * (0.6 + kick) : c * (1.0 + 0.6 * kick);
+    // Which fin a point of the screens is on (0 next to the wall … 5 outermost, the same on both sides), by the fins'
+    // real outlines; -1: not on a fin (the wall, the crown) or not drawing the fins. (Each LED is sampled at its
+    // centre, so one up to 0.35 m outside an outline still counts: the fins' edge LEDs.)
+    float finAt(vec2 w) {
+        if (uFinScreen < 0.5) return -1.0;
+        vec2 q = vec2(abs(w.x), w.y);
+        float best = -1.0;
+        float bestD = 0.35;
+        for (int k = 0; k < FIN_COUNT; k++) {
+            bool inside = false;
+            float d = 1e9;
+            for (int j = 0; j < FIN_CORNERS; j++) {
+                vec2 a = FIN_PTS[k * FIN_CORNERS + j];
+                vec2 b = FIN_PTS[k * FIN_CORNERS + (j + 1) % FIN_CORNERS];
+                if ((a.y > q.y) != (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y + 1e-6) + a.x) inside = !inside;
+                d = min(d, segDist(q, a, b));
+            }
+            if (inside) return float(k);
+            if (d < bestD) { bestD = d; best = float(k); }
+        }
+        return best;
     }
-    // the fins as lights: which fin (0 nearest the wall, outward; the wall between them: -1 and below)
-    float finId(vec2 w) { return floor((abs(w.x) - 14.2) / 4.6); }
     vec3 finWall(float kick) { return mix(uColorA, uColorB, 0.5) * 0.12 * (0.6 + kick); }
+    vec3 finswap(vec2 w, float kick) {
+        // odd and even fins swapping the two colours on the beat
+        float id = finAt(w);
+        if (id < 0.0) return mix(uColorA, uColorB, 0.5) * 0.22 * (0.6 + kick);
+        vec3 c = mod(id + floor(uBeat), 2.0) > 0.5 ? uColorA : uColorB;
+        return c * (1.0 + 0.6 * kick);
+    }
     vec3 finrandom(vec2 w, float kick) {
-        if (abs(w.x) < 14.2) return finWall(kick);
+        float fin = finAt(w);
+        if (fin < 0.0) return finWall(kick);
         // each side picks its own (the right side's fins numbered on from the left's)
-        float id = finId(w) + (w.x < 0.0 ? 0.0 : 7.0);
+        float id = fin + (w.x < 0.0 ? 0.0 : 7.0);
         float rate = uEnergy > 0.85 ? 2.0 : uEnergy > 0.4 ? 1.0 : 0.5;
         float tick = floor(uBeat * rate);
         float share = 0.25 + 0.5 * clamp(uEnergy, 0.0, 1.0);
@@ -347,10 +386,11 @@ export const VISUALS_GLSL = /* glsl */ `
         return c * (on * hit * (1.0 + 0.4 * kick) + 0.03);
     }
     vec3 finoddeven(vec2 w, float kick) {
-        if (abs(w.x) < 14.2) return finWall(kick);
+        float fin = finAt(w);
+        if (fin < 0.0) return finWall(kick);
         float rate = uEnergy > 0.85 ? 1.0 : 0.25;
         float turn = mod(floor(uBeat * rate), 2.0);
-        float on = 1.0 - abs(mod(finId(w), 2.0) - turn);
+        float on = 1.0 - abs(mod(fin, 2.0) - turn);
         vec3 c = turn > 0.5 ? uColorA : uColorB;
         return c * (on * (1.0 + 0.6 * kick) + 0.03);
     }
@@ -465,12 +505,13 @@ export function visualsUniforms(centre, scale) {
         uTime: { value: 0 }, uBeat: { value: 0 }, uPulse: { value: 0 }, uStrobe: { value: 0 }, uEnergy: { value: 0.5 },
         uVis: { value: V.plasma }, uCentre: { value: new THREE.Vector2(...centre) }, uScale: { value: scale },
         uColorA: { value: new THREE.Color('#19d9ff') }, uColorB: { value: new THREE.Color('#ff3df2') },
+        uFinScreen: { value: 0 },
     };
 }
 
 /** Each frame: the visual, the beat and the strobe frame from the look (the colours and time are set by the caller). */
-export function driveVisuals(u, target, clock, stageSet = 'mainstage') {
-    const { index, energy } = visualFor(target, stageSet);
+export function driveVisuals(u, target, clock, stageSet = 'mainstage', fins = false) {
+    const { index, energy } = visualFor(target, stageSet, { fins });
     u.uVis.value = index;
     u.uEnergy.value += (energy - u.uEnergy.value) * 0.05;
     u.uBeat.value = target.beatPos ?? clock * 2;

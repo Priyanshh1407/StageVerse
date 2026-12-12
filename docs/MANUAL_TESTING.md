@@ -476,6 +476,15 @@ Production build (`npm run build`, `npm start`). Headphones for the sound checks
    The chosen button lights; Resume show hands it back to the song.
 4. **God rays**: with `/?quality=high`, the shafts off the LED wall's logo are softer than before (0.25, was 0.35).
 
+## 10k. Fins by their real shape, and the security fixes (Dec 12, 2026)
+1. **Fins**: `/lab/mainstage?visual=finoddeven&look=Calm&view=house&panel=0`: every other fin lights whole,
+   following its lean, then the others; the wall's edge stays dark. Same with `visual=finrandom` and `finswap`.
+2. **Headers**: in the browser's dev tools (Network, the page request) the response has X-Frame-Options: DENY,
+   X-Content-Type-Options: nosniff, Referrer-Policy and Permissions-Policy, and no X-Powered-By.
+3. **Contact form**: `/contact` still sends a normal message. A bad email shows "Invalid email". Send 4 quickly:
+   the 4th says "Too many requests".
+4. **Tickets**: as a fan, buy 1 to 10 tickets as before; the order works and the count goes up.
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

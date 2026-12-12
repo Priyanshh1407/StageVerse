@@ -205,7 +205,7 @@ export function StageScreens({ stage, look }) {
                 vertexShader: SCREEN_VERTEX,
                 fragmentShader: VISUALS_SCREEN_FRAGMENT,
                 toneMapped: false,
-                uniforms: { ...visualsUniforms(stage.visuals.centre, stage.visuals.scale), uLevel: { value: 0 }, uPitch: { value: 0.22 } },
+                uniforms: { ...visualsUniforms(stage.visuals.centre, stage.visuals.scale), uLevel: { value: 0 }, uPitch: { value: 0.22 }, uFinScreen: { value: stage.visuals.fins ? 1 : 0 } },
             });
         }
         return new THREE.ShaderMaterial({
@@ -227,7 +227,7 @@ export function StageScreens({ stage, look }) {
         const u = mesh.current.material.uniforms;
         clock.current += delta;
         u.uTime.value = clock.current;
-        if (stage.visuals) driveVisuals(u, target, clock.current, stage.visuals.set);
+        if (stage.visuals) driveVisuals(u, target, clock.current, stage.visuals.set, stage.visuals.fins ?? false);
         else {
             u.uBeat.value = target.beatPos ?? clock.current * 2;
             u.uPulse.value = target.pulse ?? 0;

@@ -671,3 +671,35 @@ two greys, hover zooms, emoji in toasts and stock copy ("the digital heartbeat o
 - **Proof**: the same moment with the finish on and off, flipped with the new desk switch; unit tests in
   tests/unit/highFinish.test.js.
 
+### BUG-61 — The fin cues ignored the fins' real shape (2026-12-12)
+- **Symptom**: with the fin cues (random fins, odd/even, the fin swap) a lit stripe cut diagonally across the
+  fins, and the LED wall's outer edge lit up as if it were the first fin.
+- **Cause**: the shader picked a fin by fixed vertical columns 4.6 m apart, but each fin is a five-sided panel that
+  leans outward more the further out it stands (1.9 m to 6.4 m at the tip); the wall's edge also overlaps the first
+  fin's outline.
+- **Fix**: the fins' real outlines come from the stage layout (`meta.finOutlines`) into the shader, which tests
+  each LED against them (`finAt`); only the fin screens use it (`uFinScreen`), so the wall and the crown never take
+  the fin pattern. A stage without fins (the warehouse, on the mainstage's set) skips the fin cues.
+
+### SEC-12 — Security sweep: no injected code found; orders, contact and headers hardened (2026-12-12)
+- **Checked for hijack code**: no active git hooks, no unusual git config, no install-time scripts of the project's
+  own, no editor auto-run tasks; every source file (tracked and ignored, 550) scanned for eval, dynamic Function,
+  shell execution, obfuscated base64 or hex, hidden Unicode and unknown hosts: none. Every outside host is
+  expected (images, maps, Groq, Cloudinary). No secret has ever been committed (full history checked);
+  `.env.local` was never tracked. All 864 packages come from the official npm registry; the install scripts in
+  dependencies were read (a no-op echo, core-js's banner, version checks). `experimental.agentUpgrade` in
+  next.config is a real Next.js option, added by the Next 16.4.6 upgrade. `private/slim-chat.py` is the local
+  chat-file shrinker (no network). One stray byte-order mark removed (StageLasers.jsx).
+- **Orders** (`/api/orders`): the quantity was never validated, so a signed-in fan could send `-50` and lower a
+  tier's sold count, reopen a sold-out tier and get a negative total. Now 1 to 10 whole tickets, real ids, a
+  bounded name (`orderCreateSchema`), 10 orders a minute per user, and a bad or expired login answers 401.
+- **Contact form** (`/api/contact`, public): stored anything sent. Now bounded text, a real-looking email
+  (`contactSchema`), 3 then 1 a minute per visitor, and only a confirmation is sent back.
+- **Headers**: no framing by other sites (X-Frame-Options and frame-ancestors), nosniff, a strict referrer
+  policy, camera, microphone and location off, no X-Powered-By. Plain-http Google images dropped.
+- **Dependencies**: `npm audit fix` (no breaking changes) fixed mongodb, ws/engine.io (Socket.IO), dompurify and
+  cross-spawn. Left: xlsx (no fix released; write-only use, SEC-07) and an old mongodb inside the test-only
+  in-memory database. Tests in tests/unit/requestSafety.test.js.
+- **Not changed (noted)**: the ticket sale reads then saves the event, so two buyers at the same instant could
+  oversell the last tickets; an atomic update would close it.
+

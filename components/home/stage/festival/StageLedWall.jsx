@@ -99,7 +99,7 @@ export default function StageLedWall({ screens: SCREENS, look, events = [], scre
             u.uStars.value += ((target.stars ?? 0.2) - u.uStars.value) * ease;
             u.uTextMix.value = Math.min(1, u.uTextMix.value + delta * 1.6); // ~0.6 s crossfade
             if (visuals) {
-                driveVisuals(u, target, u.uTime.value, visuals.set);
+                driveVisuals(u, target, u.uTime.value, visuals.set, visuals.fins ?? false);
                 // (while the title is up it stays in front of the visuals, whatever the wordmark's turns)
                 if (titleShown.current && u.uLogo) u.uLogo.value += (1 - u.uLogo.value) * 0.1;
                 u.uLocal?.value.copy(mesh.matrix);

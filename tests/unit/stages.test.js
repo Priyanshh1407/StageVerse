@@ -368,6 +368,28 @@ describe('the mainstage fin cues', async () => {
             }
         }
     });
+    it('light the fins by their real leaning outlines, not fixed columns', async () => {
+        const { default: layout } = await import('@/lib/show/stages/mainstageLayout.js');
+        const outlines = layout.meta.finOutlines;
+        expect(outlines).toHaveLength(6);
+        for (const o of outlines) expect(o).toHaveLength(5);
+        // each fin leans outward more than the one inside it (the tip further out than the foot's centre)
+        const lean = outlines.map((o) => o[3][0] - (o[0][0] + o[1][0]) / 2);
+        for (let k = 1; k < lean.length; k++) expect(lean[k]).toBeGreaterThan(lean[k - 1]);
+        expect(STAGES.mainstage.visuals.fins).toBe(true);
+        expect(STAGES.warehouse.visuals.fins).toBeUndefined();
+    });
+    it('are skipped on a stage without fins (the warehouse plays the mainstage set)', () => {
+        const fin = new Set(['finswap', 'finrandom', 'finoddeven']);
+        for (const genre of ['edm', 'rap', 'pop', 'bollywood']) {
+            for (const crowd of [0.3, 1]) {
+                for (let beatPos = 0; beatPos < 512; beatPos += 8) {
+                    expect(fin.has(MAINSTAGE_VISUALS[visualFor({ crowd, beatPos, songGenre: genre }, 'mainstage', { fins: false }).index])).toBe(false);
+                }
+            }
+        }
+        expect(MAINSTAGE_VISUALS[visualFor({ crowd: 1, beatPos: 0, screenVisual: 'finrandom' }, 'mainstage', { fins: false }).index]).not.toBe('finrandom');
+    });
     it('can be held by hand (the desk), and null hands it back to the song', () => {
         const name = (look) => MAINSTAGE_VISUALS[visualFor(look, 'mainstage').index];
         expect(name({ crowd: 1, beatPos: 0, screenVisual: 'finrandom' })).toBe('finrandom');

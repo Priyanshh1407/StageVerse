@@ -4,29 +4,38 @@ import Order from "@/models/Order";
 import Event from "@/models/Event";
 import { jwtVerify } from "jose";
 import { nanoid } from "nanoid";
+import { apiError } from "@/lib/api";
+import { parseBody, orderCreateSchema } from "@/lib/schemas";
+import { rateLimit, LIMITS } from "@/lib/rateLimit";
 
 const ALLOWED_ROLES = ['fan'];
 
+/** The signed-in user from the cookie, or null (no cookie, expired or tampered). */
+async function readUser(req) {
+    const token = req.cookies.get('token')?.value;
+    if (!token) return null;
+    try {
+        const { payload } = await jwtVerify(token, new TextEncoder().encode(process.env.JWT_SECRET), { algorithms: ['HS256'] });
+        return payload;
+    } catch {
+        return null;
+    }
+}
+
 export async function POST(req) {
     try {
-        await dbConnect();
-
-        const token = req.cookies.get('token')?.value;
-        if (!token) return NextResponse.json({ message: 'Please login to continue....' }, { status: 401 });
-
-        const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-        const { payload } = await jwtVerify(token, secret);
+        const payload = await readUser(req);
+        if (!payload) return NextResponse.json({ message: 'Please login to continue....' }, { status: 401 });
 
         if (!ALLOWED_ROLES.includes(payload.role)) {
             return NextResponse.json({ message: 'Ticket purchases are currently restricted to Fans only.' }, { status: 403 });
         }
+        rateLimit(`order:${payload.userId}`, LIMITS.order);
 
-        const { eventId, ticketTierId, quantity, buyerName } = await req.json();
+        // (validated: real ids, a whole number of tickets from 1 to 10, a bounded name)
+        const { eventId, ticketTierId, quantity, buyerName } = parseBody(orderCreateSchema, await req.json().catch(() => null));
 
-        if (!eventId || !ticketTierId || !quantity || !buyerName) {
-            return NextResponse.json({ message: 'Missing required details' }, { status: 400 });
-        }
-
+        await dbConnect();
         const event = await Event.findById(eventId);
         if (!event) return NextResponse.json({ message: 'Event not found' }, { status: 404 });
 
@@ -44,7 +53,7 @@ export async function POST(req) {
 
         tier.sold += quantity;
         if (tier.sold >= tier.capacity) tier.status = 'Sold Out';
-        await event.save()
+        await event.save();
 
         const transactionId = `TRX-${nanoid(8).toUpperCase()}`;// e.g., TRX-9A2B3C4D
         const priceAtPurchase = tier.price;
@@ -54,10 +63,10 @@ export async function POST(req) {
             transactionId,
             eventId: event._id,
             buyerId: payload.userId,
-            buyerName: buyerName,
+            buyerName,
             items: [{
                 tierName: tier.name,
-                quantity: quantity,
+                quantity,
                 price: priceAtPurchase
             }],
             totalAmount,
@@ -72,7 +81,6 @@ export async function POST(req) {
             trxId: transactionId
         }, { status: 201 });
     } catch (error) {
-        console.error('Order Error: ', error);
-        return NextResponse.json({ message: 'Transaction Failed' }, { status: 500 });
+        return apiError(error, '/api/orders');
     }
 }

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 // A copy of ../Lasers.jsx for the festival stages (the homepage keeps using the original, unchanged):
 // the only difference is that the projectors stand where the stage definition puts them (`projectors`).
