@@ -1059,7 +1059,8 @@ describe('odd/even on the other stages', async () => {
     const { rigHeads } = await import('@/lib/show/stages/rig');
     it('alternates neighbours in every row on the desert and in the warehouse, the middle pair too', () => {
         for (const key of ['desert', 'warehouse']) {
-            expectAlternating(rigHeads(STAGES[key], Infinity), (h) => `${h.role} ${Math.round(h.position[1] * 2)} ${Math.round(h.position[2] * 2)}`);
+            // (the rows of beams; the side towers alternate as a chessboard: tests/unit/oddEven.test.js)
+            expectAlternating(rigHeads(STAGES[key], Infinity).filter((h) => h.role !== 'sides'), (h) => `${h.role} ${Math.round(h.position[1] * 2)} ${Math.round(h.position[2] * 2)}`);
         }
     });
 });
@@ -1105,17 +1106,17 @@ describe('every stage cue at least once a song', async () => {
 
 describe('the desert odd/even', async () => {
     const { rigHeads } = await import('@/lib/show/stages/rig');
-    it('uses the front and back aerial trusses (interleaved), the middle one out of it', () => {
-        const heads = rigHeads(STAGES.desert, Infinity);
-        const aerial = heads.filter((h) => h.role === 'aerial');
-        expect(aerial.filter((h) => Math.abs(h.position[2] + 12) < 0.3).every((h) => h.beatIndex === -1)).toBe(true);
-        // (the back truss counted one further: a beam at the same place across the stage the other colour)
-        const front = aerial.filter((h) => Math.abs(h.position[2] + 6.5) < 0.3);
-        const back = aerial.filter((h) => Math.abs(h.position[2] + 17.5) < 0.3);
-        // (the middle of the trusses, where their beams stand at the same places; the back truss has two more further out)
-        for (const f of front.filter((h) => Math.abs(h.position[0]) < 10)) {
-            const b = back.find((x) => Math.abs(x.position[0] - f.position[0]) < 0.05);
-            if (b) expect(b.beatIndex % 2, `${f.position}`).not.toBe(f.beatIndex % 2);
+    it('uses all three aerial trusses, the middle one opposite the front and back (a chessboard from the crowd)', () => {
+        const aerial = rigHeads(STAGES.desert, Infinity).filter((h) => h.role === 'aerial');
+        expect(aerial.every((h) => h.beatIndex >= 0)).toBe(true);
+        const row = (z) => aerial.filter((h) => Math.abs(h.position[2] - z) < 0.3);
+        const middle = row(-12);
+        for (const other of [row(-6.5), row(-17.5)]) {
+            // (where their beams stand at the same places; the back truss has two more further out)
+            for (const f of other.filter((h) => Math.abs(h.position[0]) < 10)) {
+                const m = middle.find((x) => Math.abs(x.position[0] - f.position[0]) < 0.05);
+                if (m) expect(m.beatIndex % 2, `${f.position}`).not.toBe(f.beatIndex % 2);
+            }
         }
     });
 });

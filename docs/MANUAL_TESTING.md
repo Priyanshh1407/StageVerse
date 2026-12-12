@@ -514,6 +514,18 @@ Open the mainstage test page with only the washes on, so the screens are easy to
 3. Walk view (4), walk right up to the front of the stage with headphones: the kick and bass thump (60 Hz) is
    strong, but vocals and snares stay clear, no boom and no crackle; walk back to the middle and it goes flat.
 
+## 10o. Desert odd/even, steadier aerials, the rectangle chaser (Dec 12, 2026)
+1. Desert, a cue with odd/even (or the desk's alternate): all three aerial trusses play it, each beam the
+   opposite of the one in front of and behind it (a chessboard from the crowd). The side towers alternate up
+   each tower and between neighbouring towers (no longer the whole left side, then the whole right side).
+   Warehouse: the wall lights alternate along each wall. The mainstage is unchanged.
+2. Desert, grooves, builds and peaks: the aerial beams ride the sweep pointed out at the crowd, with a gentle lift
+   (about 20 degrees up and down, was 40-60); circles still circle.
+3. Desert, every song's peaks (an upload too): the pixel bars round the LED wall and the side screens play the
+   rectangle chaser (a bright light with a tail running round each rectangle) and the rectangle effects in turn,
+   8 bars each. To look at it on its own: `/lab/desert?look=Peak&ledMove=5&view=house` (6: the effects).
+4. The screen strobe on every stage: the strobe lights flash with it (checked through each stage's own cues).
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

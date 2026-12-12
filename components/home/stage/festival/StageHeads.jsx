@@ -181,7 +181,9 @@ function driveRole(u, role, target, state, delta) {
     // tilt only downward (a "sky" position lifting them into the sky looked wrong)
     // (in a circle the aerials swing up and down 1.5 times as far as side to side: they point out at the crowd, so
     // from the audience their up-and-down is foreshortened, and an even circle read as a flat ellipse)
-    const aerialWave = circle ? Math.min(0.6, radius * 1.5) : Math.min(AERIAL_MAX_WAVE, target.tiltWave ?? 0);
+    // (tune.aerialWave, the desert: its aerials' up-and-down wave scaled down outside a circle, so they ride the sweep
+    // pointed out at the crowd instead of bobbing 40-60 degrees; stages without it keep the whole wave)
+    const aerialWave = circle ? Math.min(0.6, radius * 1.5) : Math.min(AERIAL_MAX_WAVE, target.tiltWave ?? 0) * (state.tune.aerialWave ?? 1);
     // (in a circle the aerials and side towers ignore the cue's lift: the circle alone sets their height,
     // its top just under where they rest, so they stay below the truss and draw whole circles over the crowd)
     const shift = role.onPerformer ? 0

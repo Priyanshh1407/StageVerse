@@ -90,6 +90,8 @@ function driveLook(look, source, song, clock, delta, stage, solo = null) {
         else source.current.hit = null;
     }
     if (source.current.visual) next = { ...next, screenVisual: source.current.visual };
+    // (?ledMove=5: the pixel bars held on one move, to look at it: 5 the rectangle chaser, 6 the rectangle effects)
+    if (source.current.ledMove != null) next = { ...next, ledMove: source.current.ledMove };
     look.current = onlyGroup(next, source.current.only);
     // a trial fixture on its own: the whole rig dark (the fixture reads the look at full itself)
     if (solo) look.current = { ...look.current, master: 0, blinder: 0, strobe: 0, dropFx: 0 };
@@ -165,7 +167,7 @@ export default function FestivalLab({ stageKey }) {
     const [preset, setPreset] = useState(PRESETS[params?.get('look')] ? params.get('look') : 'Build');
     // what the stage shows when no song plays: a preset or one of the shows' cues (and a hit on top)
     // (?visual=<name>: hold one of the mainstage's screen visuals, e.g. ?visual=tunnel)
-    const source = useRef({ look: PRESETS[preset], shot: null, hit: null, only: params?.get('only'), visual: params?.get('visual') });
+    const source = useRef({ look: PRESETS[preset], shot: null, hit: null, only: params?.get('only'), visual: params?.get('visual'), ledMove: params?.get('ledMove') ? Number(params.get('ledMove')) : null });
     const clock = useRef({ t: 0 });
     const [cues, setCues] = useState(null);
     const [cueKindOn, setCueKindOn] = useState(null);

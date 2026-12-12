@@ -316,8 +316,9 @@ const BAR_FRAGMENT = /* glsl */ `
         float f = fract(beat);
         if (which < 0.0) return 0.25 + 0.35 * exp(-f * 4.0);
         if (uMove < 5.5) {
+            // (a bright head with a tail behind it, the rest of the outline dark, so it reads as a light running round)
             float t = fract(pos * 2.0 - beat * 0.5 * uDir);
-            return 0.12 + 2.4 * pow(t, 8.0);
+            return 0.05 + 3.2 * pow(t, 5.0) + 1.2 * smoothstep(0.985, 1.0, t);
         }
         float effect = mod(floor(beat / 8.0), 3.0);
         if (effect < 0.5) return 0.1 + 2.2 * exp(-f * 3.0) * step(abs(mod(floor(beat), uRectN) - which), 0.5);
@@ -394,6 +395,8 @@ export function StagePixelBars({ stage, look }) {
         u.uSparkle.value = target.pixelSparkle ?? 0;
         u.uAlt.value = target.pixelAlt ?? 0;
         driveLedShow(u, target, u.uBeat.value, u.uRectN.value > 0);
+        // (a test page holding the bars on one move: look.ledMove)
+        if (target.ledMove != null) u.uMove.value = target.ledMove;
         if (u.uSideX.value === 1e6) {
             // the side chasers' bars: those along the sides (beyond 85% of the widest), from the front to the back
             const far = Math.max(...bars.map((b) => Math.abs(b.pos[0])));

@@ -5,6 +5,10 @@ import { prepareSongShow, sampleSongShow } from '@/lib/show/timeline';
 import { beatFlash, inScreenStrobe } from '@/lib/show/screenStrobe';
 import { roomFlash } from '@/components/home/stage/flash';
 import { MAINSTAGE_VISUALS, visualFor } from '@/components/home/stage/festival/mainstageVisuals';
+import { STAGES } from '@/lib/show/stages';
+import { withOwn } from '@/lib/show/stages/mainstageCues';
+import { festivalColours } from '@/lib/show/stages/palettes';
+import { clubLook } from '@/lib/show/stages/club';
 
 const DIR = path.join(process.cwd(), 'public/shows');
 const SHOWS = fs.readdirSync(DIR).filter((f) => f.endsWith('.show.json'))
@@ -24,6 +28,30 @@ describe('the screen strobe and the strobe lights, flash for flash', () => {
                 expect(look.strobe).toBe(0); // the fast strobe is off: only the beat flashes
             }
             expect(frames * STEP, show.title).toBeGreaterThan(1);
+        }
+    });
+    it('on every stage (mainstage, desert, warehouse), through its own cues: the screens strobe and the strobe lights flash with them', () => {
+        for (const [name, stage] of Object.entries(STAGES)) {
+            expect(stage.visuals, name).toBeTruthy();
+            for (const base of SHOWS) {
+                // as the homepage plays it there (ShowStage: the festival colours, the stage's own cue plan, the club look)
+                const show = { ...base, sheet: festivalColours(base.sheet, Math.round(base.duration ?? 0)) };
+                const plan = stage.cuePlan ? stage.cuePlan(show.sheet.cues) : null;
+                let frames = 0;
+                for (let t = 0; t < show.duration; t += STEP) {
+                    const s = sampleSongShow(show, t);
+                    let look = withOwn(s.look, plan?.[s.index]);
+                    if (name === 'warehouse') look = clubLook(look);
+                    const screens = MAINSTAGE_VISUALS[visualFor(look, stage.visuals.set, { fins: stage.visuals.fins ?? false }).index] === 'screenstrobe';
+                    expect(look.strobeBeat === 1, `${name} ${show.title} ${t.toFixed(2)}`).toBe(screens);
+                    if (!screens) continue;
+                    frames++;
+                    // the strobe lights: on the beat with the screens, never the fast strobe over it
+                    expect(look.strobe ?? 0).toBe(0);
+                    expect(roomFlash({ ...look, beatPos: Math.floor(look.beatPos) }, 0.01).strobe).toBeGreaterThan(0);
+                }
+                expect(frames * STEP, `${name} ${show.title}`).toBeGreaterThan(1);
+            }
         }
     });
     it('flashes the strobe lights once a beat, in step with the screens (never faster)', () => {

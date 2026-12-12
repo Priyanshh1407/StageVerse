@@ -930,3 +930,13 @@ one by hand (`look.screenVisual`; null hands it back to the song). God rays stre
   the 120 Hz shelf, a 300 Hz cut (-0.45 dB per dB of bass), a 3 kHz lift (+0.3x), a level trim (-0.3x dB) and a
   limiter (-2 dB, 20:1). At the front: about +6-7 dB at 50-65 Hz, -5 dB at 300 Hz.
 
+### Desert odd/even, aerial wave, rectangle chaser (Dec 2026)
+
+- rig.js `towersChessboard`: the side lights of the desert and warehouse counted tower by tower (tower + level,
+  the right side +1); rows of one left and one right light made each whole tower one number. The mainstage
+  (asOneSystem) is unchanged.
+- Desert `oddEven: { flip: [middle truss] }`: all three trusses play odd/even (the middle used to rest).
+- Desert `headTune.aerialWave: 0.5` (StageHeads): the aerials' tilt wave halved outside a circle.
+- ledShow.js: a stage with rectangles (the desert) plays moves 5 and 6 in turn in every peak (`RECT_PEAK`);
+  StageBuild's chaser head brighter with a tail; lab `?ledMove=` holds a move.
+
