@@ -342,6 +342,40 @@ describe('the mainstage screen visuals', async () => {
     });
 });
 
+describe('the mainstage fin cues', async () => {
+    const { visualFor, MAINSTAGE_VISUALS } = await import('@/components/home/stage/festival/mainstageVisuals');
+    const over = (genre, crowd, every, stage = 'mainstage') => new Set(Array.from({ length: 16 }, (_, i) => MAINSTAGE_VISUALS[visualFor({ crowd, beatPos: i * every, songGenre: genre }, stage).index]));
+
+    it('adds random fins and odd/even fins after the other visuals (their numbers unchanged)', () => {
+        expect(MAINSTAGE_VISUALS.indexOf('livefeed')).toBe(23);
+        expect(MAINSTAGE_VISUALS.indexOf('finrandom')).toBe(24);
+        expect(MAINSTAGE_VISUALS.indexOf('finoddeven')).toBe(25);
+    });
+    it('plays both in the mainstage peaks of every genre, and in EDM grooves', () => {
+        for (const genre of ['edm', 'rap', 'bollywood']) {
+            const peaks = over(genre, 1, 16);
+            expect(peaks.has('finrandom') && peaks.has('finoddeven')).toBe(true);
+        }
+        expect(over('pop', 1, 16).has('finoddeven')).toBe(true);
+        const grooves = over('edm', 0.3, 32);
+        expect(grooves.has('finrandom') && grooves.has('finoddeven')).toBe(true);
+    });
+    it('never on the desert', () => {
+        for (const genre of ['pop', 'bollywood', 'edm']) {
+            for (const crowd of [0.12, 0.3, 0.5, 1]) {
+                const seen = over(genre, crowd, 16, 'desert');
+                for (const v of ['finrandom', 'finoddeven']) expect(seen.has(v)).toBe(false);
+            }
+        }
+    });
+    it('can be held by hand (the desk), and null hands it back to the song', () => {
+        const name = (look) => MAINSTAGE_VISUALS[visualFor(look, 'mainstage').index];
+        expect(name({ crowd: 1, beatPos: 0, screenVisual: 'finrandom' })).toBe('finrandom');
+        expect(name({ crowd: 1, beatPos: 0, screenVisual: 'finoddeven' })).toBe('finoddeven');
+        expect(name({ crowd: 1, beatPos: 0, screenVisual: null })).toBe(name({ crowd: 1, beatPos: 0 }));
+    });
+});
+
 describe('the mainstage strobes on the subs', () => {
     it('stand in one line on top of the sub stacks, centred on a stack, evenly spaced and mirrored, none left on the deck lip', () => {
         const strobes = STAGES.mainstage.strobes;

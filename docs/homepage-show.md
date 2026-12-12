@@ -896,3 +896,12 @@ the visitor's choice on the lighting desk ("Cinema finish", RIG panel, kept in l
 on a capable machine, lib/show/highSetting.js). It turns off with the frame-rate step-down unless forced by
 `?quality=high`. `?fps=1` shows a frame-rate readout.
 
+## Mainstage fin cues (Dec 2026)
+
+Two more screen visuals (components/home/stage/festival/mainstageVisuals.js, numbers 24 and 25 after the others):
+`finrandom` lights random fins on the beat (a new pick every 2 beats when calm, every beat in a groove, every half
+beat at a peak; a third to three quarters of them lit, by the energy) and `finoddeven` lights the odd fins, then the
+even ones (turning each bar, each beat at a peak). The wall between the fins dims. Both take turns with the fin
+swap in the mainstage sets' peaks (every genre) and EDM grooves; the lighting desk's MAINSTAGE FINS panel holds
+one by hand (`look.screenVisual`; null hands it back to the song). God rays strength: 0.25.
+

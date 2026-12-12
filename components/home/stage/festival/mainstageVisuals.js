@@ -30,12 +30,16 @@ import * as THREE from 'three';
 //  21 mandala     a rangoli / mandala turning out from the centre (Bollywood)
 //  22 rays        slow rays of light from above (quiet parts)
 //  23 livefeed    the side screens as a live camera feed: the singer backlit, scan lines, a REC dot
+// The mainstage's fin cues (the twelve fins as twelve lights, the wall between them dimmed):
+//  24 finrandom   random fins lit, a new pick on the beat: faster and more of them lit as the song gets bigger
+//                 (every 2 beats when calm, every beat in a groove, every half beat at a peak)
+//  25 finoddeven  the odd fins on, then the even ones: turns each bar, each beat at a peak
 // Which one plays is chosen from the music (visualFor): by the stage's set, the song's genre and the part of the
 // song, changing on the beat every few bars.
 
 export const MAINSTAGE_VISUALS = ['tunnel', 'kaleido', 'warp', 'horizon', 'spectrum', 'plasma', 'hexes', 'shockwave', 'glitch', 'chevrons', 'starfield',
     'fire', 'rain', 'lasergrid', 'heartbeat', 'countdown', 'liquid', 'finswap',
-    'sunset', 'palms', 'paint', 'mandala', 'rays', 'livefeed'];
+    'sunset', 'palms', 'paint', 'mandala', 'rays', 'livefeed', 'finrandom', 'finoddeven'];
 
 const V = Object.fromEntries(MAINSTAGE_VISUALS.map((name, i) => [name, i]));
 const set = (list, every) => ({ list: list.map((n) => V[n]), every });
@@ -44,29 +48,29 @@ const set = (list, every) => ({ list: list.map((n) => V[n]), every });
 const SETS = {
     mainstage: {
         edm: {
-            // (the fin swap every other turn in a peak, and in grooves: it was too rare to be seen)
-            peak: set(['tunnel', 'finswap', 'shockwave', 'fire', 'finswap', 'kaleido', 'spectrum', 'finswap', 'warp', 'lasergrid'], 16),
+            // (the fin cues, the swap, the random fins and odd/even, every other turn in a peak and in grooves)
+            peak: set(['tunnel', 'finswap', 'shockwave', 'fire', 'finrandom', 'kaleido', 'spectrum', 'finoddeven', 'warp', 'lasergrid'], 16),
             build: set(['chevrons', 'warp', 'heartbeat'], 16),
-            groove: set(['horizon', 'finswap', 'hexes', 'lasergrid', 'spectrum', 'finswap', 'liquid', 'kaleido'], 32),
+            groove: set(['horizon', 'finoddeven', 'hexes', 'lasergrid', 'spectrum', 'finrandom', 'liquid', 'kaleido'], 32),
             breakdown: set(['plasma', 'liquid', 'kaleido', 'rain'], 32),
             quiet: set(['starfield', 'rain', 'plasma'], 64),
         },
         rap: {
-            peak: set(['shockwave', 'finswap', 'fire', 'spectrum', 'finswap', 'lasergrid'], 16),
+            peak: set(['shockwave', 'finrandom', 'fire', 'spectrum', 'finoddeven', 'lasergrid'], 16),
             build: set(['chevrons', 'heartbeat', 'warp'], 16),
             groove: set(['hexes', 'lasergrid', 'liquid', 'spectrum'], 32),
             breakdown: set(['rain', 'liquid'], 32),
             quiet: set(['starfield', 'rain'], 64),
         },
         pop: {
-            peak: set(['kaleido', 'finswap', 'tunnel', 'shockwave', 'finswap', 'spectrum'], 16),
+            peak: set(['kaleido', 'finoddeven', 'tunnel', 'shockwave', 'finswap', 'spectrum'], 16),
             build: set(['heartbeat', 'chevrons', 'warp'], 16),
             groove: set(['horizon', 'liquid', 'kaleido', 'hexes'], 32),
             breakdown: set(['plasma', 'rain'], 32),
             quiet: set(['starfield', 'plasma'], 64),
         },
         bollywood: {
-            peak: set(['mandala', 'finswap', 'kaleido', 'shockwave', 'finswap', 'fire'], 16),
+            peak: set(['mandala', 'finrandom', 'kaleido', 'shockwave', 'finoddeven', 'fire'], 16),
             build: set(['heartbeat', 'chevrons', 'mandala'], 16),
             groove: set(['mandala', 'kaleido', 'liquid', 'horizon'], 32),
             breakdown: set(['mandala', 'plasma'], 32),
@@ -105,7 +109,8 @@ const FALLBACK = { mainstage: 'edm', desert: 'pop' };
  * stage's set ('mainstage' or 'desert') for the song's genre (look.songGenre).
  */
 export function visualFor(look, stageSet = 'mainstage') {
-    if (look.screenVisual !== undefined) return { index: V[look.screenVisual] ?? look.screenVisual, energy: look.crowd ?? 0.5 };
+    // (set by hand: the lighting desk's fin buttons, a stage's test page; null: back to the music's choice)
+    if (look.screenVisual != null) return { index: V[look.screenVisual] ?? look.screenVisual, energy: look.crowd ?? 0.5 };
     // (the drop: the glitch on the mainstage, the paint wash bursting on the desert)
     if ((look.dropFx ?? 0) > 0.3) return { index: stageSet === 'desert' ? V.paint : V.glitch, energy: 1 };
     const crowd = look.crowd ?? ((look.intensity ?? 1) >= 1.2 ? 1 : (look.intensity ?? 1) >= 0.8 ? 0.4 : 0.12);
@@ -326,6 +331,29 @@ export const VISUALS_GLSL = /* glsl */ `
         vec3 c = swap > 0.5 ? uColorA : uColorB;
         return abs(w.x) < 14.2 ? mix(uColorA, uColorB, 0.5) * 0.22 * (0.6 + kick) : c * (1.0 + 0.6 * kick);
     }
+    // the fins as lights: which fin (0 nearest the wall, outward; the wall between them: -1 and below)
+    float finId(vec2 w) { return floor((abs(w.x) - 14.2) / 4.6); }
+    vec3 finWall(float kick) { return mix(uColorA, uColorB, 0.5) * 0.12 * (0.6 + kick); }
+    vec3 finrandom(vec2 w, float kick) {
+        if (abs(w.x) < 14.2) return finWall(kick);
+        // each side picks its own (the right side's fins numbered on from the left's)
+        float id = finId(w) + (w.x < 0.0 ? 0.0 : 7.0);
+        float rate = uEnergy > 0.85 ? 2.0 : uEnergy > 0.4 ? 1.0 : 0.5;
+        float tick = floor(uBeat * rate);
+        float share = 0.25 + 0.5 * clamp(uEnergy, 0.0, 1.0);
+        float on = step(1.0 - share, vh(vec2(id, tick)));
+        vec3 c = vh(vec2(id + 3.1, tick)) > 0.5 ? uColorA : uColorB;
+        float hit = 0.6 + 0.6 * exp(-fract(uBeat * rate) * 3.0);
+        return c * (on * hit * (1.0 + 0.4 * kick) + 0.03);
+    }
+    vec3 finoddeven(vec2 w, float kick) {
+        if (abs(w.x) < 14.2) return finWall(kick);
+        float rate = uEnergy > 0.85 ? 1.0 : 0.25;
+        float turn = mod(floor(uBeat * rate), 2.0);
+        float on = 1.0 - abs(mod(finId(w), 2.0) - turn);
+        vec3 c = turn > 0.5 ? uColorA : uColorB;
+        return c * (on * (1.0 + 0.6 * kick) + 0.03);
+    }
     vec3 desertSky(vec2 p) { return mix(mix(vec3(1.0, 0.45, 0.15), uColorA, 0.35), uColorB * 0.6, smoothstep(-0.4, 1.0, p.y)); }
     vec3 sunset(vec2 p, float kick) {
         vec3 c = desertSky(p) * 0.55;
@@ -424,7 +452,9 @@ export const VISUALS_GLSL = /* glsl */ `
         else if (uVis == 20) c = paint(p, kick);
         else if (uVis == 21) c = mandala(r, a, kick);
         else if (uVis == 22) c = rays(p);
-        else c = livefeed(p, w, kick);
+        else if (uVis == 23) c = livefeed(p, w, kick);
+        else if (uVis == 24) c = finrandom(w, kick);
+        else c = finoddeven(w, kick);
         return mix(c, vec3(1.6), uStrobe);
     }
 `;

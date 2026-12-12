@@ -10,7 +10,7 @@ export const BLUR = { far: 30, near: 18, bokeh: 1.1, range: 5 };
 export const PERFORMER = [0, DECK_HEIGHT + 1.5, -5.6];
 // the shafts: SAMPLES steps towards the wall's centre, each DECAY of the one before, over LENGTH of the way there;
 // only light brighter than THRESHOLD inside the wall's outline on screen casts them; STRENGTH: how much is added
-export const RAYS = { samples: 40, decay: 0.95, length: 0.55, threshold: 0.55, strength: 0.35 };
+export const RAYS = { samples: 40, decay: 0.95, length: 0.55, threshold: 0.55, strength: 0.25 };
 
 /** How much blur the camera gets now: by its distance to the performer, only for the show's own camera. */
 export function blurFor(distance, { song = false, site = null, view = 'show' } = {}) {

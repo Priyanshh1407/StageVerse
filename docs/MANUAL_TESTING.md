@@ -464,6 +464,18 @@ Production build (`npm run build`, `npm start`). Headphones for the sound checks
 4. **Slow machines**: without `?quality=high` the finish turns itself off if the frame rate drops (the same
    step-down as before). `?quality=high` keeps it on even when slow, for testing only.
 
+## 10j. Mainstage fin cues and softer god rays (Dec 12, 2026)
+1. **Fin cues on the test page**: open `/lab/mainstage?visual=finrandom&look=Calm&view=house&panel=0`. The twelve
+   LED fins light at random, a new pick on the beat, in the show's two colours; the wall between them dims. Then
+   `?visual=finoddeven&...`: every other fin lit in one colour, then the others in the other colour, turning about
+   every two seconds.
+2. **In a song**: play an EDM, rap or Bollywood song on the mainstage (the playground at the mainstage). In the
+   big parts the fins take turns between the swap, the random fins and odd/even; in an EDM groove too. Never on
+   the desert stage.
+3. **By hand**: open the Lighting desk → MAINSTAGE FINS: Auto (the song's choice), Random, Odd / even, Swap.
+   The chosen button lights; Resume show hands it back to the song.
+4. **God rays**: with `/?quality=high`, the shafts off the LED wall's logo are softer than before (0.25, was 0.35).
+
 ## 11. Automated tests (Git Bash)
 
 Run from the project folder (`cd /d/Projects/stageverse`). None of these touch your real database: the tests start an in-memory MongoDB (the first run downloads a ~100 MB `mongod` binary and caches it) and mock every AI provider.

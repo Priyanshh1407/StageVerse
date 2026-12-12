@@ -148,6 +148,14 @@ const STAGE_BUTTONS = [
 // Every special effect the desk fires, for the EVERYTHING row
 const ALL_EFFECTS = ['co2', 'co2Truss', 'confetti', 'streamers'];
 
+// the fin cues on the mainstage's LED fins (components/home/stage/festival/mainstageVisuals.js)
+const FIN_CUES = [
+    { label: 'Auto', hint: 'from the song', value: null },
+    { label: 'Random', hint: 'on the beat', value: 'finrandom' },
+    { label: 'Odd / even', hint: 'taking turns', value: 'finoddeven' },
+    { label: 'Swap', hint: 'two colours', value: 'finswap' },
+];
+
 /**
  * The stronger-machine finish (god rays, background blur, smoother edges): only on a machine that runs it. Off gives
  * a smoother frame rate; remembered in the browser.
@@ -275,6 +283,17 @@ export default function LightingDesk({ open, onOpenChange, desk, counts, manual,
                     <HighQualitySwitch />
                 </Panel>
             </div>
+
+            {/* The mainstage's fins (its twelve LED fins as lights; Auto: the song's own choice) */}
+            <Panel title="MAINSTAGE FINS" className="mt-2">
+                <div className="grid grid-cols-4 gap-1">
+                    {FIN_CUES.map((c) => (
+                        <Key key={c.label} on={(desk.screenVisual ?? null) === c.value} onClick={() => set({ screenVisual: c.value })}>
+                            {c.label}<span className="block text-xs font-normal opacity-70">{c.hint}</span>
+                        </Key>
+                    ))}
+                </div>
+            </Panel>
 
             {/* Playback: the hits */}
             <Panel title="PLAYBACK" className="mt-2">
