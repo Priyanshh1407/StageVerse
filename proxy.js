@@ -32,6 +32,7 @@ const publicPaths = [
   '/gpu-benchmarks',  // self-hosted GPU tier data for the 3D homepage
   '/audio',           // homepage show music (local only, never deployed)
   '/shows',           // programmed light shows (derived data, no audio)
+  '/join',            // a phone joining a show's room (no login)
   '/api', // API routes do their own auth
   '/robots.txt',      // for search engines
   '/sitemap.xml',

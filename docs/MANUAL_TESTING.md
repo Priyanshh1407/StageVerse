@@ -609,3 +609,17 @@ npm ci && npm run lint && npm run test:coverage && npm run build
 | 10q.3 | Filming crowd | Any song, any stage, in a peak, Audience view | About a third of the crowd has both arms up and forward with a small bright phone screen; they lower again when the peak ends |
 | 10q.4 | Story preview | During a song, `Story` next to `Poster` | A 9:16 phone shows the middle of the live stage with the story's progress bar, "your.name", "Send message", and the song as a sticker; Esc closes it |
 | 10q.5 | Save the picture | `Save story picture` | A 1080 x 1920 JPEG with the song sticker |
+
+## 10r. Phone strobes and venue sound (needs a laptop and a phone on the same network or the deployed site)
+| # | What | How | Expect |
+|---|------|-----|--------|
+| 10r.1 | The lobby | Play panel: tick **Invite phones**, click a demo song | Full screen, a QR code, a 5-letter code, "0 phones joined" and a **Start the show** button; Esc cancels |
+| 10r.2 | A phone joins | Scan the code | A flashing warning and a join button; nothing flashes before the tap; then "Waiting for the host"; the laptop says "1 phone joined" |
+| 10r.3 | Start | Press **Start the show** | Both screens count down 3-2-1 together, the song starts, the phone flashes on the beat in the show's colours |
+| 10r.4 | Sync | Hold two phones side by side | They flash together (within a frame or two) and with the music |
+| 10r.5 | Leave and rejoin | Lock a phone for 20 s, or close the page and reopen the link, in the middle of the song | It joins again, and flashes on the same beat as the others (no countdown) |
+| 10r.6 | Late joiner | A new phone scans the code after the start | Warning, join, then straight into the beat |
+| 10r.7 | Your own song | Upload a song, wait for the analysis, **Start the show** | Same lobby; the phones flash to your song's beats |
+| 10r.8 | The end | Let the song finish, or stop it | The phones say "That was the show" and the room closes (the link says "This room has closed") |
+| 10r.9 | Not too fast | Use a fast song (170+ BPM) | The phone flashes on every second beat, never more than three a second |
+| 10r.10 | Echo | Warehouse stage (rap): tick **Venue sound**, play a song, then untick and replay | With it on there is a clear echo and a long tail; off, the dry sound. Desert: only a faint far echo. Mainstage: a short hall |

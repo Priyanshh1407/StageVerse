@@ -27,6 +27,8 @@ import { logoTag, logoScript } from '@/components/brand/Logo';
 import GenrePicker from './GenrePicker';
 import { DEFAULT_GENRE, GENRE_KEYS, GENRES } from '@/lib/show/genres';
 import BiggerScreenNotice from './BiggerScreenNotice';
+import PhoneLobby from './PhoneLobby';
+import { venueFor } from '@/lib/show/venueSound';
 import LoadingScreen from './LoadingScreen';
 import { markReady, resetReady } from './stageReady';
 import { BEAM_COUNTS } from '@/components/home/stage/useQualityTier';
@@ -240,6 +242,18 @@ function ShowExperience({ events = [], isPhone = false }) {
     // The camera keys tip (1-4): shown a moment after a song starts, until the visitor has used a number key once
     // (remembered on this browser); not on a phone, which has no keys
     const [keysTip, setKeysTip] = useState(false);
+    // phones: with "Invite phones" on, starting a song opens a lobby with a QR code first (PhoneLobby.jsx)
+    const [invite, setInvite] = useState(false);
+    const [lobby, setLobby] = useState(null);
+    // venue sound: the song heard through a little of the room it plays in (an echo in the warehouse), on by default
+    const [venueSound, setVenueSound] = useState(true);
+    useEffect(() => {
+        try { setVenueSound(localStorage.getItem('sv-venue-sound') !== '0'); } catch { /* no storage: the default */ }
+    }, []);
+    const pickVenueSound = (on) => {
+        setVenueSound(on);
+        try { localStorage.setItem('sv-venue-sound', on ? '1' : '0'); } catch { /* private mode: it just resets */ }
+    };
     const keysUsed = useCallback(() => {
         setKeysTip(false);
         try { localStorage.setItem(VIEW_KEYS_SEEN, '1'); } catch { /* private mode: the tip just shows again */ }
@@ -810,6 +824,11 @@ function ShowExperience({ events = [], isPhone = false }) {
         if (c.mode === 'song' && c.song && c.audio && !c.houseUpAt) c.linger = { song: c.song, t: songTime(c), at: performance.now() };
         clearTimeout(c.afterShow);
         c.houseUpAt = null;
+        // (the phones stop with the song)
+        if (c.phoneRoom) {
+            fetch(`/api/room/${c.phoneRoom.code}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ hostKey: c.phoneRoom.hostKey, action: 'close' }), keepalive: true }).catch(() => {});
+            c.phoneRoom = null;
+        }
         c.audio?.pause();
         if (c.audio) c.audio.currentTime = 0;
         if (c.mode === 'song') c.mode = 'scroll';
@@ -842,6 +861,11 @@ function ShowExperience({ events = [], isPhone = false }) {
             c.afterShow = setTimeout(stopSong, AFTER_SHOW_MS);
         });
         c.audio = audio;
+        // the venue's room: only for sound from this site or an uploaded file (see spatialAudio.js); a stage with no
+        // room, or the switch off, leaves the sound as it always was
+        const venue = venueSound ? venueFor(playStage) : null;
+        c.spatial = venue ? spatialFor(audio) : null;
+        c.spatial?.venue(venue);
         primeFireworkSound(); // playing a song is a click: the fireworks in it may make sound
         audio.play().catch(() => stopSong());
         c.mode = 'song';
@@ -852,6 +876,17 @@ function ShowExperience({ events = [], isPhone = false }) {
         setBrightnessTip(true);
         setTimeout(() => setBrightnessTip(false), 6000);
     };
+
+    // Start a song: straight away, or (with "Invite phones" on) in a full-screen lobby with a QR code first. The click
+    // that gets here is what lets the page go full screen and the sound play.
+    const launch = (show, url, objectUrl = null, startAt = 0) => {
+        if (!invite || isPhone) { playShow(show, url, objectUrl, startAt); return; }
+        control.current.audio?.pause();
+        setLobby({ show, url, objectUrl, startAt });
+        enterShowMode(stage.current);
+    };
+    const leaveLobby = useCallback(() => { setLobby(null); exitShowMode(); }, []);
+    const roomOpened = useCallback((made) => { control.current.phoneRoom = made; }, []);
 
     // A demo's show, fetched the first time it's picked
     const demoShows = useRef(new Map());
@@ -865,7 +900,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                 show = { ...(await res.json()), artist: demo.artist, demo: true, slug: demo.slug };
                 demoShows.current.set(demo.slug, show);
             }
-            playShow(show, encodeURI(show.audio), null, startAt);
+            launch(show, encodeURI(show.audio), null, startAt);
         } catch {
             setSong((s) => ({ ...s, error: `Couldn't load ${demo.title}. Try again in a moment.` }));
         }
@@ -1099,6 +1134,14 @@ function ShowExperience({ events = [], isPhone = false }) {
                                                 ))}
                                             </div>
                                         )}
+                                        <label className="flex min-h-9 cursor-pointer items-center gap-2 text-sm text-slate-200">
+                                            <input type="checkbox" checked={venueSound} onChange={(e) => pickVenueSound(e.target.checked)} className="h-4 w-4 accent-[#ffb000]" />
+                                            Venue sound: the echo of the stage you are on
+                                        </label>
+                                        <label className="mb-3 flex min-h-9 cursor-pointer items-center gap-2 text-sm text-slate-200">
+                                            <input type="checkbox" checked={invite} onChange={(e) => setInvite(e.target.checked)} className="h-4 w-4 accent-[#ffb000]" />
+                                            Invite phones: they scan a code and flash to the beat
+                                        </label>
                                         <button onClick={bigScreenOnly(() => fileInput.current?.click())} disabled={Boolean(song.status)}
                                             className="flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-sm font-bold hover:brightness-110 disabled:opacity-60">
                                             {song.status ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} Light up your own {GENRES[genre].label} song
@@ -1106,7 +1149,7 @@ function ShowExperience({ events = [], isPhone = false }) {
                                         <p className="mt-2 text-xs text-slate-400">We find its beats and sections and program a show for it in your browser. Your file never leaves your device.</p>
                                         {song.status && <p className="mt-3 text-xs text-amber-200" role="status">{song.status}</p>}
                                         {song.ready && (
-                                            <button onClick={() => playShow(song.ready.show, song.ready.url, song.ready.url)}
+                                            <button onClick={() => launch(song.ready.show, song.ready.url, song.ready.url)}
                                                 className="mt-3 flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-sm font-bold hover:brightness-110">
                                                 <Play className="w-4 h-4" /> Start the show: {song.ready.show.title}
                                             </button>
@@ -1168,6 +1211,10 @@ function ShowExperience({ events = [], isPhone = false }) {
 
                 {/* walking in the crowd: drag to look, the joystick on a touch screen, a hint */}
                 {mode === 'song' && song.playing && view === 'walk' && <WalkControls control={control} surface={stage} />}
+                {lobby && (
+                    <PhoneLobby show={lobby.show} onRoom={roomOpened} onCancel={leaveLobby}
+                        onGo={() => { const l = lobby; setLobby(null); playShow(l.show, l.url, l.objectUrl, l.startAt); }} />
+                )}
                 {FEATURES.howItWorks && explain && mode !== 'scroll' && song.playing && now && <HowItWorks show={now} control={control} onClose={() => setExplain(false)} />}
                 {/* the camera keys tip, once a song is playing (until the visitor has used them) */}
                 {keysTip && mode === 'song' && song.playing && (
