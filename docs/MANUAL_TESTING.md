@@ -613,7 +613,7 @@ npm ci && npm run lint && npm run test:coverage && npm run build
 ## 10r. Phone strobes and venue sound (needs a laptop and a phone on the same network or the deployed site)
 | # | What | How | Expect |
 |---|------|-----|--------|
-| 10r.1 | The lobby | Play panel: tick **Invite phones**, click a demo song | Full screen, a QR code, a 5-letter code, "0 phones joined" and a **Start the show** button; Esc cancels |
+| 10r.1 | The lobby | Play panel: tick **Invite phones**, click a demo song | Full screen; on a wide screen the QR code is on the left and the code, "0 phones joined", **Start the show** and **Cancel** on the right (stacked on a narrow one); everything fits without scrolling; scrolling or the arrow keys behind it do nothing; Cancel returns to the same place on the page and closes the room |
 | 10r.2 | A phone joins | Scan the code | A flashing warning and a join button; nothing flashes before the tap; then "Waiting for the host"; the laptop says "1 phone joined" |
 | 10r.3 | Start | Press **Start the show** | Both screens count down 3-2-1 together, the song starts, the phone flashes on the beat in the show's colours |
 | 10r.4 | Sync | Hold two phones side by side | They flash together (within a frame or two) and with the music |

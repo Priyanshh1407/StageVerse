@@ -111,37 +111,47 @@ export default function PhoneLobby({ show, onGo, onCancel, onRoom }) {
         }
     };
 
+    // Side by side on a wide screen (the code on the left, everything else on the right); stacked, smaller, on a narrow
+    // one. The code is sized by the screen's height too, so nothing falls off a short laptop screen.
     return (
-        <div role="dialog" aria-modal="true" aria-label="Invite phones" className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-black px-6 text-center text-white">
+        <div role="dialog" aria-modal="true" aria-label="Invite phones" className="absolute inset-0 z-40 overflow-y-auto bg-black text-white">
             {count !== null ? (
-                <p className="text-[28vmin] font-black leading-none" aria-live="assertive">{count}</p>
+                <div className="grid min-h-full place-items-center">
+                    <p className="text-[34vmin] font-black leading-none" aria-live="assertive">{count}</p>
+                </div>
             ) : (
-                <>
-                    <p className="font-mono text-xs tracking-[0.3em] text-[#ffb000]">{show.title?.toUpperCase()} · PHONES</p>
-                    <h2 className="text-3xl font-black sm:text-4xl">Scan to join the show.</h2>
-                    <div className="grid aspect-square w-[min(60vmin,420px)] place-items-center rounded-2xl bg-white p-2">
+                <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col items-center justify-center gap-5 px-5 py-6 md:flex-row md:gap-12 md:px-10">
+                    <div className="grid aspect-square w-[min(44dvh,80vw)] shrink-0 place-items-center rounded-2xl bg-white p-2 md:w-[min(74dvh,42vw)]">
                         {qr ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={qr} alt={`QR code to join the show: ${link}`} className="h-full w-full" />
                         ) : <Loader2 className="h-10 w-10 animate-spin text-black" aria-label="Opening the room" />}
                     </div>
-                    {room && <p className="font-mono text-lg tracking-[0.3em]">{room.code}</p>}
-                    {room && <p className="break-all text-xs text-slate-400">{link}</p>}
-                    <p className="flex items-center gap-2 text-lg font-bold" role="status">
-                        <Smartphone className="h-5 w-5 text-[#ffb000]" aria-hidden /> {phones} {phones === 1 ? 'phone' : 'phones'} joined
-                    </p>
-                    <p className="max-w-md text-xs text-slate-400">Phones can join until the song ends, even after you start. Their screens flash to the beat, and each phone shows a flashing warning before it joins.</p>
-                    {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
-                    <div className="mt-1 flex flex-wrap items-center justify-center gap-3">
-                        <button type="button" onClick={start} disabled={!room || starting}
-                            className="flex min-h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-6 text-base font-bold text-black hover:brightness-110 disabled:opacity-50">
-                            {starting ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />} Start the show
-                        </button>
-                        <button type="button" onClick={cancel} className="flex min-h-12 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-sm font-bold hover:bg-white/20">
-                            <X className="h-4 w-4" aria-hidden /> Cancel
-                        </button>
+                    <div className="flex min-w-0 flex-col items-center gap-3 text-center md:items-start md:text-left">
+                        <p className="font-mono text-xs tracking-[0.3em] text-[#ffb000]">{show.title?.toUpperCase()} · PHONES</p>
+                        <h2 className="text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">Scan to join the show.</h2>
+                        {room && (
+                            <div>
+                                <p className="font-mono text-3xl tracking-[0.3em] sm:text-4xl">{room.code}</p>
+                                <p className="mt-1 break-all text-xs text-slate-400">{link}</p>
+                            </div>
+                        )}
+                        <p className="flex items-center gap-2 text-xl font-bold sm:text-2xl" role="status">
+                            <Smartphone className="h-6 w-6 text-[#ffb000]" aria-hidden /> {phones} {phones === 1 ? 'phone' : 'phones'} joined
+                        </p>
+                        <p className="max-w-sm text-xs leading-relaxed text-slate-400">Phones can join until the song ends, even after you start. Their screens flash to the beat, and each phone shows a flashing warning before it joins.</p>
+                        {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
+                        <div className="mt-1 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+                            <button type="button" onClick={start} disabled={!room || starting}
+                                className="flex min-h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] px-6 text-base font-bold text-black hover:brightness-110 disabled:opacity-50">
+                                {starting ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />} Start the show
+                            </button>
+                            <button type="button" onClick={cancel} className="flex min-h-12 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-sm font-bold hover:bg-white/20">
+                                <X className="h-4 w-4" aria-hidden /> Cancel
+                            </button>
+                        </div>
                     </div>
-                </>
+                </div>
             )}
         </div>
     );

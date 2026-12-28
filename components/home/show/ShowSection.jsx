@@ -886,6 +886,15 @@ function ShowExperience({ events = [], isPhone = false }) {
         enterShowMode(stage.current);
     };
     const leaveLobby = useCallback(() => { setLobby(null); exitShowMode(); }, []);
+    // While the lobby is open the page behind it stays where it is (a scroll or an arrow key moved the show behind it,
+    // and it jumped when the lobby closed)
+    const lobbyOpen = Boolean(lobby);
+    useEffect(() => {
+        if (!lobbyOpen) return undefined;
+        const c = control.current;
+        c.scrollHeld = true;
+        return () => { c.scrollHeld = false; };
+    }, [lobbyOpen]);
     const roomOpened = useCallback((made) => { control.current.phoneRoom = made; }, []);
 
     // A demo's show, fetched the first time it's picked

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { addAfterEffect } from '@react-three/fiber';
 import { Check, Download, Heart, Info, Link2, Send, Smartphone, X } from 'lucide-react';
 import { songLink } from '@/lib/show/share';
@@ -128,9 +129,13 @@ function StoryPreview({ show, stage, onClose }) {
         window.addEventListener('keydown', onKey, true);
         return () => window.removeEventListener('keydown', onKey, true);
     }, [onClose]);
-    return (
-        <div role="dialog" aria-modal="true" aria-label="Instagram story preview" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/85 p-4">
-            <div className="relative aspect-[9/16] h-[min(78vh,640px)] overflow-hidden rounded-[28px] border-4 border-white/20 bg-black shadow-2xl">
+    // (drawn into the stage itself: the controls bar it is opened from has its own stacking, and in full screen only
+    // what is inside the stage shows)
+    const host = stage.current;
+    if (!host) return null;
+    return createPortal(
+        <div role="dialog" aria-modal="true" aria-label="Instagram story preview" className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-black/92 p-4">
+            <div className="relative aspect-[9/16] h-[min(70dvh,640px)] overflow-hidden rounded-[28px] border-4 border-white/20 bg-black shadow-2xl">
                 <canvas ref={canvas} width={360} height={640} className="h-full w-full" />
                 <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent px-3 pb-8 pt-3 text-white">
                     <div className="h-0.5 overflow-hidden rounded-full bg-white/35"><div className="story-progress h-full bg-white" /></div>
@@ -149,7 +154,8 @@ function StoryPreview({ show, stage, onClose }) {
                 <button type="button" onClick={() => saveStory(stage.current, show)} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-bold text-black"><Download className="h-4 w-4" aria-hidden /> Save story picture</button>
                 <button ref={close} type="button" onClick={onClose} className="flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-xs font-bold text-white"><X className="h-4 w-4" aria-hidden /> Close</button>
             </div>
-        </div>
+        </div>,
+        host,
     );
 }
 
