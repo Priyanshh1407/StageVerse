@@ -248,6 +248,7 @@ function ShowExperience({ events = [], isPhone = false }) {
     // venue sound: the song heard through a little of the room it plays in (an echo in the warehouse), on by default
     const [venueSound, setVenueSound] = useState(true);
     useEffect(() => {
+        if (!FEATURES.venueSwitch) return; // (no switch shown: always on)
         try { setVenueSound(localStorage.getItem('sv-venue-sound') !== '0'); } catch { /* no storage: the default */ }
     }, []);
     const pickVenueSound = (on) => {
@@ -883,7 +884,7 @@ function ShowExperience({ events = [], isPhone = false }) {
         c.audio = audio;
         // the venue's room: only for sound from this site or an uploaded file (see spatialAudio.js); a stage with no
         // room, or the switch off, leaves the sound as it always was
-        const venue = venueSound ? venueFor(playStage) : null;
+        const venue = venueSound || !FEATURES.venueSwitch ? venueFor(playStage) : null;
         c.spatial = venue ? spatialFor(audio) : null;
         c.spatial?.venue(venue);
         primeFireworkSound(); // playing a song is a click: the fireworks in it may make sound
@@ -900,7 +901,7 @@ function ShowExperience({ events = [], isPhone = false }) {
     // Start a song: straight away, or (with "Invite phones" on) in a full-screen lobby with a QR code first. The click
     // that gets here is what lets the page go full screen and the sound play.
     const launch = (show, url, objectUrl = null, startAt = 0) => {
-        if (!invite || isPhone) { playShow(show, url, objectUrl, startAt); return; }
+        if (!FEATURES.phoneRooms || !invite || isPhone) { playShow(show, url, objectUrl, startAt); return; }
         control.current.audio?.pause();
         control.current.lobbyDot = control.current.dot;
         setLobby({ show, url, objectUrl, startAt });
@@ -1176,14 +1177,18 @@ function ShowExperience({ events = [], isPhone = false }) {
                                                 ))}
                                             </div>
                                         )}
-                                        <label className="flex min-h-9 cursor-pointer items-center gap-2 text-sm text-slate-200">
-                                            <input type="checkbox" checked={venueSound} onChange={(e) => pickVenueSound(e.target.checked)} className="h-4 w-4 accent-[#ffb000]" />
-                                            Venue sound: the echo of the stage you are on
-                                        </label>
-                                        <label className="mb-3 flex min-h-9 cursor-pointer items-center gap-2 text-sm text-slate-200">
-                                            <input type="checkbox" checked={invite} onChange={(e) => setInvite(e.target.checked)} className="h-4 w-4 accent-[#ffb000]" />
-                                            Invite phones: they scan a code and flash to the beat
-                                        </label>
+                                        {FEATURES.venueSwitch && (
+                                            <label className="flex min-h-9 cursor-pointer items-center gap-2 text-sm text-slate-200">
+                                                <input type="checkbox" checked={venueSound} onChange={(e) => pickVenueSound(e.target.checked)} className="h-4 w-4 accent-[#ffb000]" />
+                                                Venue sound: the echo of the stage you are on
+                                            </label>
+                                        )}
+                                        {FEATURES.phoneRooms && (
+                                            <label className="mb-3 flex min-h-9 cursor-pointer items-center gap-2 text-sm text-slate-200">
+                                                <input type="checkbox" checked={invite} onChange={(e) => setInvite(e.target.checked)} className="h-4 w-4 accent-[#ffb000]" />
+                                                Invite phones: they scan a code and flash to the beat
+                                            </label>
+                                        )}
                                         <button onClick={bigScreenOnly(() => fileInput.current?.click())} disabled={Boolean(song.status)}
                                             className="flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-[#ffb000] via-[#ff6a00] to-[#ff3d7a] text-black text-sm font-bold hover:brightness-110 disabled:opacity-60">
                                             {song.status ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} Light up your own {GENRES[genre].label} song

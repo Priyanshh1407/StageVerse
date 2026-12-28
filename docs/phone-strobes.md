@@ -1,5 +1,10 @@
 # Phone strobes (version one)
 
+**Status: built and tested, but switched off.** The phone screen is too weak a light to be worth showing, so the
+"Invite phones" tick-box is hidden. To see it again set `NEXT_PUBLIC_FEATURE_PHONE_ROOMS=on` and rebuild. The room
+API and the `/join/CODE` page stay in the code. The phone screens may find a better job later (see the ideas file in
+`private/`).
+
 People scan a QR code on the host's screen and their phones flash to the beat of the song, in the show's colours.
 It polls (no sockets), needs no login, and works with demo songs and with songs the host uploaded.
 
@@ -54,13 +59,11 @@ allow it through the firewall), so the code points at that.
 
 ## Venue sound (same release)
 
-The song can be heard through a little of the room it plays in (`lib/show/venueSound.js`), a tick-box in the play panel
-(on by default, remembered):
+The song is heard through a little of the room it plays in (`lib/show/venueSound.js`). It is always on and there is no
+switch to see (`NEXT_PUBLIC_FEATURE_VENUE_SWITCH=on` shows the tick-box again):
 
-- **Warehouse**: a long, bright concrete tail (3.2 s) and a flutter echo.
-- **Mainstage**: a short, soft arena tail.
-- **Desert**: no room, only a faint echo off the far dunes.
-- **Live stage**: nothing, as before.
+- **Warehouse**: a short, bright concrete tail (2.2 s) and a faint flutter echo, both quiet.
+- **Every other stage**: nothing, as before. The arena and open-air rooms are kept in `SPARE_VENUES`, switched off.
 
 In the Walk view the room grows the further back you stand (up to double). The bass never goes into the room. It works
 for demo songs and uploaded songs (sound from this site or a file on the device), and does nothing for a stage with no

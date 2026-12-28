@@ -610,7 +610,8 @@ npm ci && npm run lint && npm run test:coverage && npm run build
 | 10q.4 | Story preview | During a song, `Story` next to `Poster` | A 9:16 phone shows the middle of the live stage with the story's progress bar, "your.name", "Send message", and the song as a sticker; Esc closes it |
 | 10q.5 | Save the picture | `Save story picture` | A 1080 x 1920 JPEG with the song sticker |
 
-## 10r. Phone strobes and venue sound (needs a laptop and a phone on the same network or the deployed site)
+## 10r. Phone strobes (switched off) and venue sound
+The phone rooms are hidden: rows 10r.1 to 10r.9 only apply with `NEXT_PUBLIC_FEATURE_PHONE_ROOMS=on` (rebuild), a laptop and a phone on the deployed site. 10r.10 applies as normal.
 | # | What | How | Expect |
 |---|------|-----|--------|
 | 10r.1 | The lobby | Play panel: tick **Invite phones**, click a demo song | Full screen; on a wide screen the QR code is on the left and the code, "0 phones joined", **Start the show** and **Cancel** on the right (stacked on a narrow one); everything fits without scrolling; scrolling or the arrow keys behind it do nothing; Cancel returns to the same place on the page and closes the room |
@@ -622,4 +623,4 @@ npm ci && npm run lint && npm run test:coverage && npm run build
 | 10r.7 | Your own song | Upload a song, wait for the analysis, **Start the show** | Same lobby; the phones flash to your song's beats |
 | 10r.8 | The end | Let the song finish, or stop it | The phones say "That was the show" and the room closes (the link says "This room has closed") |
 | 10r.9 | Not too fast | Use a fast song (170+ BPM) | The phone flashes on every second beat, never more than three a second |
-| 10r.10 | Echo | Warehouse stage (rap): tick **Venue sound**, play a song, then untick and replay | With it on there is a clear echo and a long tail; off, the dry sound. Desert: only a faint far echo. Mainstage: a short hall |
+| 10r.10 | Echo | Walk to the Warehouse (the stage arrows), play a rap song with headphones, then the same song on the live stage | A little echo and a short tail in the warehouse only; every other stage sounds dry. There is no switch on screen |

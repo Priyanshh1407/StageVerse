@@ -1,16 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import { VENUE_SOUND, venueFor, roomAmount, impulseResponse } from '@/lib/show/venueSound';
+import { VENUE_SOUND, SPARE_VENUES, venueFor, roomAmount, impulseResponse } from '@/lib/show/venueSound';
 import { walkSound } from '@/lib/show/walk';
 import { PLAY_STAGES } from '@/components/home/show/tour';
 
 describe('venue sound', () => {
-    it('the warehouse has the echo, the mainstage a short hall, the desert only a faint far echo, the live stage nothing', () => {
-        expect(venueFor('organizer').reverb.seconds).toBeGreaterThan(venueFor('artist').reverb.seconds);
-        expect(venueFor('organizer').slap).toBeTruthy();
-        expect(venueFor('fan').reverb).toBeUndefined();
-        expect(venueFor('fan').slap.wet).toBeLessThan(venueFor('organizer').slap.wet);
-        expect(venueFor('home')).toBeNull();
-        expect(venueFor('nowhere')).toBeNull();
+    it('only the warehouse has an echo, and a little one: every other stage sounds as the song does', () => {
+        expect(Object.keys(VENUE_SOUND)).toEqual(['organizer']);
+        expect(venueFor('organizer').reverb.wet).toBeLessThanOrEqual(0.15);
+        expect(venueFor('organizer').slap.wet).toBeLessThanOrEqual(0.06);
+        for (const stage of ['home', 'artist', 'fan', 'nowhere']) expect(venueFor(stage), stage).toBeNull();
+        // (the rooms made for the others are kept, but nothing reads them)
+        expect(Object.keys(SPARE_VENUES).sort()).toEqual(['artist', 'fan']);
     });
     it('every profile is on a real stage and stays small enough not to wash the song out', () => {
         const keys = PLAY_STAGES.map((s) => s.key);
