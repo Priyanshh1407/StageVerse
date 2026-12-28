@@ -16,6 +16,8 @@ import { roomFlash } from './flash';
 //   wristbands    the show's two colours, flashing on the beat in a pattern that changes every 16
 //                 beats (all together, a wave across the crowd, a random sparkle)
 //   quiet moments a share of the crowd holds up a phone torch
+//   slow songs    the crowd sways from side to side instead of jumping, in the peaks too
+//   the peaks     about a third of the crowd films the stage on their phones (screens lit, arms up and forward)
 //   house lights  the bands go dark and the crowd stands in the warm light
 
 const PEOPLE = { high: 2000, low: 1100 };
@@ -39,6 +41,7 @@ function personGeometry() {
         add(new THREE.BoxGeometry(0.075, 0.62, 0.075).translate(0, -0.31, 0), 1, side);
         add(new THREE.BoxGeometry(0.1, 0.07, 0.1).translate(0, -0.56, 0), 2, side);       // the wristband
     }
+    add(new THREE.BoxGeometry(0.1, 0.17, 0.016), 3, 0);                                   // a phone, held up to film (shown only then)
     return mergeGeometries(parts);
 }
 
@@ -52,6 +55,8 @@ const VERTEX = /* glsl */ `
     uniform float uEnergy;    // how loud the show is, 0..1
     uniform float uHands;     // 0 = arms down, 1 = hands up
     uniform float uTorch;
+    uniform float uSlow;      // 1 in a slow song: the crowd sways sideways
+    uniform float uFilm;      // 1 in a peak: a share of the crowd films
     varying float vPart;
     varying vec2 vSeed;
     varying vec3 vNormal;
@@ -66,16 +71,24 @@ const VERTEX = /* glsl */ `
         vec3 n = normal;
         // who has a phone torch up in the quiet parts (about one in six)
         float torch = step(aSeed.y, 0.17) * uTorch;
-        if (aPart > 0.5) {
+        // who is filming in the peaks (about one in three, never the people with a torch)
+        float filming = step(0.64, aSeed.y) * smoothstep(0.35, 0.9, uFilm);
+        if (aPart > 2.5) {
+            // the phone: only on a person who is filming, in front of the face with its screen towards them
+            p = p * filming + vec3(0.0, 1.76, -0.4);
+            vLit = 2.0;
+        } else if (aPart > 0.5) {
             // this person's arms: up with the crowd's hands (not everyone, not all at once), pumping on the beat
             float joins = smoothstep(aSeed.x - 0.15, aSeed.x + 0.15, uHands * 1.15);
             float raise = joins * (2.55 + 0.35 * uPulse) + (1.0 - joins) * 0.12 * uPulse;
             // a torch is held up in one hand
             raise = max(raise, torch * step(0.0, aSide) * 2.7);
+            // filming: both arms up and forward towards the stage, hands together in front of the face
+            raise = mix(raise, -2.3, filming);
             float c = cos(raise), s = sin(raise);
             p = vec3(p.x, p.y * c + p.z * s, -p.y * s + p.z * c);
             n = vec3(n.x, n.y * c + n.z * s, -n.y * s + n.z * c);
-            p += vec3(aSide * 0.26, 1.38, 0.0);
+            p += vec3(aSide * 0.26 * (1.0 - 0.62 * filming), 1.38, 0.0);
             vLit = torch * step(0.0, aSide);
         } else {
             vLit = 0.0;
@@ -84,6 +97,12 @@ const VERTEX = /* glsl */ `
         // real crowd); a sway most of the time, a bounce in a groove, a full jump only in the peaks
         float hop = pow(abs(cos(3.14159 * (uBeat + (aSeed.x - 0.5) * 0.06))), 1.6);
         float jump = 0.02 + 0.07 * uEnergy + 0.3 * smoothstep(0.7, 1.0, uEnergy);
+        // a slow song: no jumping, the whole crowd leans and sways from side to side (a left and a right in four beats,
+        // a little behind from one row's side to the next, so it rolls across the crowd)
+        jump *= 1.0 - 0.85 * uSlow;
+        float swing = sin(1.5708 * uBeat + aSpot.x * 0.11 + (aSeed.x - 0.5) * 0.5);
+        float lean = clamp(position.y / 1.7, 0.0, 1.0);
+        p.x += uSlow * swing * (0.09 + 0.2 * uEnergy) * (0.35 + 0.65 * lean);
         p.y = p.y * aSpot.y + jump * hop * (0.65 + 0.35 * aSeed.y);
         p.x += aSpot.x;
         p.z += aSpot.z;
@@ -116,7 +135,10 @@ const FRAGMENT = /* glsl */ `
         c += show * uStage * (0.05 + 0.3 * max(0.0, -n.z));
         c += vec3(1.0, 0.72, 0.42) * uHouse * (0.035 + 0.11 * max(0.0, n.y));
         c += vec3(1.0, 0.97, 0.9) * uFlash * (0.2 + 0.5 * max(0.0, -n.z));
-        if (vPart > 1.5) {
+        if (vPart > 2.5) {
+            // a phone filming: its screen faces the person (and so the back of the crowd): bright, cool, with a little of the show's colour
+            c = mix(vec3(0.02, 0.02, 0.025), mix(vec3(1.5, 1.7, 2.1), (uColorA + uColorB), 0.25), step(0.5, vNormal.z));
+        } else if (vPart > 1.5) {
             // the wristband: one of the show's two colours, in the pattern of the moment
             float pattern = mod(floor(uBeat / 16.0), 3.0);
             float together = 0.25 + 0.75 * uPulse;
@@ -134,7 +156,7 @@ const FRAGMENT = /* glsl */ `
 export default function Crowd({ look, quality = 'low', blinders = 8 }) {
     const count = PEOPLE[quality] ?? PEOPLE.low;
     const mesh = useRef();
-    const state = useRef({ hands: 0, torch: 0, bands: 0, energy: 0, beat: 0 });
+    const state = useRef({ hands: 0, torch: 0, bands: 0, energy: 0, beat: 0, slow: 0, film: 0 });
 
     const geometry = useMemo(() => {
         const g = new THREE.InstancedBufferGeometry().copy(personGeometry());
@@ -167,7 +189,7 @@ export default function Crowd({ look, quality = 'low', blinders = 8 }) {
         fragmentShader: FRAGMENT,
         toneMapped: false,
         uniforms: {
-            uBeat: { value: 0 }, uPulse: { value: 0 }, uEnergy: { value: 0 }, uHands: { value: 0 }, uTorch: { value: 0 },
+            uBeat: { value: 0 }, uPulse: { value: 0 }, uEnergy: { value: 0 }, uHands: { value: 0 }, uTorch: { value: 0 }, uSlow: { value: 0 }, uFilm: { value: 0 },
             uBands: { value: 0 }, uStage: { value: 0 }, uHouse: { value: 0 }, uFlash: { value: 0 },
             uColorA: { value: new THREE.Color() }, uColorB: { value: new THREE.Color() },
         },
@@ -197,6 +219,11 @@ export default function Crowd({ look, quality = 'low', blinders = 8 }) {
         u.uBeat.value = st.beat;
         u.uPulse.value = playing ? Math.min(1, (target.pulse ?? 0) / Math.max(0.15, target.pulseAmount ?? 0.4)) : 0.35;
         u.uEnergy.value = st.energy;
+        // slow songs sway (look.slow: lib/show/timeline.js); in the peaks a share of the crowd films
+        st.slow += ((playing ? (target.slow ?? 0) : 0) - st.slow) * Math.min(1, delta * 1.5);
+        st.film += ((playing && crowd !== undefined && crowd >= 1 ? 1 : 0) - st.film) * Math.min(1, delta * 1.2);
+        u.uSlow.value = st.slow;
+        u.uFilm.value = st.film;
         u.uHands.value = st.hands;
         u.uTorch.value = st.torch;
         u.uBands.value = st.bands;

@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { addAfterEffect } from '@react-three/fiber';
-import { Check, Download, Info, Link2, X } from 'lucide-react';
+import { Check, Download, Heart, Info, Link2, Send, Smartphone, X } from 'lucide-react';
 import { songLink } from '@/lib/show/share';
 
 // Extras for a playing song, each behind its own switch (lib/features.js):
-//   share        a link that opens this song at this moment, and a poster of the stage as it looks now
+//   share        a link that opens this song at this moment, a poster of the stage as it looks now, and a preview
+//                of it as an Instagram story (a 9:16 crop of the live stage, with a picture to save)
 //   how it works what the analysis found and why the rig is doing what it does, live
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -48,9 +49,114 @@ function savePoster(stage, show) {
     });
 }
 
+/**
+ * Draws the stage into a 9:16 story frame: the middle of the picture, filling the frame (how a story crops a wider
+ * picture), with the song on a sticker near the bottom. The preview and the saved picture both come from here.
+ */
+function drawStory(ctx, source, w, h, show) {
+    const want = w / h;
+    const have = source.width / source.height;
+    const sw = have > want ? source.height * want : source.width;
+    const sh = have > want ? source.height : source.width / want;
+    ctx.drawImage(source, (source.width - sw) / 2, (source.height - sh) / 2, sw, sh, 0, 0, w, h);
+    const unit = w / 100;
+    const shade = ctx.createLinearGradient(0, h * 0.6, 0, h);
+    shade.addColorStop(0, 'rgba(0,0,0,0)');
+    shade.addColorStop(1, 'rgba(0,0,0,0.55)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, h * 0.6, w, h * 0.4);
+    // the music sticker: a rounded white pill with the song
+    const label = `\u266A ${show.title}${show.artist ? ` \u00B7 ${show.artist}` : ''}`;
+    ctx.font = `700 ${unit * 4.4}px system-ui, sans-serif`;
+    const textW = Math.min(w - unit * 16, ctx.measureText(label).width);
+    const padX = unit * 4;
+    const boxW = textW + padX * 2;
+    const boxH = unit * 10;
+    const x = (w - boxW) / 2;
+    const y = h * 0.72;
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.beginPath();
+    ctx.roundRect(x, y, boxW, boxH, boxH / 2);
+    ctx.fill();
+    ctx.fillStyle = '#111111';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, x + padX, y + boxH / 2, textW);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = `600 ${unit * 3}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('lit by StageVerse', w / 2, y + boxH + unit * 6);
+    ctx.textAlign = 'start';
+    ctx.textBaseline = 'alphabetic';
+}
+
+/** Save the story picture (1080 x 1920) from the stage as it looks now. */
+function saveStory(stage, show) {
+    const source = stage?.querySelector('canvas');
+    if (!source) return;
+    const stop = addAfterEffect(() => {
+        stop();
+        const out = document.createElement('canvas');
+        out.width = 1080;
+        out.height = 1920;
+        drawStory(out.getContext('2d'), source, out.width, out.height, show);
+        out.toBlob((blob) => {
+            if (!blob) return;
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `stageverse-story-${(show.slug ?? show.title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jpg`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        }, 'image/jpeg', 0.92);
+    });
+}
+
+/** How the stage would look as an Instagram story: a live 9:16 phone, with the story's own top and bottom bars. Nothing is posted. */
+function StoryPreview({ show, stage, onClose }) {
+    const canvas = useRef(null);
+    const close = useRef(null);
+    useEffect(() => {
+        const source = stage.current?.querySelector('canvas');
+        const ctx = canvas.current?.getContext('2d');
+        if (!source || !ctx) return undefined;
+        // a WebGL canvas can only be read in the frame it was drawn: copy it after every frame
+        const stop = addAfterEffect(() => drawStory(ctx, source, 360, 640, show));
+        return stop;
+    }, [stage, show]);
+    useEffect(() => {
+        close.current?.focus();
+        const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+        window.addEventListener('keydown', onKey, true);
+        return () => window.removeEventListener('keydown', onKey, true);
+    }, [onClose]);
+    return (
+        <div role="dialog" aria-modal="true" aria-label="Instagram story preview" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/85 p-4">
+            <div className="relative aspect-[9/16] h-[min(78vh,640px)] overflow-hidden rounded-[28px] border-4 border-white/20 bg-black shadow-2xl">
+                <canvas ref={canvas} width={360} height={640} className="h-full w-full" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent px-3 pb-8 pt-3 text-white">
+                    <div className="h-0.5 overflow-hidden rounded-full bg-white/35"><div className="story-progress h-full bg-white" /></div>
+                    <div className="mt-2 flex items-center gap-2 text-xs font-semibold">
+                        <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-tr from-[#ffb000] via-[#ff3d7a] to-[#8a2be2] text-[10px] font-black text-white">you</span>
+                        <span>your.name</span><span className="font-normal text-white/70">now</span>
+                    </div>
+                </div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-3 px-3 pb-4 text-white">
+                    <span className="flex-1 rounded-full border border-white/60 px-4 py-2 text-xs text-white/85">Send message</span>
+                    <Heart className="h-6 w-6" aria-hidden /><Send className="h-6 w-6" aria-hidden />
+                </div>
+            </div>
+            <p className="max-w-xs text-center text-xs text-white/70">A preview of the middle of the live stage as a story. Nothing is posted to Instagram: save the picture, then add it from your phone.</p>
+            <div className="flex gap-2">
+                <button type="button" onClick={() => saveStory(stage.current, show)} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-bold text-black"><Download className="h-4 w-4" aria-hidden /> Save story picture</button>
+                <button ref={close} type="button" onClick={onClose} className="flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-xs font-bold text-white"><X className="h-4 w-4" aria-hidden /> Close</button>
+            </div>
+        </div>
+    );
+}
+
 /** Share buttons for the now-playing panel. */
 export function ShareButtons({ show, time, stage }) {
     const [copied, setCopied] = useState(false);
+    const [story, setStory] = useState(false);
     const copy = async () => {
         try {
             await navigator.clipboard.writeText(songLink(show.slug, time, window.location.origin));
@@ -69,6 +175,10 @@ export function ShareButtons({ show, time, stage }) {
             <button type="button" onClick={() => savePoster(stage.current, show)} className={button} title="Save a picture of the stage as it looks now">
                 <Download className="h-3.5 w-3.5" /> Poster
             </button>
+            <button type="button" onClick={() => setStory(true)} className={button} title="See how the stage would look as an Instagram story">
+                <Smartphone className="h-3.5 w-3.5" /> Story
+            </button>
+            {story && <StoryPreview show={show} stage={stage} onClose={() => setStory(false)} />}
         </>
     );
 }

@@ -254,3 +254,8 @@ html.show-immersive header {
 }
 /* Anton has one weight: no fake bold (outside the layers, so it wins over font-bold and font-black) */
 .crew-type :is(h1, h2, h3) { font-weight: 400; letter-spacing: 0.01em; }
+
+/* the Instagram story preview's progress bar: a story runs for 15 seconds */
+@keyframes storyProgress { from { width: 0; } to { width: 100%; } }
+.story-progress { animation: storyProgress 15s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .story-progress { animation: none; width: 40%; } }

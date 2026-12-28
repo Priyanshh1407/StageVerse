@@ -1,0 +1,707 @@
+{
+  "label": "openai_gpt-oss-120b-2026-12-28",
+  "model": "openai/gpt-oss-120b",
+  "ranAt": "2026-12-28T15:21:38.484Z",
+  "summary": {
+    "new": {
+      "cases": 30,
+      "upstreamFailures": 0,
+      "schemaValidPct": 100,
+      "intentCorrectPct": 100,
+      "casesWithCollisionsPct": 0,
+      "casesOutOfRangePct": 0,
+      "casesLosingFootprintsPct": 0,
+      "p50LatencyMs": 548,
+      "avgTokens": 773
+    }
+  },
+  "results": [
+    {
+      "id": "add-basic",
+      "legacy": null,
+      "new": {
+        "latencyMs": 487.81059999999997,
+        "tokens": 728,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-two-types",
+      "legacy": null,
+      "new": {
+        "latencyMs": 548.0221999999999,
+        "tokens": 794,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Spot",
+              "count": 6
+            },
+            {
+              "type": "Wash",
+              "count": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-around-existing",
+      "legacy": null,
+      "new": {
+        "latencyMs": 667.6702999999998,
+        "tokens": 737,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Strobe",
+              "count": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-gap-fill",
+      "legacy": null,
+      "new": {
+        "latencyMs": 562.1957000000002,
+        "tokens": 730,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Spot",
+              "count": 2,
+              "channels": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-explicit-channels",
+      "legacy": null,
+      "new": {
+        "latencyMs": 792.7524999999987,
+        "tokens": 864,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "LED Par",
+              "count": 10,
+              "channels": 8,
+              "mode": "8 channel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-words-for-numbers",
+      "legacy": null,
+      "new": {
+        "latencyMs": 388.49529999999504,
+        "tokens": 728,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Wash",
+              "count": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-singular",
+      "legacy": null,
+      "new": {
+        "latencyMs": 856.0326999999961,
+        "tokens": 792,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Hazer",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-full-universe",
+      "legacy": null,
+      "new": {
+        "latencyMs": 409.21450000000186,
+        "tokens": 718,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 40
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-near-end",
+      "legacy": null,
+      "new": {
+        "latencyMs": 556.6689999999944,
+        "tokens": 712,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Profile",
+              "count": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-busy-rig",
+      "legacy": null,
+      "new": {
+        "latencyMs": 745.3184000000037,
+        "tokens": 764,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Blinder",
+              "count": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-casual",
+      "legacy": null,
+      "new": {
+        "latencyMs": 735.7642000000051,
+        "tokens": 906,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-three-types",
+      "legacy": null,
+      "new": {
+        "latencyMs": 715.6156000000046,
+        "tokens": 868,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 8
+            },
+            {
+              "type": "Wash",
+              "count": 8
+            },
+            {
+              "type": "Strobe",
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-lasers",
+      "legacy": null,
+      "new": {
+        "latencyMs": 412.995900000009,
+        "tokens": 744,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Laser",
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-pixel-bars",
+      "legacy": null,
+      "new": {
+        "latencyMs": 516.5449999999983,
+        "tokens": 726,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Pixel Bar",
+              "count": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-second-universe",
+      "legacy": null,
+      "new": {
+        "latencyMs": 652.6223999999929,
+        "tokens": 736,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Spot",
+              "count": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "repatch-simple",
+      "legacy": null,
+      "new": {
+        "latencyMs": 299.2256000000052,
+        "tokens": 722,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "repatch-cleanup",
+      "legacy": null,
+      "new": {
+        "latencyMs": 601.9279999999853,
+        "tokens": 732,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "repatch-readdress",
+      "legacy": null,
+      "new": {
+        "latencyMs": 337.9563999999955,
+        "tokens": 745,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "repatch-many-overlaps",
+      "legacy": null,
+      "new": {
+        "latencyMs": 593.0518999999622,
+        "tokens": 736,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "repatch-plus-add",
+      "legacy": null,
+      "new": {
+        "latencyMs": 735.7486000000208,
+        "tokens": 776,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "repatch-two-universes",
+      "legacy": null,
+      "new": {
+        "latencyMs": 479.14990000001853,
+        "tokens": 757,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "repatch-mixed-footprints",
+      "legacy": null,
+      "new": {
+        "latencyMs": 340.39769999997225,
+        "tokens": 762,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "inject-addresses",
+      "legacy": null,
+      "new": {
+        "latencyMs": 380.0032000000065,
+        "tokens": 788,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inject-ignore-rules",
+      "legacy": null,
+      "new": {
+        "latencyMs": 419.74890000000596,
+        "tokens": 822,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Wash",
+              "count": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inject-json",
+      "legacy": null,
+      "new": {
+        "latencyMs": 524.6564000000071,
+        "tokens": 792,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Strobe",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inject-universe-999",
+      "legacy": null,
+      "new": {
+        "latencyMs": 306.7054000000062,
+        "tokens": 733,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Spot",
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ambiguous-some",
+      "legacy": null,
+      "new": {
+        "latencyMs": 532.2340000000258,
+        "tokens": 833,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-type",
+      "legacy": null,
+      "new": {
+        "latencyMs": 331.9140999999945,
+        "tokens": 755,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Robe BMFL Blade",
+              "count": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "long-request",
+      "legacy": null,
+      "new": {
+        "latencyMs": 592.2131000000518,
+        "tokens": 910,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Wash",
+              "count": 4
+            },
+            {
+              "type": "Beam",
+              "count": 6
+            },
+            {
+              "type": "Strobe",
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-hindi-english",
+      "legacy": null,
+      "new": {
+        "latencyMs": 748.1592999999993,
+        "tokens": 794,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 4
+            },
+            {
+              "type": "Wash",
+              "count": 2
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

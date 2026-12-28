@@ -1,7 +1,7 @@
 {
   "label": "rule-reader",
   "model": "lib/dmx/ruleIntent.js (no API calls)",
-  "ranAt": "2026-12-28T14:51:42.966Z",
+  "ranAt": "2026-12-28T15:14:23.048Z",
   "summary": {
     "new": {
       "cases": 30,

@@ -35,6 +35,11 @@ describe('ruleIntent (patch fallback)', () => {
         ['I need a dozen wash lights', { action: 'add', fixtures: [{ type: 'Wash', count: 12 }] }],
         ['fix the collisions', { action: 'repatch', fixtures: [] }],
         ['Repatch and add 4 beams', { action: 'repatch', fixtures: [{ type: 'Beam', count: 4 }] }],
+        ['put in thirty two blinders along the front', { action: 'add', fixtures: [{ type: 'Blinder', count: 32 }] }],
+        ['add forty-five beams', { action: 'add', fixtures: [{ type: 'Beam', count: 45 }] }],
+        ['Add 2 spots on each of the 3 trusses', { action: 'add', fixtures: [{ type: 'Spot', count: 6 }] }],
+        ['Squash the whole patch down so there are no gaps left', { action: 'repatch', fixtures: [] }],
+        ['The rig is clashing. Sort it out and add 2 hazers and 3 lasers', { action: 'repatch', fixtures: [{ type: 'Laser', count: 3 }, { type: 'Hazer', count: 2 }] }],
     ])('%s', (text, expected) => {
         expect(ruleIntent(text)).toEqual(expected);
     });

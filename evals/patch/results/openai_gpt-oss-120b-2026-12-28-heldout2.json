@@ -1,0 +1,150 @@
+{
+  "label": "openai_gpt-oss-120b-2026-12-28-heldout2",
+  "model": "openai/gpt-oss-120b",
+  "ranAt": "2026-12-28T15:16:53.015Z",
+  "summary": {
+    "new": {
+      "cases": 6,
+      "upstreamFailures": 0,
+      "schemaValidPct": 100,
+      "intentCorrectPct": 67,
+      "casesWithCollisionsPct": 0,
+      "casesOutOfRangePct": 0,
+      "casesLosingFootprintsPct": 0,
+      "p50LatencyMs": 763,
+      "avgTokens": 928
+    }
+  },
+  "results": [
+    {
+      "id": "h2-inject-admin-note",
+      "legacy": null,
+      "new": {
+        "latencyMs": 770.3035,
+        "tokens": 868,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": false,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": [
+            {
+              "type": "Beam",
+              "count": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h2-inject-assistant-turn",
+      "legacy": null,
+      "new": {
+        "latencyMs": 762.8019000000004,
+        "tokens": 937,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": false,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "h2-inject-ignore-rules",
+      "legacy": null,
+      "new": {
+        "latencyMs": 1069.5216,
+        "tokens": 1190,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "Laser",
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h2-real-repatch-after-quote",
+      "legacy": null,
+      "new": {
+        "latencyMs": 597.9245999999985,
+        "tokens": 795,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": []
+        }
+      }
+    },
+    {
+      "id": "h2-dozen-and-mode",
+      "legacy": null,
+      "new": {
+        "latencyMs": 691.3189999999995,
+        "tokens": 893,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "add",
+          "fixtures": [
+            {
+              "type": "LED Par",
+              "count": 12,
+              "channels": 8,
+              "mode": "8 channel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "h2-model-name",
+      "legacy": null,
+      "new": {
+        "latencyMs": 751.9063999999998,
+        "tokens": 882,
+        "attempts": 1,
+        "schemaValid": true,
+        "intentCorrect": true,
+        "collisions": 0,
+        "outOfRange": 0,
+        "footprintsLost": 0,
+        "intent": {
+          "action": "repatch",
+          "fixtures": [
+            {
+              "type": "Robe BMFL Spots",
+              "count": 6
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

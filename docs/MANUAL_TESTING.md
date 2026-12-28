@@ -600,3 +600,12 @@ npm ci && npm run lint && npm run test:coverage && npm run build
 ---
 
 **Not covered here:** ticketing (purchase, tickets, inventory) is parked; see "Parked: Ticketing" in [`UPGRADE_PLAN.md`](../UPGRADE_PLAN.md). The ticket widget's crash (BUG-01) still exists by design until that work resumes.
+
+## 10q. Slow-song sway, the filming crowd and the story preview
+| # | What | How | Expect |
+|---|------|-----|--------|
+| 10q.1 | Slow songs sway | Play *Yellow*, *Closer*, *Band4Band* or *Karan Aujla*; stay in a peak, view Audience (key 2) | The crowd leans and sways side to side (one left and one right per four beats, rolling across), with only a small bob; no jumping |
+| 10q.2 | Fast songs still jump | Play *Goosebumps* in a peak | Jumping as before, no sway |
+| 10q.3 | Filming crowd | Any song, any stage, in a peak, Audience view | About a third of the crowd has both arms up and forward with a small bright phone screen; they lower again when the peak ends |
+| 10q.4 | Story preview | During a song, `Story` next to `Poster` | A 9:16 phone shows the middle of the live stage with the story's progress bar, "your.name", "Send message", and the song as a sticker; Esc closes it |
+| 10q.5 | Save the picture | `Save story picture` | A 1080 x 1920 JPEG with the song sticker |
