@@ -54,6 +54,24 @@ describe('grandMA3 patch export', () => {
         expect(xml).not.toContain('FID="102"');
     });
 
+    it('is well-formed XML, whatever the names contain, and says it is experimental', () => {
+        const nasty = ['Wash <"Big"> & Co', "O'Brien's ]]> rig", 'a--b', 'tab\tname', 'ünïcödé 光'];
+        const { xml } = toGrandMA3Xml(nasty.map((p, i) => fixture(i + 1, 1, 1 + i * 30, 20, p, 'Mode & <1>')), { name: 'Show <&> "x" -- y' });
+        // strip comments, then walk the tags with a stack: every element closes, nothing is left open, attributes are quoted
+        const body = xml.replace(/<!--[\s\S]*?-->/g, '').replace(/<\?xml[^>]*\?>/, '');
+        const stack = [];
+        for (const m of body.matchAll(/<(\/?)([A-Za-z][\w]*)((?:\s+[\w]+="[^"<&]*(?:&(?:amp|lt|gt|quot|apos);[^"<&]*)*")*)\s*(\/?)>/g)) {
+            if (m[1]) expect(stack.pop()).toBe(m[2]);
+            else if (!m[4]) stack.push(m[2]);
+        }
+        expect(stack).toEqual([]);
+        // no stray "<" or "&" left outside the tags and entities
+        expect(body.replace(/<[^>]*>/g, '').replace(/&(amp|lt|gt|quot|apos);/g, '')).not.toMatch(/[<&]/);
+        expect([...body.matchAll(/="([^"]*)"/g)].every((m) => !/[<>"]|&(?!(amp|lt|gt|quot|apos);)/.test(m[1]))).toBe(true);
+        // the file doesn't claim an import it has never had
+        expect(xml).toContain('Experimental layout: not yet test-imported on grandMA3');
+    });
+
     it('names the file after the show', () => {
         expect(grandMA3FileName('WorldTour_Arena_vFinal.shw')).toBe('WorldTour_Arena_vFinal_grandMA3_patch.xml');
         expect(grandMA3FileName('Sunburn: Main / Stage')).toBe('Sunburn_Main_Stage_grandMA3_patch.xml');

@@ -97,7 +97,7 @@ Details: [`docs/homepage-show.md`](docs/homepage-show.md).
 </p>
 
 ### 4. grandMA3 patch export
-The crew's patch sheet downloads the show's patch as a grandMA3 XML file ([`lib/patch/grandma3.js`](lib/patch/grandma3.js)), ready to import on a grandMA3 console. Lines with clashing or invalid addresses are left out and listed at the top of the file. It hasn't been test-imported on grandMA3 onPC yet.
+The crew's patch sheet downloads the show's patch as an XML file in a grandMA3-style layout ([`lib/patch/grandma3.js`](lib/patch/grandma3.js)). Lines with clashing or invalid addresses are left out and listed at the top of the file. **Experimental:** it has not been imported on grandMA3, and MA Lighting's manual doesn't publish the XML schema or document importing a patch from XML (it documents MVR for that), so the layout is my own. The test that would settle it is in [`docs/GRANDMA3_TEST.md`](docs/GRANDMA3_TEST.md).
 
 ## 🎭 What each role can do
 
@@ -228,7 +228,7 @@ Written down on purpose: this is a portfolio project, and these are the honest e
 - **Sentiment analysis isn't built.** The analysis page shows labelled sample data.
 - **Phones get a lighter homepage.** The scroll show plays, but the playground (songs, desk) is one plain card with a link to open on a computer.
 - **Custom analytics events** need a Vercel plan that includes them; visitors and page views work on every plan.
-- The AI patch eval uses 30 cases I wrote, and the second prompt version was tuned on them, so its 100% intent accuracy is optimistic; a held-out case set is the next step. Gemini results are pending: the free tier's 20 requests/day per model is less than one full run.
+- The AI patch eval's 100% is on 30 cases the prompt was tuned on. On a **held-out set of 10 new cases** (written after the tuning, run once, the prompt untouched) the same model scored **90%** (9 of 10; the miss obeyed a fake `SYSTEM:` line in the request and switched to a repatch, with no collisions, since addresses never come from the model). The offline rule reader used when no AI answers drops from 29 of 30 to **2 of 10** on the same new cases (`npm run eval:patch -- --rules --no-legacy --cases cases-heldout.json`). Gemini results are pending: the free tier's 20 requests/day per model is less than one full run.
 
 ## 📄 Disclaimer
 
@@ -241,7 +241,7 @@ This is a non-commercial portfolio project built for learning. The songs used in
 - [x] 3D homepage concert with song analysis and automatic light-show programming.
 - [x] Genre-aware song analysis (EDM, pop, rap, Bollywood) with a scored, hand-marked test set.
 - [x] Special effects on the homepage stage: CO2 jets (floor and truss), confetti, streamers, stage pyro and a song-driven fireworks finale, on the desk, in every song and in uploads (flames and cold sparks were tried and dropped).
-- [x] GrandMA3 patch export: the patch sheet downloads the patch as grandMA3 XML (`lib/patch/grandma3.js`; lines with clashes or bad addresses are left out and listed in the file). Not yet test-imported on grandMA3 onPC.
+- [x] Patch export in a grandMA3-style XML layout (`lib/patch/grandma3.js`; lines with clashes or bad addresses are left out and listed in the file). Experimental: never imported on grandMA3, whose manual documents MVR, not XML, for importing a patch ([`docs/GRANDMA3_TEST.md`](docs/GRANDMA3_TEST.md)).
 - [x] Live DMX monitor on the desk: the 512 values per universe and the sACN (E1.31) packet bytes, simulated in the browser.
 - [x] A festival with four stages on the homepage, each with its own rules, cameras and a test page.
 - [x] Browser tests (Playwright) for every role.

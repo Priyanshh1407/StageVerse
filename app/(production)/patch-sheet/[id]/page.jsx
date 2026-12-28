@@ -250,7 +250,7 @@ export default function PatchSheetPage(props) {
               <button
                 onClick={handleExportGrandMA3}
                 disabled={isLoading || !patches.length}
-                title="Download the patch as a grandMA3 XML file"
+                title="Download the patch as a grandMA3 XML file (experimental: not yet test-imported)"
                 className="flex items-center justify-center gap-2 px-3 py-2 bg-[#1a1a1a] hover:bg-[#2c3e50] border border-[#2c3e50] rounded-lg text-xs font-bold text-slate-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download className="w-3.5 h-3.5" />

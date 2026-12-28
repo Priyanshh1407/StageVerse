@@ -18,7 +18,7 @@ A third flagship (concurrency-safe ticketing, UPG-01) comes back when ticketing 
 - Phases 0–5 done (see FIX_LOG.md). Phase 6: BUG-10, hygiene, deployment (Vercel, live at stage-verse.vercel.app), `/api/health`, DOC-01 and UPG-04 done; the demo video and the re-audit are still open.
 - UPG-04 grew well beyond its plan (Nov 2026): a festival main stage with PA, 9 hand-marked demo songs, genre-aware song analysis with a scored test set, a DMX-style lighting desk, 56–60 FPS at every scroll stop on the Iris Xe. Plus a grandMA3 patch export and a new logo.
 - **326 tests** (30 files) passing · lint 0 errors · build passes. Work since 2026-10-29 is on `upg-04-homepage` (local, not yet pushed).
-- Open (developer): Atlas password rotation; a test import of the grandMA3 export in grandMA3 onPC; listening through the demo songs' section marks.
+- Open (developer): Atlas password rotation; the test in docs/GRANDMA3_TEST.md (export a small patch from grandMA3 onPC and compare it with ours; the manual documents MVR, not XML, for importing a patch); listening through the demo songs' section marks.
 - Homepage special effects done (Nov 2026): CO2 jets (floor and truss), confetti, streamers, stage pyro and a song-driven fireworks finale; live CO2/confetti keys during a song; a loading screen. Flames and cold sparks were tried and dropped.
 - One site palette from the logo (sunset, purple, white), a finale flicker fix (BUG-33), and an author credit in the footer, loading screen and metadata (Nov 2026). A light theme is being considered (preview shared; not decided).
 - Dashboard fixes found by clicking through every role (BUG-34 to BUG-41, Nov 2026): button fills, fan notifications on every page, fan direct messages, artist polls list and preview, real organizer KPIs, View Live, crew archive and tasks, Escape on popups, the profile form, a post-login 404.
@@ -239,7 +239,7 @@ Items:
     - 9 hand-marked demo songs from per-genre folders (`npm run demos`), a genre-first playground, a DMX-style desk (STAGEVERSE CONSOLE), smooth damped scroll.
     - Performance: shaders compiled before each part is shown, the fog shrunk, deferred dressing: 56–60 FPS at every scroll stop on the Iris Xe.
     - Special effects (done): CO2, confetti, streamers and fireworks, one draw call each and nothing drawn while idle; the desk FINALE holds 60 FPS (1% low ~58.5) on the Iris Xe.
-- [x] **UPG-05 grandMA3 patch export** (added 2026-11-05): the patch sheet downloads the patch as grandMA3 XML (`lib/patch/grandma3.js`); lines with address clashes or invalid addresses are left out and listed in the file; 5 tests. Not yet test-imported on grandMA3 onPC.
+- [x] **UPG-05 grandMA3 patch export** (added 2026-11-05): the patch sheet downloads the patch as grandMA3 XML (`lib/patch/grandma3.js`); lines with address clashes or invalid addresses are left out and listed in the file; 5 tests. Experimental: not test-imported, and grandMA3's manual doesn't document importing a patch from XML (see docs/GRANDMA3_TEST.md).
 - [x] **New logo** (2026-11-05): a sprayed "Stage" with a sunset script "Verse", in one component (`components/brand/Logo.jsx`) used on every page and dashboard, on the LED wall and the gate sign, plus a new favicon and app icon.
 - [ ] 60–90 s demo GIF or video: run a live show with an encore vote across three browser windows (artist, crew, fan) — S
 - [ ] Re-run `project-audit-upgrade` (re-audit), then `project-interview-report`, then `project-mock-interview` — S

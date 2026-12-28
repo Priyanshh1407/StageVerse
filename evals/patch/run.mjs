@@ -4,6 +4,10 @@
 //   npm run eval:patch -- --model gemini-3.5-flash-lite
 //   npm run eval:patch -- --provider groq             # openai/gpt-oss-120b (uses GROQ_API_KEY)
 //   npm run eval:patch -- --fake          # scripted model, checks the harness only (no API calls)
+//   npm run eval:patch -- --rules --no-legacy   # the offline rule reader (used when no AI answers), no API calls
+//   npm run eval:patch -- --cases cases-heldout.json --no-legacy
+//                                         # the held-out set (written after the prompt was tuned, never tuned on),
+//                                         # the new pipeline only (about 10 requests)
 //
 // Writes evals/patch/results/<label>.json and prints a summary table.
 import fs from 'node:fs';
@@ -12,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import { allocate, repatch, findConflicts } from '../../lib/dmx/allocate.js';
 import { getIntent } from '../../lib/dmx/intent.js';
+import { ruleIntent } from '../../lib/dmx/ruleIntent.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -36,7 +41,15 @@ async function paced(fn) {
         apiMs += performance.now() - t;
     }
 }
-const cases = JSON.parse(fs.readFileSync(path.join(here, 'cases.json'), 'utf8'));
+const CASES_FILE = args.includes('--cases') ? args[args.indexOf('--cases') + 1] : 'cases.json';
+const NO_LEGACY = args.includes('--no-legacy');
+const RULES = args.includes('--rules');
+// The rule reader as a "model": reads the request (not a repair note), answers with the intent as JSON, or nothing
+const rulesModel = async ({ user }) => {
+    const intent = ruleIntent(String(user).split('\n\n(Your previous answer')[0]);
+    return { text: intent ? JSON.stringify(intent) : '', tokens: 0 };
+};
+const cases = JSON.parse(fs.readFileSync(path.join(here, CASES_FILE), 'utf8'));
 
 // ---------- model access ----------
 async function groqGenerate({ system, user, json, temperature }) {
@@ -273,16 +286,17 @@ function summarize(allRows) {
 const results = [];
 for (const c of cases) {
     const fake = FAKE ? fakeFor(c) : null;
-    const legacy = await runLegacy(c, fake ? fake.legacyModel : (o) => generate(o));
-    const fresh = await runNew(c, fake ? fake.newModel : (o) => generate(o));
+    const legacy = NO_LEGACY ? null : await runLegacy(c, fake ? fake.legacyModel : (o) => generate(o));
+    const fresh = await runNew(c, RULES ? rulesModel : fake ? fake.newModel : (o) => generate(o));
     results.push({ id: c.id, legacy, new: fresh });
-    process.stdout.write(`${c.id.padEnd(26)} legacy ${legacy.intentCorrect ? 'ok ' : 'x  '} coll=${legacy.collisions ?? '-'}   new ${fresh.intentCorrect ? 'ok ' : 'x  '} coll=${fresh.collisions ?? '-'}${fresh.error ? `  (${fresh.error})` : ''}\n`);
+    process.stdout.write(`${c.id.padEnd(26)} ${legacy ? `legacy ${legacy.intentCorrect ? 'ok ' : 'x  '} coll=${legacy.collisions ?? '-'}   ` : ''}new ${fresh.intentCorrect ? 'ok ' : 'x  '} coll=${fresh.collisions ?? '-'}${fresh.error ? `  (${fresh.error})` : ''}\n`);
 }
 
-const summary = { legacy: summarize(results.map((r) => r.legacy)), new: summarize(results.map((r) => r.new)) };
+const summary = { ...(NO_LEGACY ? {} : { legacy: summarize(results.map((r) => r.legacy)) }), new: summarize(results.map((r) => r.new)) };
 // Model ids like "openai/gpt-oss-120b" contain "/", which can't go in a file name
-const label = FAKE ? 'FAKE-harness-check' : `${MODEL.replace(/[^\w.-]+/g, '_')}-${new Date().toISOString().slice(0, 10)}`;
-const out = { label, model: FAKE ? 'scripted (no API calls)' : MODEL, ranAt: new Date().toISOString(), summary, results };
+const setName = CASES_FILE === 'cases.json' ? '' : `-${CASES_FILE.replace(/^cases-?|\.json$/g, '') || 'set'}`;
+const label = RULES ? `rule-reader${setName}` : FAKE ? `FAKE-harness-check${setName}` : `${MODEL.replace(/[^\w.-]+/g, '_')}-${new Date().toISOString().slice(0, 10)}${setName}`;
+const out = { label, model: RULES ? 'lib/dmx/ruleIntent.js (no API calls)' : FAKE ? 'scripted (no API calls)' : MODEL, ranAt: new Date().toISOString(), summary, results };
 fs.mkdirSync(path.join(here, 'results'), { recursive: true });
 fs.writeFileSync(path.join(here, 'results', `${label}.json`), JSON.stringify(out, null, 2) + '\n');
 

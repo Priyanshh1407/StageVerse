@@ -177,7 +177,7 @@ await fetch('/api/fan/predict?eventId=9001').then(r => r.json()).then(j => ({ sc
 | 7.5 | No invented data (BUG-10) | Organizer: `/analysis` | Reviews are labelled "Sample Reviews (demo data)" and the copy says sentiment analysis isn't built |
 | 7.6 | Search input is literal (SEC-08) | `/explore` and the create-event venue search: type `(` | No error, just no results |
 | 7.7 | New events save on the first try | Organizer: `/create-event` → fill it in → publish | Saved on the first attempt (it used to fail with a duplicate id until the counter passed the ids older events already used) |
-| 7.8 | grandMA3 export | Crew: a show's patch sheet → **grandMA3** | An `.xml` file downloads with a toast "Exported N fixtures for grandMA3". In the demo show with an address clash, the clashing lines are left out, the toast says how many, and the file lists them at the top. Optional: import it in grandMA3 onPC (not yet verified) |
+| 7.8 | grandMA3 export | Crew: a show's patch sheet → **grandMA3** | An `.xml` file downloads with a toast "Exported N fixtures for grandMA3". In the demo show with an address clash, the clashing lines are left out, the toast says how many, and the file lists them at the top. The layout is experimental and has never been imported on grandMA3: see docs/GRANDMA3_TEST.md for the test that settles it |
 
 **Validation (VAL-01).** As the organizer, in the console:
 
@@ -581,6 +581,8 @@ BENCH_LABEL=mytest npm run bench                       # writes bench/results/li
 
 # AI patch eval: these make REAL API calls with your keys
 npm run eval:patch -- --fake                           # harness self-check, no API calls
+npm run eval:patch -- --provider groq --cases cases-heldout.json --no-legacy --rpm 10   # the 10 held-out cases (~10 calls, 1 min)
+npm run eval:patch -- --rules --no-legacy --cases cases-heldout.json   # the offline rule reader on them, no API calls
 npm run eval:patch -- --provider groq                  # ~65 Groq calls, ~15 min at the default 5/min pace
 npm run eval:patch -- --provider groq --rpm 20         # faster, if your Groq limits allow
 npm run eval:patch -- --model gemini-3.5-flash-lite    # Gemini (free tier: 20 requests/day per model)
