@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { Loader2, Play, Smartphone, X } from 'lucide-react';
+import { isLocalOrigin } from '@/lib/room';
 
 // The waiting room for a show with phones: opened when the host starts a song with "Invite phones" on. It opens a room
 // (POST /api/room), shows its QR code and how many phones joined, and when the host presses Start the whole page counts
@@ -32,6 +33,8 @@ export default function PhoneLobby({ show, onGo, onCancel, onRoom }) {
     const [starting, setStarting] = useState(false);
     const state = useRef({ gone: false, started: false });
     const link = room ? `${window.location.origin}/join/${room.code}` : '';
+    // (a code that points at this computer only: a phone cannot open it)
+    const localOnly = typeof window !== 'undefined' && isLocalOrigin(window.location.origin);
 
     // open the room once
     useEffect(() => {
@@ -140,6 +143,11 @@ export default function PhoneLobby({ show, onGo, onCancel, onRoom }) {
                             <Smartphone className="h-6 w-6 text-[#ffb000]" aria-hidden /> {phones} {phones === 1 ? 'phone' : 'phones'} joined
                         </p>
                         <p className="max-w-sm text-xs leading-relaxed text-slate-400">Phones can join until the song ends, even after you start. Their screens flash to the beat, and each phone shows a flashing warning before it joins.</p>
+                        {localOnly && (
+                            <p className="max-w-sm rounded-lg border border-amber-400/60 bg-amber-400/10 px-3 py-2 text-xs text-amber-200" role="note">
+                                You opened the site on this computer (localhost), so a phone cannot open this code. Open the live site on the laptop, or use this computer&apos;s network address (for example http://192.168.1.20:3000) on the same wifi.
+                            </p>
+                        )}
                         {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
                         <div className="mt-1 flex flex-wrap items-center justify-center gap-3 md:justify-start">
                             <button type="button" onClick={start} disabled={!room || starting}

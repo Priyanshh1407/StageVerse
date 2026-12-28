@@ -3,7 +3,7 @@ import { req, params } from '../helpers';
 import { resetRateLimits } from '@/lib/rateLimit';
 import {
     CODE_ALPHABET, CODE_LENGTH, COUNTDOWN_MS, AFTER_SONG_S, LOBBY_MAX_S, makeCode, isCode, normaliseCode, hashKey, keyMatches,
-    strobeBeats, startedExpiry, lobbyExpiry, songTime, offsetSample, clockOffset, beatIndexAt, flashAt, cleanBeats, cleanColor,
+    isLocalOrigin, strobeBeats, startedExpiry, lobbyExpiry, songTime, offsetSample, clockOffset, beatIndexAt, flashAt, cleanBeats, cleanColor,
 } from '@/lib/room';
 
 const create = await import('@/app/api/room/route');
@@ -67,6 +67,13 @@ describe('where in the song a phone is', () => {
         const early = flashAt(beats, songTime(startAt, now));
         const late = flashAt(beats, songTime(startAt, now + 0)); // (the same server time, whenever it joined)
         expect(late).toBe(early);
+    });
+});
+
+describe('the join link', () => {
+    it('knows an address a phone cannot open', () => {
+        for (const o of ['http://localhost:3000', 'http://127.0.0.1:3401', 'http://[::1]:3000', 'http://dev.localhost:3000']) expect(isLocalOrigin(o), o).toBe(true);
+        for (const o of ['https://stage-verse.vercel.app', 'http://192.168.1.20:3000', 'https://example.com', 'nonsense']) expect(isLocalOrigin(o), o).toBe(false);
     });
 });
 

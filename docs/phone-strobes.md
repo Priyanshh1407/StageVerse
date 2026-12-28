@@ -3,6 +3,13 @@
 People scan a QR code on the host's screen and their phones flash to the beat of the song, in the show's colours.
 It polls (no sockets), needs no login, and works with demo songs and with songs the host uploaded.
 
+## Testing it on your own computer
+
+The QR code points at the address the host's page was opened on. On `localhost` a phone cannot reach it ("site can't be
+reached"), and the lobby says so. Either use the live site (the room and the phone page must be on the same site), or
+open the dev server by this computer's network address on the same wifi (for example `http://192.168.1.20:3000`, and
+allow it through the firewall), so the code points at that.
+
 ## The flow
 
 1. On the homepage, in the play panel, tick **Invite phones**, then click a demo song, or upload your own and wait for

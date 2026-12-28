@@ -375,7 +375,7 @@ function ShowExperience({ events = [], isPhone = false }) {
             }
             // a scroll the page did not glide itself (the scrollbar dragged, a jump): once it rests, the show moves
             // to the nearest dot and the page settles on it
-            if (c.gliding) return;
+            if (c.gliding || c.scrollHeld) return;
             clearTimeout(c.settleTimer);
             c.settleTimer = setTimeout(() => {
                 if (c.mode !== 'scroll' || c.gliding) return;
@@ -426,6 +426,26 @@ function ShowExperience({ events = [], isPhone = false }) {
             return stepTo(STOPS[(c.dot ?? 0) + dir]);
         };
         c0.stepTo = stepTo;
+        // Put the page back exactly on a section, and keep it there while the browser finishes resizing (leaving full
+        // screen changes the page's height over a few frames, and the page's own settling and the browser's snapping
+        // would otherwise move it to a different section): the page is pinned for a moment, then let go.
+        c0.holdAt = (index) => {
+            const c = control.current;
+            const html = document.documentElement;
+            const stop = STOPS[index];
+            if (!stop) return;
+            clearTimeout(c.holdTimer);
+            cancelAnimationFrame(c.holdFrame);
+            c.gliding = true;
+            html.style.scrollSnapType = 'none';
+            const until = performance.now() + 900;
+            const pin = (now) => {
+                if (Math.abs(window.scrollY - yOf(stop)) > 1) window.scrollTo({ top: yOf(stop), behavior: 'instant' });
+                if (now < until) c.holdFrame = requestAnimationFrame(pin);
+                else { c.gliding = false; html.style.scrollSnapType = ''; c.settleFromY = window.scrollY; }
+            };
+            c.holdFrame = requestAnimationFrame(pin);
+        };
         c0.step = step;
         // whether this direction stays in the show (down from the last section, or up from the first, leaves it)
         const staysIn = (dir) => {
@@ -882,18 +902,31 @@ function ShowExperience({ events = [], isPhone = false }) {
     const launch = (show, url, objectUrl = null, startAt = 0) => {
         if (!invite || isPhone) { playShow(show, url, objectUrl, startAt); return; }
         control.current.audio?.pause();
+        control.current.lobbyDot = control.current.dot;
         setLobby({ show, url, objectUrl, startAt });
         enterShowMode(stage.current);
     };
-    const leaveLobby = useCallback(() => { setLobby(null); exitShowMode(); }, []);
+    // (Cancel: leave full screen, then put the page back on the section it was on: the page used to snap to another)
+    const leaveLobby = useCallback(() => {
+        setLobby(null);
+        exitShowMode();
+        const c = control.current;
+        if (c.lobbyDot !== undefined) c.holdAt?.(c.lobbyDot);
+    }, []);
     // While the lobby is open the page behind it stays where it is (a scroll or an arrow key moved the show behind it,
     // and it jumped when the lobby closed)
     const lobbyOpen = Boolean(lobby);
     useEffect(() => {
         if (!lobbyOpen) return undefined;
         const c = control.current;
+        const html = document.documentElement;
         c.scrollHeld = true;
-        return () => { c.scrollHeld = false; };
+        html.style.scrollSnapType = 'none'; // (no snapping while full screen resizes the page behind it)
+        return () => {
+            c.scrollHeld = false;
+            // (a Cancel pins the page and lets the snapping back itself; after Start the song holds the page)
+            setTimeout(() => { if (!c.gliding) html.style.scrollSnapType = ''; }, 1200);
+        };
     }, [lobbyOpen]);
     const roomOpened = useCallback((made) => { control.current.phoneRoom = made; }, []);
 
